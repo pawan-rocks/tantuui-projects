@@ -1,0 +1,6220 @@
+{
+  "version": "0.0.12",
+  "components": {
+    "Button": {
+      "props": [
+        {
+          "name": "variant",
+          "type": "Variant",
+          "required": false,
+          "description": "Visual style variant",
+          "kind": "enum",
+          "options": [
+            "solid",
+            "outline",
+            "soft",
+            "plain"
+          ]
+        },
+        {
+          "name": "intent",
+          "type": "Intent",
+          "required": false,
+          "description": "Color intent",
+          "kind": "enum",
+          "options": [
+            "default",
+            "primary",
+            "secondary",
+            "tertiary",
+            "success",
+            "warning",
+            "danger",
+            "info",
+            "teal",
+            "orange",
+            "rose",
+            "indigo",
+            "mint",
+            "coal",
+            "white",
+            "black"
+          ]
+        },
+        {
+          "name": "size",
+          "type": "Size",
+          "required": false,
+          "description": "Size",
+          "kind": "enum",
+          "options": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ]
+        },
+        {
+          "name": "fullWidth",
+          "type": "boolean",
+          "required": false,
+          "description": "Render as full-width block",
+          "kind": "boolean"
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false,
+          "description": "Loading state — shows spinner, disables interaction",
+          "kind": "boolean"
+        },
+        {
+          "name": "isGhost",
+          "type": "boolean",
+          "required": false,
+          "description": "Ghost/skeleton mode — renders Shimmer matching button dimensions",
+          "kind": "boolean"
+        },
+        {
+          "name": "iconOnly",
+          "type": "boolean",
+          "required": false,
+          "description": "Icon-only mode — renders a square button with no label",
+          "kind": "boolean"
+        },
+        {
+          "name": "ghostWidth",
+          "type": "string",
+          "required": false,
+          "description": "Width of ghost shimmer. Defaults to content width",
+          "kind": "string"
+        },
+        {
+          "name": "ghostHeight",
+          "type": "string",
+          "required": false,
+          "description": "Height of ghost shimmer. Defaults to content height",
+          "kind": "string"
+        },
+        {
+          "name": "leadingIcon",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": "Icon placed before children",
+          "kind": "node"
+        },
+        {
+          "name": "trailingIcon",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": "Icon placed after children",
+          "kind": "node"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "description": "Accessible label for icon-only buttons",
+          "kind": "string"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra CSS class names",
+          "kind": "string"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": "Inline styles (applied after token styles)",
+          "kind": "other"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Children",
+          "kind": "node"
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "required": false,
+          "description": "`data-testid` attribute",
+          "kind": "string"
+        }
+      ],
+      "html": "HTMLButtonElement"
+    },
+    "Text": {
+      "props": [
+        {
+          "name": "as",
+          "type": "TextTag",
+          "required": false,
+          "description": "HTML element to render",
+          "kind": "enum",
+          "options": [
+            "p",
+            "span",
+            "div",
+            "h1",
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "label",
+            "small",
+            "strong",
+            "em"
+          ]
+        },
+        {
+          "name": "size",
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"4xl\" | \"5xl\" | \"6xl\" | \"7xl\"",
+          "required": false,
+          "description": "Font size token key",
+          "kind": "enum",
+          "options": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl",
+            "2xs",
+            "2xl",
+            "3xl",
+            "4xl",
+            "5xl",
+            "6xl",
+            "7xl"
+          ]
+        },
+        {
+          "name": "weight",
+          "type": "\"thin\" | \"extralight\" | \"light\" | \"normal\" | \"medium\" | \"semibold\" | \"bold\" | \"extrabold\" | \"black\"",
+          "required": false,
+          "description": "Font weight token key",
+          "kind": "enum",
+          "options": [
+            "black",
+            "thin",
+            "extralight",
+            "light",
+            "normal",
+            "medium",
+            "semibold",
+            "bold",
+            "extrabold"
+          ]
+        },
+        {
+          "name": "color",
+          "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"disabled\" | \"inverse\" | \"link\" | \"danger\" | \"success\" | \"warning\" | \"info\" | \"teal\" | \"orange\" | \"rose\" | \"indigo\" | \"mint\" | \"coal\" | \"white\" | \"black\" | (string & {})",
+          "required": false,
+          "description": "Color intent, semantic color, or custom color value. `default` preserves the current inherited text color.",
+          "kind": "enum",
+          "options": [
+            "disabled",
+            "default",
+            "primary",
+            "secondary",
+            "tertiary",
+            "success",
+            "warning",
+            "danger",
+            "info",
+            "teal",
+            "orange",
+            "rose",
+            "indigo",
+            "mint",
+            "coal",
+            "white",
+            "black",
+            "inverse",
+            "link"
+          ]
+        },
+        {
+          "name": "align",
+          "type": "\"left\" | \"center\" | \"right\" | \"justify\"",
+          "required": false,
+          "description": "Text alignment",
+          "kind": "enum",
+          "options": [
+            "left",
+            "center",
+            "right",
+            "justify"
+          ]
+        },
+        {
+          "name": "truncate",
+          "type": "number | boolean",
+          "required": false,
+          "description": "Truncate with ellipsis (true = 1 line, number = multi-line clamp)",
+          "kind": "other"
+        },
+        {
+          "name": "isGhost",
+          "type": "boolean",
+          "required": false,
+          "description": "Ghost/skeleton mode — renders Shimmer matching text dimensions",
+          "kind": "boolean"
+        },
+        {
+          "name": "ghostWidth",
+          "type": "string",
+          "required": false,
+          "description": "Width of the ghost shimmer (e.g. \"80%\", \"200px\"). If children present, auto-sizes to content",
+          "kind": "string"
+        },
+        {
+          "name": "ghostHeight",
+          "type": "string",
+          "required": false,
+          "description": "Height of the ghost shimmer (e.g. \"2em\", \"48px\"). Defaults to content height",
+          "kind": "string"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra CSS class names",
+          "kind": "string"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": "Inline styles (applied after token styles)",
+          "kind": "other"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Children",
+          "kind": "node"
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "required": false,
+          "description": "`data-testid` attribute",
+          "kind": "string"
+        }
+      ],
+      "html": "HTMLElement"
+    },
+    "Box": {
+      "props": [
+        {
+          "name": "as",
+          "type": "ElementType",
+          "required": false,
+          "description": "",
+          "kind": "function"
+        },
+        {
+          "name": "p",
+          "type": "SpacingKey",
+          "required": false,
+          "description": "",
+          "kind": "enum",
+          "options": [
+            "0",
+            "px",
+            "0.5",
+            "1",
+            "1.5",
+            "2",
+            "2.5",
+            "3",
+            "3.5",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "12",
+            "14",
+            "16",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "64"
+          ]
+        },
+        {
+          "name": "px",
+          "type": "SpacingKey",
+          "required": false,
+          "description": "",
+          "kind": "enum",
+          "options": [
+            "0",
+            "px",
+            "0.5",
+            "1",
+            "1.5",
+            "2",
+            "2.5",
+            "3",
+            "3.5",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "12",
+            "14",
+            "16",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "64"
+          ]
+        },
+        {
+          "name": "py",
+          "type": "SpacingKey",
+          "required": false,
+          "description": "",
+          "kind": "enum",
+          "options": [
+            "0",
+            "px",
+            "0.5",
+            "1",
+            "1.5",
+            "2",
+            "2.5",
+            "3",
+            "3.5",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "12",
+            "14",
+            "16",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "64"
+          ]
+        },
+        {
+          "name": "pt",
+          "type": "SpacingKey",
+          "required": false,
+          "description": "",
+          "kind": "enum",
+          "options": [
+            "0",
+            "px",
+            "0.5",
+            "1",
+            "1.5",
+            "2",
+            "2.5",
+            "3",
+            "3.5",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "12",
+            "14",
+            "16",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "64"
+          ]
+        },
+        {
+          "name": "pr",
+          "type": "SpacingKey",
+          "required": false,
+          "description": "",
+          "kind": "enum",
+          "options": [
+            "0",
+            "px",
+            "0.5",
+            "1",
+            "1.5",
+            "2",
+            "2.5",
+            "3",
+            "3.5",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "12",
+            "14",
+            "16",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "64"
+          ]
+        },
+        {
+          "name": "pb",
+          "type": "SpacingKey",
+          "required": false,
+          "description": "",
+          "kind": "enum",
+          "options": [
+            "0",
+            "px",
+            "0.5",
+            "1",
+            "1.5",
+            "2",
+            "2.5",
+            "3",
+            "3.5",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "12",
+            "14",
+            "16",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "64"
+          ]
+        },
+        {
+          "name": "pl",
+          "type": "SpacingKey",
+          "required": false,
+          "description": "",
+          "kind": "enum",
+          "options": [
+            "0",
+            "px",
+            "0.5",
+            "1",
+            "1.5",
+            "2",
+            "2.5",
+            "3",
+            "3.5",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "12",
+            "14",
+            "16",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "64"
+          ]
+        },
+        {
+          "name": "m",
+          "type": "SpacingKey",
+          "required": false,
+          "description": "",
+          "kind": "enum",
+          "options": [
+            "0",
+            "px",
+            "0.5",
+            "1",
+            "1.5",
+            "2",
+            "2.5",
+            "3",
+            "3.5",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "12",
+            "14",
+            "16",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "64"
+          ]
+        },
+        {
+          "name": "mx",
+          "type": "SpacingKey",
+          "required": false,
+          "description": "",
+          "kind": "enum",
+          "options": [
+            "0",
+            "px",
+            "0.5",
+            "1",
+            "1.5",
+            "2",
+            "2.5",
+            "3",
+            "3.5",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "12",
+            "14",
+            "16",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "64"
+          ]
+        },
+        {
+          "name": "my",
+          "type": "SpacingKey",
+          "required": false,
+          "description": "",
+          "kind": "enum",
+          "options": [
+            "0",
+            "px",
+            "0.5",
+            "1",
+            "1.5",
+            "2",
+            "2.5",
+            "3",
+            "3.5",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "12",
+            "14",
+            "16",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "64"
+          ]
+        },
+        {
+          "name": "mt",
+          "type": "SpacingKey",
+          "required": false,
+          "description": "",
+          "kind": "enum",
+          "options": [
+            "0",
+            "px",
+            "0.5",
+            "1",
+            "1.5",
+            "2",
+            "2.5",
+            "3",
+            "3.5",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "12",
+            "14",
+            "16",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "64"
+          ]
+        },
+        {
+          "name": "mr",
+          "type": "SpacingKey",
+          "required": false,
+          "description": "",
+          "kind": "enum",
+          "options": [
+            "0",
+            "px",
+            "0.5",
+            "1",
+            "1.5",
+            "2",
+            "2.5",
+            "3",
+            "3.5",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "12",
+            "14",
+            "16",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "64"
+          ]
+        },
+        {
+          "name": "mb",
+          "type": "SpacingKey",
+          "required": false,
+          "description": "",
+          "kind": "enum",
+          "options": [
+            "0",
+            "px",
+            "0.5",
+            "1",
+            "1.5",
+            "2",
+            "2.5",
+            "3",
+            "3.5",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "12",
+            "14",
+            "16",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "64"
+          ]
+        },
+        {
+          "name": "ml",
+          "type": "SpacingKey",
+          "required": false,
+          "description": "",
+          "kind": "enum",
+          "options": [
+            "0",
+            "px",
+            "0.5",
+            "1",
+            "1.5",
+            "2",
+            "2.5",
+            "3",
+            "3.5",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "12",
+            "14",
+            "16",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "64"
+          ]
+        },
+        {
+          "name": "rounded",
+          "type": "RadiusKey",
+          "required": false,
+          "description": "",
+          "kind": "enum",
+          "options": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl",
+            "2xl",
+            "3xl",
+            "none",
+            "full"
+          ]
+        },
+        {
+          "name": "shadow",
+          "type": "ShadowKey",
+          "required": false,
+          "description": "",
+          "kind": "enum",
+          "options": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl",
+            "2xl",
+            "none",
+            "inner"
+          ]
+        },
+        {
+          "name": "bg",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "kind": "string"
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "kind": "string"
+        },
+        {
+          "name": "display",
+          "type": "\"block\" | \"inline\" | \"inline-block\" | \"flex\" | \"inline-flex\" | \"grid\" | \"none\"",
+          "required": false,
+          "description": "",
+          "kind": "enum",
+          "options": [
+            "none",
+            "block",
+            "inline",
+            "inline-block",
+            "flex",
+            "inline-flex",
+            "grid"
+          ]
+        },
+        {
+          "name": "direction",
+          "type": "\"row\" | \"column\" | \"row-reverse\" | \"column-reverse\"",
+          "required": false,
+          "description": "",
+          "kind": "enum",
+          "options": [
+            "row",
+            "column",
+            "row-reverse",
+            "column-reverse"
+          ]
+        },
+        {
+          "name": "align",
+          "type": "\"flex-start\" | \"flex-end\" | \"center\" | \"stretch\" | \"baseline\"",
+          "required": false,
+          "description": "",
+          "kind": "enum",
+          "options": [
+            "center",
+            "flex-start",
+            "flex-end",
+            "stretch",
+            "baseline"
+          ]
+        },
+        {
+          "name": "justify",
+          "type": "\"flex-start\" | \"flex-end\" | \"center\" | \"space-between\" | \"space-around\" | \"space-evenly\"",
+          "required": false,
+          "description": "",
+          "kind": "enum",
+          "options": [
+            "center",
+            "flex-start",
+            "flex-end",
+            "space-between",
+            "space-around",
+            "space-evenly"
+          ]
+        },
+        {
+          "name": "wrap",
+          "type": "\"nowrap\" | \"wrap\" | \"wrap-reverse\"",
+          "required": false,
+          "description": "",
+          "kind": "enum",
+          "options": [
+            "nowrap",
+            "wrap",
+            "wrap-reverse"
+          ]
+        },
+        {
+          "name": "gap",
+          "type": "SpacingKey",
+          "required": false,
+          "description": "",
+          "kind": "enum",
+          "options": [
+            "0",
+            "px",
+            "0.5",
+            "1",
+            "1.5",
+            "2",
+            "2.5",
+            "3",
+            "3.5",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "12",
+            "14",
+            "16",
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "64"
+          ]
+        },
+        {
+          "name": "isGhost",
+          "type": "boolean",
+          "required": false,
+          "description": "Ghost/skeleton mode — renders Shimmer matching box dimensions",
+          "kind": "boolean"
+        },
+        {
+          "name": "ghostWidth",
+          "type": "string",
+          "required": false,
+          "description": "Width of ghost shimmer (e.g. \"200px\", \"100%\"). Defaults to content width",
+          "kind": "string"
+        },
+        {
+          "name": "ghostHeight",
+          "type": "string",
+          "required": false,
+          "description": "Height of ghost shimmer (e.g. \"120px\", \"50%\"). Defaults to content height",
+          "kind": "string"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra CSS class names",
+          "kind": "string"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": "Inline styles (applied after token styles)",
+          "kind": "other"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Children",
+          "kind": "node"
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "required": false,
+          "description": "`data-testid` attribute",
+          "kind": "string"
+        }
+      ],
+      "html": "HTMLElement"
+    },
+    "Shimmer": {
+      "props": [
+        {
+          "name": "as",
+          "type": "\"div\" | \"span\" | \"p\" | \"button\"",
+          "required": false,
+          "description": "HTML tag to render",
+          "kind": "enum",
+          "options": [
+            "p",
+            "span",
+            "div",
+            "button"
+          ]
+        },
+        {
+          "name": "width",
+          "type": "string",
+          "required": false,
+          "description": "Width — any CSS value (\"100%\", \"200px\", \"8rem\")",
+          "kind": "string"
+        },
+        {
+          "name": "height",
+          "type": "string",
+          "required": false,
+          "description": "Height — any CSS value (\"40px\", \"2rem\")",
+          "kind": "string"
+        },
+        {
+          "name": "shape",
+          "type": "\"rounded\" | \"pill\" | \"circle\"",
+          "required": false,
+          "description": "Border radius shortcut",
+          "kind": "enum",
+          "options": [
+            "circle",
+            "rounded",
+            "pill"
+          ]
+        },
+        {
+          "name": "radius",
+          "type": "string",
+          "required": false,
+          "description": "Custom border-radius (overrides shape)",
+          "kind": "string"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra class names",
+          "kind": "string"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": "Inline styles",
+          "kind": "other"
+        }
+      ],
+      "html": "HTMLElement"
+    },
+    "LinkText": {
+      "props": [
+        {
+          "name": "as",
+          "type": "LinkTextTag",
+          "required": false,
+          "description": "HTML element to render. Use \"span\" when wrapping inside NavLink/Link to avoid nested anchors",
+          "kind": "enum",
+          "options": [
+            "span",
+            "a"
+          ]
+        },
+        {
+          "name": "variant",
+          "type": "\"primary\" | \"secondary\" | \"tertiary\" | \"blue\" | \"black\" | \"white\"",
+          "required": false,
+          "description": "Color variant. Blue is the default.",
+          "kind": "enum",
+          "options": [
+            "primary",
+            "secondary",
+            "tertiary",
+            "white",
+            "black",
+            "blue"
+          ]
+        },
+        {
+          "name": "size",
+          "type": "\"2xs\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"4xl\" | \"5xl\" | \"6xl\" | \"7xl\"",
+          "required": false,
+          "description": "Font size",
+          "kind": "enum",
+          "options": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl",
+            "2xs",
+            "2xl",
+            "3xl",
+            "4xl",
+            "5xl",
+            "6xl",
+            "7xl"
+          ]
+        },
+        {
+          "name": "weight",
+          "type": "\"thin\" | \"extralight\" | \"light\" | \"normal\" | \"medium\" | \"semibold\" | \"bold\" | \"extrabold\" | \"black\"",
+          "required": false,
+          "description": "Font weight",
+          "kind": "enum",
+          "options": [
+            "black",
+            "thin",
+            "extralight",
+            "light",
+            "normal",
+            "medium",
+            "semibold",
+            "bold",
+            "extrabold"
+          ]
+        },
+        {
+          "name": "noHoverUnderline",
+          "type": "boolean",
+          "required": false,
+          "description": "Hide underline on hover",
+          "kind": "boolean"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disabled state",
+          "kind": "boolean"
+        },
+        {
+          "name": "isGhost",
+          "type": "boolean",
+          "required": false,
+          "description": "Ghost/skeleton mode",
+          "kind": "boolean"
+        },
+        {
+          "name": "ghostWidth",
+          "type": "string",
+          "required": false,
+          "description": "Width of ghost shimmer. If children present, auto-sizes to content",
+          "kind": "string"
+        },
+        {
+          "name": "ghostHeight",
+          "type": "string",
+          "required": false,
+          "description": "Height of ghost shimmer",
+          "kind": "string"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra CSS class names",
+          "kind": "string"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": "Inline styles (applied after token styles)",
+          "kind": "other"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Children",
+          "kind": "node"
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "required": false,
+          "description": "`data-testid` attribute",
+          "kind": "string"
+        }
+      ],
+      "html": "HTMLAnchorElement"
+    },
+    "Label": {
+      "props": [
+        {
+          "name": "size",
+          "type": "Size",
+          "required": false,
+          "description": "Size controlling font size via design tokens",
+          "kind": "enum",
+          "options": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ]
+        },
+        {
+          "name": "intent",
+          "type": "Intent | (string & {})",
+          "required": false,
+          "description": "Color intent",
+          "kind": "enum",
+          "options": [
+            "default",
+            "primary",
+            "secondary",
+            "tertiary",
+            "success",
+            "warning",
+            "danger",
+            "info",
+            "teal",
+            "orange",
+            "rose",
+            "indigo",
+            "mint",
+            "coal",
+            "white",
+            "black"
+          ]
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false,
+          "description": "Renders a required asterisk after the label text",
+          "kind": "boolean"
+        },
+        {
+          "name": "htmlFor",
+          "type": "string",
+          "required": false,
+          "description": "Associates the label with a form control",
+          "kind": "string"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disabled state — muted text color and not-allowed cursor",
+          "kind": "boolean"
+        },
+        {
+          "name": "isGhost",
+          "type": "boolean",
+          "required": false,
+          "description": "Ghost/skeleton mode — renders Shimmer matching label dimensions",
+          "kind": "boolean"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra CSS class names",
+          "kind": "string"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": "Inline styles (applied after token styles)",
+          "kind": "other"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Children",
+          "kind": "node"
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "required": false,
+          "description": "`data-testid` attribute",
+          "kind": "string"
+        }
+      ],
+      "html": "HTMLLabelElement"
+    },
+    "Input": {
+      "props": [
+        {
+          "name": "size",
+          "type": "Size",
+          "required": false,
+          "description": "Size scale",
+          "kind": "enum",
+          "options": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ]
+        },
+        {
+          "name": "variant",
+          "type": "InputVariant",
+          "required": false,
+          "description": "Visual variant",
+          "kind": "enum",
+          "options": [
+            "outline",
+            "soft",
+            "plain"
+          ]
+        },
+        {
+          "name": "intent",
+          "type": "Intent",
+          "required": false,
+          "description": "Color intent",
+          "kind": "enum",
+          "options": [
+            "default",
+            "primary",
+            "secondary",
+            "tertiary",
+            "success",
+            "warning",
+            "danger",
+            "info",
+            "teal",
+            "orange",
+            "rose",
+            "indigo",
+            "mint",
+            "coal",
+            "white",
+            "black"
+          ]
+        },
+        {
+          "name": "leadingIcon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Icon before input",
+          "kind": "node"
+        },
+        {
+          "name": "trailingIcon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Icon after input",
+          "kind": "node"
+        },
+        {
+          "name": "prefix",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Text prefix (e.g., \"$\")",
+          "kind": "node"
+        },
+        {
+          "name": "suffix",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Text suffix (e.g., \"USD\")",
+          "kind": "node"
+        },
+        {
+          "name": "clearable",
+          "type": "boolean",
+          "required": false,
+          "description": "Show clear button when value is non-empty",
+          "kind": "boolean"
+        },
+        {
+          "name": "onClear",
+          "type": "() => void",
+          "required": false,
+          "description": "Callback when clear button is clicked",
+          "kind": "function"
+        },
+        {
+          "name": "isInvalid",
+          "type": "boolean",
+          "required": false,
+          "description": "Invalid/error state (shortcut for intent=\"danger\")",
+          "kind": "boolean"
+        },
+        {
+          "name": "isGhost",
+          "type": "boolean",
+          "required": false,
+          "description": "Ghost/skeleton mode",
+          "kind": "boolean"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra CSS class names",
+          "kind": "string"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": "Inline styles (applied after token styles)",
+          "kind": "other"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Children",
+          "kind": "node"
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "required": false,
+          "description": "`data-testid` attribute",
+          "kind": "string"
+        }
+      ],
+      "html": "HTMLInputElement"
+    },
+    "InputOtp": {
+      "props": [
+        {
+          "name": "length",
+          "type": "number",
+          "required": false,
+          "description": "Number of OTP input cells. Defaults to four.",
+          "kind": "number"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": "Controlled OTP value.",
+          "kind": "string"
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "required": false,
+          "description": "Initial OTP value for uncontrolled usage.",
+          "kind": "string"
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) => void",
+          "required": false,
+          "description": "Called whenever the OTP value changes.",
+          "kind": "function"
+        },
+        {
+          "name": "onComplete",
+          "type": "(value: string) => void",
+          "required": false,
+          "description": "Called when all OTP cells contain a value.",
+          "kind": "function"
+        },
+        {
+          "name": "size",
+          "type": "Size",
+          "required": false,
+          "description": "Input size passed to every cell.",
+          "kind": "enum",
+          "options": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ]
+        },
+        {
+          "name": "variant",
+          "type": "InputVariant",
+          "required": false,
+          "description": "Input visual variant passed to every cell.",
+          "kind": "enum",
+          "options": [
+            "outline",
+            "soft",
+            "plain"
+          ]
+        },
+        {
+          "name": "intent",
+          "type": "Intent",
+          "required": false,
+          "description": "Input color intent passed to every cell.",
+          "kind": "enum",
+          "options": [
+            "default",
+            "primary",
+            "secondary",
+            "tertiary",
+            "success",
+            "warning",
+            "danger",
+            "info",
+            "teal",
+            "orange",
+            "rose",
+            "indigo",
+            "mint",
+            "coal",
+            "white",
+            "black"
+          ]
+        },
+        {
+          "name": "min",
+          "type": "InputHTMLAttributes<HTMLInputElement>[\"min\"]",
+          "required": false,
+          "description": "Minimum value passed to every underlying Input.",
+          "kind": "other"
+        },
+        {
+          "name": "max",
+          "type": "InputHTMLAttributes<HTMLInputElement>[\"max\"]",
+          "required": false,
+          "description": "Maximum value passed to every underlying Input.",
+          "kind": "other"
+        },
+        {
+          "name": "type",
+          "type": "\"text\" | \"password\"",
+          "required": false,
+          "description": "Input type used by every cell.",
+          "kind": "enum",
+          "options": [
+            "text",
+            "password"
+          ]
+        },
+        {
+          "name": "inputMode",
+          "type": "InputHTMLAttributes<HTMLInputElement>[\"inputMode\"]",
+          "required": false,
+          "description": "Input mode used by every cell. Numeric mode accepts digits only.",
+          "kind": "enum",
+          "options": [
+            "search",
+            "text",
+            "none",
+            "tel",
+            "url",
+            "email",
+            "numeric",
+            "decimal"
+          ]
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "description": "Placeholder shown in every empty cell.",
+          "kind": "string"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disable all cells.",
+          "kind": "boolean"
+        },
+        {
+          "name": "isInvalid",
+          "type": "boolean",
+          "required": false,
+          "description": "Show the danger intent on all cells.",
+          "kind": "boolean"
+        },
+        {
+          "name": "isGhost",
+          "type": "boolean",
+          "required": false,
+          "description": "Render shimmer cells instead of inputs.",
+          "kind": "boolean"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Name prefix used to generate names for each cell.",
+          "kind": "string"
+        },
+        {
+          "name": "autoFocus",
+          "type": "boolean",
+          "required": false,
+          "description": "Autofocus the first cell.",
+          "kind": "boolean"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra CSS class names",
+          "kind": "string"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": "Inline styles (applied after token styles)",
+          "kind": "other"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Children",
+          "kind": "node"
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "required": false,
+          "description": "`data-testid` attribute",
+          "kind": "string"
+        }
+      ],
+      "html": "HTMLDivElement"
+    },
+    "Textarea": {
+      "props": [
+        {
+          "name": "size",
+          "type": "Size",
+          "required": false,
+          "description": "Size scale",
+          "kind": "enum",
+          "options": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ]
+        },
+        {
+          "name": "variant",
+          "type": "\"outline\" | \"soft\" | \"plain\"",
+          "required": false,
+          "description": "Visual variant",
+          "kind": "enum",
+          "options": [
+            "outline",
+            "soft",
+            "plain"
+          ]
+        },
+        {
+          "name": "intent",
+          "type": "Intent",
+          "required": false,
+          "description": "Color intent",
+          "kind": "enum",
+          "options": [
+            "default",
+            "primary",
+            "secondary",
+            "tertiary",
+            "success",
+            "warning",
+            "danger",
+            "info",
+            "teal",
+            "orange",
+            "rose",
+            "indigo",
+            "mint",
+            "coal",
+            "white",
+            "black"
+          ]
+        },
+        {
+          "name": "autoResize",
+          "type": "boolean",
+          "required": false,
+          "description": "Auto-resize height to fit content",
+          "kind": "boolean"
+        },
+        {
+          "name": "maxRows",
+          "type": "number",
+          "required": false,
+          "description": "Maximum rows when autoResize is enabled",
+          "kind": "number"
+        },
+        {
+          "name": "characterCount",
+          "type": "boolean",
+          "required": false,
+          "description": "Show character count",
+          "kind": "boolean"
+        },
+        {
+          "name": "isInvalid",
+          "type": "boolean",
+          "required": false,
+          "description": "Invalid/error state (shortcut for intent=\"danger\")",
+          "kind": "boolean"
+        },
+        {
+          "name": "isGhost",
+          "type": "boolean",
+          "required": false,
+          "description": "Ghost/skeleton mode",
+          "kind": "boolean"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra CSS class names",
+          "kind": "string"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": "Inline styles (applied after token styles)",
+          "kind": "other"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Children",
+          "kind": "node"
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "required": false,
+          "description": "`data-testid` attribute",
+          "kind": "string"
+        }
+      ],
+      "html": "HTMLTextAreaElement"
+    },
+    "Checkbox": {
+      "props": [
+        {
+          "name": "size",
+          "type": "Size",
+          "required": false,
+          "description": "Size scale",
+          "kind": "enum",
+          "options": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ]
+        },
+        {
+          "name": "intent",
+          "type": "Intent",
+          "required": false,
+          "description": "Color intent",
+          "kind": "enum",
+          "options": [
+            "default",
+            "primary",
+            "secondary",
+            "tertiary",
+            "success",
+            "warning",
+            "danger",
+            "info",
+            "teal",
+            "orange",
+            "rose",
+            "indigo",
+            "mint",
+            "coal",
+            "white",
+            "black"
+          ]
+        },
+        {
+          "name": "type",
+          "type": "\"box\"",
+          "required": false,
+          "description": "Display type: default inline or \"box\" card style",
+          "kind": "enum",
+          "options": [
+            "box"
+          ]
+        },
+        {
+          "name": "indeterminate",
+          "type": "boolean",
+          "required": false,
+          "description": "Indeterminate state",
+          "kind": "boolean"
+        },
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Label text (simple inline label)",
+          "kind": "node"
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Title text (primary label, displayed above subtitle)",
+          "kind": "node"
+        },
+        {
+          "name": "subtitle",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Subtitle / description text (secondary text below title)",
+          "kind": "node"
+        },
+        {
+          "name": "labelPlacement",
+          "type": "\"start\" | \"end\"",
+          "required": false,
+          "description": "Label position relative to checkbox",
+          "kind": "enum",
+          "options": [
+            "start",
+            "end"
+          ]
+        },
+        {
+          "name": "isInvalid",
+          "type": "boolean",
+          "required": false,
+          "description": "Invalid/error state (shortcut for intent=\"danger\")",
+          "kind": "boolean"
+        },
+        {
+          "name": "isGhost",
+          "type": "boolean",
+          "required": false,
+          "description": "Ghost/skeleton mode",
+          "kind": "boolean"
+        },
+        {
+          "name": "textColorAsIntent",
+          "type": "boolean",
+          "required": false,
+          "description": "Color the label/title/subtitle text according to intent color",
+          "kind": "boolean"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra CSS class names",
+          "kind": "string"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": "Inline styles (applied after token styles)",
+          "kind": "other"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Children",
+          "kind": "node"
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "required": false,
+          "description": "`data-testid` attribute",
+          "kind": "string"
+        }
+      ],
+      "html": "HTMLInputElement"
+    },
+    "Radio": {
+      "props": [
+        {
+          "name": "size",
+          "type": "Size",
+          "required": false,
+          "description": "Size scale",
+          "kind": "enum",
+          "options": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ]
+        },
+        {
+          "name": "intent",
+          "type": "Intent",
+          "required": false,
+          "description": "Color intent",
+          "kind": "enum",
+          "options": [
+            "default",
+            "primary",
+            "secondary",
+            "tertiary",
+            "success",
+            "warning",
+            "danger",
+            "info",
+            "teal",
+            "orange",
+            "rose",
+            "indigo",
+            "mint",
+            "coal",
+            "white",
+            "black"
+          ]
+        },
+        {
+          "name": "type",
+          "type": "\"box\"",
+          "required": false,
+          "description": "Display type: default inline or \"box\" card style",
+          "kind": "enum",
+          "options": [
+            "box"
+          ]
+        },
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Label text (simple inline label)",
+          "kind": "node"
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Title text (primary label, displayed above subtitle)",
+          "kind": "node"
+        },
+        {
+          "name": "subtitle",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Subtitle / description text (secondary text below title)",
+          "kind": "node"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "description": "Radio value",
+          "kind": "string"
+        },
+        {
+          "name": "isInvalid",
+          "type": "boolean",
+          "required": false,
+          "description": "Invalid/error state (shortcut for intent=\"danger\")",
+          "kind": "boolean"
+        },
+        {
+          "name": "isGhost",
+          "type": "boolean",
+          "required": false,
+          "description": "Ghost/skeleton mode",
+          "kind": "boolean"
+        },
+        {
+          "name": "textColorAsIntent",
+          "type": "boolean",
+          "required": false,
+          "description": "Color the label/title/subtitle text according to intent color",
+          "kind": "boolean"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra CSS class names",
+          "kind": "string"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": "Inline styles (applied after token styles)",
+          "kind": "other"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Children",
+          "kind": "node"
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "required": false,
+          "description": "`data-testid` attribute",
+          "kind": "string"
+        }
+      ],
+      "html": "HTMLInputElement"
+    },
+    "RadioGroup": {
+      "props": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Name attribute for all child radios",
+          "kind": "string"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": "Currently selected value",
+          "kind": "string"
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) => void",
+          "required": false,
+          "description": "Change handler",
+          "kind": "function"
+        },
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\"",
+          "required": false,
+          "description": "Layout direction",
+          "kind": "enum",
+          "options": [
+            "horizontal",
+            "vertical"
+          ]
+        },
+        {
+          "name": "size",
+          "type": "Size",
+          "required": false,
+          "description": "Size passed to all child radios",
+          "kind": "enum",
+          "options": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ]
+        },
+        {
+          "name": "isInvalid",
+          "type": "boolean",
+          "required": false,
+          "description": "Invalid state applied to all child radios",
+          "kind": "boolean"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disabled state applied to all child radios",
+          "kind": "boolean"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra CSS class names",
+          "kind": "string"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": "Inline styles (applied after token styles)",
+          "kind": "other"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Children",
+          "kind": "node"
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "required": false,
+          "description": "`data-testid` attribute",
+          "kind": "string"
+        }
+      ]
+    },
+    "Select": {
+      "props": [
+        {
+          "name": "size",
+          "type": "Size",
+          "required": false,
+          "description": "Size scale",
+          "kind": "enum",
+          "options": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ]
+        },
+        {
+          "name": "variant",
+          "type": "SelectVariant",
+          "required": false,
+          "description": "Visual variant",
+          "kind": "enum",
+          "options": [
+            "outline",
+            "soft",
+            "plain"
+          ]
+        },
+        {
+          "name": "intent",
+          "type": "Intent",
+          "required": false,
+          "description": "Color intent",
+          "kind": "enum",
+          "options": [
+            "default",
+            "primary",
+            "secondary",
+            "tertiary",
+            "success",
+            "warning",
+            "danger",
+            "info",
+            "teal",
+            "orange",
+            "rose",
+            "indigo",
+            "mint",
+            "coal",
+            "white",
+            "black"
+          ]
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "description": "Placeholder text shown as first disabled option",
+          "kind": "string"
+        },
+        {
+          "name": "isInvalid",
+          "type": "boolean",
+          "required": false,
+          "description": "Invalid/error state (shortcut for intent=\"danger\")",
+          "kind": "boolean"
+        },
+        {
+          "name": "isGhost",
+          "type": "boolean",
+          "required": false,
+          "description": "Ghost/skeleton mode",
+          "kind": "boolean"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra CSS class names",
+          "kind": "string"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": "Inline styles (applied after token styles)",
+          "kind": "other"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Children",
+          "kind": "node"
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "required": false,
+          "description": "`data-testid` attribute",
+          "kind": "string"
+        }
+      ],
+      "html": "HTMLSelectElement"
+    },
+    "Dropdown": {
+      "props": [
+        {
+          "name": "options",
+          "type": "DropdownOption[]",
+          "required": false,
+          "description": "Available options. Async results replace these options while loading.",
+          "kind": "other"
+        },
+        {
+          "name": "size",
+          "type": "Size",
+          "required": false,
+          "description": "Input size",
+          "kind": "enum",
+          "options": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ]
+        },
+        {
+          "name": "variant",
+          "type": "InputVariant",
+          "required": false,
+          "description": "Input visual variant",
+          "kind": "enum",
+          "options": [
+            "outline",
+            "soft",
+            "plain"
+          ]
+        },
+        {
+          "name": "intent",
+          "type": "Intent",
+          "required": false,
+          "description": "Color intent",
+          "kind": "enum",
+          "options": [
+            "default",
+            "primary",
+            "secondary",
+            "tertiary",
+            "success",
+            "warning",
+            "danger",
+            "info",
+            "teal",
+            "orange",
+            "rose",
+            "indigo",
+            "mint",
+            "coal",
+            "white",
+            "black"
+          ]
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "description": "Placeholder shown when no option is selected",
+          "kind": "string"
+        },
+        {
+          "name": "autocomplete",
+          "type": "boolean",
+          "required": false,
+          "description": "Enable autocomplete filtering and editable input",
+          "kind": "boolean"
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "required": false,
+          "description": "Enable multiple selection with checkboxes on the left",
+          "kind": "boolean"
+        },
+        {
+          "name": "displayFn",
+          "type": "(option: DropdownOption) => string",
+          "required": false,
+          "description": "Convert an option to the text used by the native input and default tags",
+          "kind": "function"
+        },
+        {
+          "name": "tagRenderOption",
+          "type": "(option: DropdownOption, context: DropdownTagRenderContext) => ReactNode",
+          "required": false,
+          "description": "Render a custom removable tag for each selected option in multiple mode",
+          "kind": "function"
+        },
+        {
+          "name": "maxTagsVisible",
+          "type": "number",
+          "required": false,
+          "description": "Maximum number of selected tags shown before a +count summary tag",
+          "kind": "number"
+        },
+        {
+          "name": "divider",
+          "type": "boolean",
+          "required": false,
+          "description": "Show dividers between dropdown options; defaults to true",
+          "kind": "boolean"
+        },
+        {
+          "name": "renderOption",
+          "type": "(option: DropdownOption, context: DropdownOptionRenderContext) => ReactNode",
+          "required": false,
+          "description": "Render custom option content while Dropdown keeps row semantics and selection behavior",
+          "kind": "function"
+        },
+        {
+          "name": "value",
+          "type": "string | null",
+          "required": false,
+          "description": "Controlled single selected value",
+          "kind": "string"
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | null",
+          "required": false,
+          "description": "Initial single selected value",
+          "kind": "string"
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string | null, option?: DropdownOption) => void",
+          "required": false,
+          "description": "Called when a single option is selected or cleared",
+          "kind": "function"
+        },
+        {
+          "name": "values",
+          "type": "string[]",
+          "required": false,
+          "description": "Controlled multiple selected values",
+          "kind": "other"
+        },
+        {
+          "name": "defaultValues",
+          "type": "string[]",
+          "required": false,
+          "description": "Initial multiple selected values",
+          "kind": "other"
+        },
+        {
+          "name": "onValuesChange",
+          "type": "(values: string[], options: DropdownOption[]) => void",
+          "required": false,
+          "description": "Called when multiple selected values change",
+          "kind": "function"
+        },
+        {
+          "name": "filterOption",
+          "type": "boolean | ((inputValue: string, option: DropdownOption) => boolean)",
+          "required": false,
+          "description": "Filter behavior. Defaults to label matching when autocomplete is enabled.",
+          "kind": "function"
+        },
+        {
+          "name": "onSearch",
+          "type": "(query: string) => void",
+          "required": false,
+          "description": "Called whenever the autocomplete query changes",
+          "kind": "function"
+        },
+        {
+          "name": "loadOptions",
+          "type": "(query: string) => Promise<DropdownOption[]> | DropdownOption[]",
+          "required": false,
+          "description": "Load options asynchronously for the current query",
+          "kind": "function"
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false,
+          "description": "Show loading state while loading options",
+          "kind": "boolean"
+        },
+        {
+          "name": "noResults",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content shown when filtering returns no options",
+          "kind": "node"
+        },
+        {
+          "name": "noOptions",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content shown when the options collection is empty",
+          "kind": "node"
+        },
+        {
+          "name": "clearable",
+          "type": "boolean",
+          "required": false,
+          "description": "Show an input clear button",
+          "kind": "boolean"
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false,
+          "description": "Controlled open state",
+          "kind": "boolean"
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false,
+          "description": "Initial open state",
+          "kind": "boolean"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "required": false,
+          "description": "Called when the menu opens or closes",
+          "kind": "function"
+        },
+        {
+          "name": "placement",
+          "type": "\"auto\" | \"top\" | \"bottom\" | \"left\" | \"right\" | \"top-start\" | \"top-end\" | \"bottom-start\" | \"bottom-end\" | \"left-start\" | \"left-end\" | \"right-start\" | \"right-end\"",
+          "required": false,
+          "description": "Popover placement",
+          "kind": "enum",
+          "options": [
+            "left",
+            "right",
+            "auto",
+            "top",
+            "bottom",
+            "top-start",
+            "top-end",
+            "bottom-start",
+            "bottom-end",
+            "left-start",
+            "left-end",
+            "right-start",
+            "right-end"
+          ]
+        },
+        {
+          "name": "offset",
+          "type": "number",
+          "required": false,
+          "description": "Popover offset in pixels",
+          "kind": "number"
+        },
+        {
+          "name": "maxMenuHeight",
+          "type": "string",
+          "required": false,
+          "description": "Maximum menu height as a CSS value",
+          "kind": "string"
+        },
+        {
+          "name": "dropdownWidth",
+          "type": "\"trigger\" | \"content\" | (string & {})",
+          "required": false,
+          "description": "Menu width: trigger matches the input, content sizes to its options, or any CSS width",
+          "kind": "enum",
+          "options": [
+            "content",
+            "trigger"
+          ]
+        },
+        {
+          "name": "dropdownMinWidth",
+          "type": "string",
+          "required": false,
+          "description": "Minimum menu width; defaults to 0px so trigger mode is edge-to-edge",
+          "kind": "string"
+        },
+        {
+          "name": "leadingIcon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Icon rendered before the input",
+          "kind": "node"
+        },
+        {
+          "name": "prefix",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Text or element rendered before the input",
+          "kind": "node"
+        },
+        {
+          "name": "suffix",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Text or element rendered after the input",
+          "kind": "node"
+        },
+        {
+          "name": "isInvalid",
+          "type": "boolean",
+          "required": false,
+          "description": "Invalid/error state",
+          "kind": "boolean"
+        },
+        {
+          "name": "isGhost",
+          "type": "boolean",
+          "required": false,
+          "description": "Ghost/skeleton state",
+          "kind": "boolean"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra CSS class names",
+          "kind": "string"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": "Inline styles (applied after token styles)",
+          "kind": "other"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Children",
+          "kind": "node"
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "required": false,
+          "description": "`data-testid` attribute",
+          "kind": "string"
+        }
+      ],
+      "html": "HTMLInputElement"
+    },
+    "Switch": {
+      "props": [
+        {
+          "name": "size",
+          "type": "Size",
+          "required": false,
+          "description": "Size scale",
+          "kind": "enum",
+          "options": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ]
+        },
+        {
+          "name": "intent",
+          "type": "Intent | (string & {})",
+          "required": false,
+          "description": "Color intent / semantic meaning",
+          "kind": "enum",
+          "options": [
+            "default",
+            "primary",
+            "secondary",
+            "tertiary",
+            "success",
+            "warning",
+            "danger",
+            "info",
+            "teal",
+            "orange",
+            "rose",
+            "indigo",
+            "mint",
+            "coal",
+            "white",
+            "black"
+          ]
+        },
+        {
+          "name": "trackColor",
+          "type": "\"intentBased\" | \"gray\"",
+          "required": false,
+          "description": "Unchecked track color mode: \"intentBased\" uses a light tint of the intent, \"gray\" uses neutral gray",
+          "kind": "enum",
+          "options": [
+            "intentBased",
+            "gray"
+          ]
+        },
+        {
+          "name": "checked",
+          "type": "boolean",
+          "required": false,
+          "description": "Checked state",
+          "kind": "boolean"
+        },
+        {
+          "name": "onChange",
+          "type": "(checked: boolean) => void",
+          "required": false,
+          "description": "Change handler",
+          "kind": "function"
+        },
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Label text",
+          "kind": "node"
+        },
+        {
+          "name": "labelPlacement",
+          "type": "\"start\" | \"end\"",
+          "required": false,
+          "description": "Label position relative to switch",
+          "kind": "enum",
+          "options": [
+            "start",
+            "end"
+          ]
+        },
+        {
+          "name": "isGhost",
+          "type": "boolean",
+          "required": false,
+          "description": "Ghost/skeleton mode",
+          "kind": "boolean"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra CSS class names",
+          "kind": "string"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": "Inline styles (applied after token styles)",
+          "kind": "other"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Children",
+          "kind": "node"
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "required": false,
+          "description": "`data-testid` attribute",
+          "kind": "string"
+        }
+      ],
+      "html": "HTMLButtonElement"
+    },
+    "FormField": {
+      "props": [
+        {
+          "name": "label",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": "Label text rendered above the children slot",
+          "kind": "node"
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false,
+          "description": "Mark the field as required (shows asterisk in label)",
+          "kind": "boolean"
+        },
+        {
+          "name": "helperText",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": "Helper text displayed below the children slot",
+          "kind": "node"
+        },
+        {
+          "name": "errorText",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": "Error text displayed below the children slot (replaces helperText when present)",
+          "kind": "node"
+        },
+        {
+          "name": "size",
+          "type": "Size",
+          "required": false,
+          "description": "Size passed to the Label component",
+          "kind": "enum",
+          "options": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ]
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disabled state — muted colors and not-allowed cursor",
+          "kind": "boolean"
+        },
+        {
+          "name": "htmlFor",
+          "type": "string",
+          "required": false,
+          "description": "ID for the associated form control (used for label htmlFor)",
+          "kind": "string"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra CSS class names",
+          "kind": "string"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": "Inline styles (applied after token styles)",
+          "kind": "other"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Children",
+          "kind": "node"
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "required": false,
+          "description": "`data-testid` attribute",
+          "kind": "string"
+        }
+      ],
+      "html": "HTMLDivElement"
+    },
+    "Tag": {
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "Text content of the tag",
+          "kind": "string"
+        },
+        {
+          "name": "variant",
+          "type": "\"filled\" | \"outlined\"",
+          "required": false,
+          "description": "Visual style variant",
+          "kind": "enum",
+          "options": [
+            "filled",
+            "outlined"
+          ]
+        },
+        {
+          "name": "intent",
+          "type": "Intent",
+          "required": false,
+          "description": "Intent color theme",
+          "kind": "enum",
+          "options": [
+            "default",
+            "primary",
+            "secondary",
+            "tertiary",
+            "success",
+            "warning",
+            "danger",
+            "info",
+            "teal",
+            "orange",
+            "rose",
+            "indigo",
+            "mint",
+            "coal",
+            "white",
+            "black"
+          ]
+        },
+        {
+          "name": "size",
+          "type": "Size",
+          "required": false,
+          "description": "Size",
+          "kind": "enum",
+          "options": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ]
+        },
+        {
+          "name": "borderRadius",
+          "type": "TagBorderRadius",
+          "required": false,
+          "description": "Border radius",
+          "kind": "enum",
+          "options": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl",
+            "2xl",
+            "none",
+            "full"
+          ]
+        },
+        {
+          "name": "leadingIcon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Icon placed before label",
+          "kind": "node"
+        },
+        {
+          "name": "trailingIcon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Icon placed after label",
+          "kind": "node"
+        },
+        {
+          "name": "removeIcon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Custom remove icon node",
+          "kind": "node"
+        },
+        {
+          "name": "isSelected",
+          "type": "boolean",
+          "required": false,
+          "description": "Selected state",
+          "kind": "boolean"
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disabled state",
+          "kind": "boolean"
+        },
+        {
+          "name": "isGhost",
+          "type": "boolean",
+          "required": false,
+          "description": "Ghost / skeleton loading state",
+          "kind": "boolean"
+        },
+        {
+          "name": "onClick",
+          "type": "() => void",
+          "required": false,
+          "description": "Click handler — makes the tag interactive",
+          "kind": "function"
+        },
+        {
+          "name": "onRemove",
+          "type": "() => void",
+          "required": false,
+          "description": "Remove handler — fires independently from onClick",
+          "kind": "function"
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "required": false,
+          "description": "data-testid attribute",
+          "kind": "string"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra CSS class names",
+          "kind": "string"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": "Inline styles (applied after token styles)",
+          "kind": "other"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Children",
+          "kind": "node"
+        }
+      ],
+      "html": "HTMLSpanElement"
+    },
+    "Chip": {
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "Text content of the chip",
+          "kind": "string"
+        },
+        {
+          "name": "variant",
+          "type": "\"filled\" | \"outlined\"",
+          "required": false,
+          "description": "Visual style variant",
+          "kind": "enum",
+          "options": [
+            "filled",
+            "outlined"
+          ]
+        },
+        {
+          "name": "intent",
+          "type": "Intent",
+          "required": false,
+          "description": "Intent color theme",
+          "kind": "enum",
+          "options": [
+            "default",
+            "primary",
+            "secondary",
+            "tertiary",
+            "success",
+            "warning",
+            "danger",
+            "info",
+            "teal",
+            "orange",
+            "rose",
+            "indigo",
+            "mint",
+            "coal",
+            "white",
+            "black"
+          ]
+        },
+        {
+          "name": "size",
+          "type": "Size",
+          "required": false,
+          "description": "Size",
+          "kind": "enum",
+          "options": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ]
+        },
+        {
+          "name": "borderRadius",
+          "type": "ChipBorderRadius",
+          "required": false,
+          "description": "Border radius",
+          "kind": "enum",
+          "options": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl",
+            "2xl",
+            "none",
+            "full"
+          ]
+        },
+        {
+          "name": "leadingIcon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Icon placed before label",
+          "kind": "node"
+        },
+        {
+          "name": "trailingIcon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Icon placed after label",
+          "kind": "node"
+        },
+        {
+          "name": "removeIcon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Custom remove icon node",
+          "kind": "node"
+        },
+        {
+          "name": "isSelected",
+          "type": "boolean",
+          "required": false,
+          "description": "Selected state",
+          "kind": "boolean"
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disabled state",
+          "kind": "boolean"
+        },
+        {
+          "name": "isGhost",
+          "type": "boolean",
+          "required": false,
+          "description": "Ghost / skeleton loading state",
+          "kind": "boolean"
+        },
+        {
+          "name": "onClick",
+          "type": "() => void",
+          "required": false,
+          "description": "Click handler",
+          "kind": "function"
+        },
+        {
+          "name": "onRemove",
+          "type": "() => void",
+          "required": false,
+          "description": "Remove handler — fires independently from onClick",
+          "kind": "function"
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "required": false,
+          "description": "data-testid attribute",
+          "kind": "string"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra CSS class names",
+          "kind": "string"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": "Inline styles (applied after token styles)",
+          "kind": "other"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Children",
+          "kind": "node"
+        }
+      ],
+      "html": "HTMLSpanElement"
+    },
+    "Pill": {
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "Text content of the pill",
+          "kind": "string"
+        },
+        {
+          "name": "variant",
+          "type": "\"solid\" | \"subtle\" | \"outlined\"",
+          "required": false,
+          "description": "Visual style variant",
+          "kind": "enum",
+          "options": [
+            "solid",
+            "outlined",
+            "subtle"
+          ]
+        },
+        {
+          "name": "intent",
+          "type": "Intent",
+          "required": false,
+          "description": "Intent color",
+          "kind": "enum",
+          "options": [
+            "default",
+            "primary",
+            "secondary",
+            "tertiary",
+            "success",
+            "warning",
+            "danger",
+            "info",
+            "teal",
+            "orange",
+            "rose",
+            "indigo",
+            "mint",
+            "coal",
+            "white",
+            "black"
+          ]
+        },
+        {
+          "name": "size",
+          "type": "Size",
+          "required": false,
+          "description": "Size",
+          "kind": "enum",
+          "options": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ]
+        },
+        {
+          "name": "leadingIcon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Icon placed before label",
+          "kind": "node"
+        },
+        {
+          "name": "trailingIcon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Icon placed after label",
+          "kind": "node"
+        },
+        {
+          "name": "removeIcon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Custom remove icon node",
+          "kind": "node"
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disabled state",
+          "kind": "boolean"
+        },
+        {
+          "name": "isGhost",
+          "type": "boolean",
+          "required": false,
+          "description": "Ghost / skeleton loading state",
+          "kind": "boolean"
+        },
+        {
+          "name": "onClick",
+          "type": "() => void",
+          "required": false,
+          "description": "Click handler — makes the pill interactive",
+          "kind": "function"
+        },
+        {
+          "name": "onRemove",
+          "type": "() => void",
+          "required": false,
+          "description": "Remove handler — fires independently from onClick",
+          "kind": "function"
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "required": false,
+          "description": "data-testid attribute",
+          "kind": "string"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra CSS class names",
+          "kind": "string"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": "Inline styles (applied after token styles)",
+          "kind": "other"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Children",
+          "kind": "node"
+        }
+      ],
+      "html": "HTMLSpanElement"
+    },
+    "Calendar": {
+      "props": [
+        {
+          "name": "value",
+          "type": "Date | null",
+          "required": false,
+          "description": "Currently selected date",
+          "kind": "other"
+        },
+        {
+          "name": "rangeStart",
+          "type": "Date | null",
+          "required": false,
+          "description": "For range selection: start date",
+          "kind": "other"
+        },
+        {
+          "name": "rangeEnd",
+          "type": "Date | null",
+          "required": false,
+          "description": "For range selection: end date",
+          "kind": "other"
+        },
+        {
+          "name": "isRange",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether this is in range selection mode",
+          "kind": "boolean"
+        },
+        {
+          "name": "month",
+          "type": "Date",
+          "required": false,
+          "description": "Month to display (controlled)",
+          "kind": "other"
+        },
+        {
+          "name": "defaultMonth",
+          "type": "Date",
+          "required": false,
+          "description": "Default month to display (uncontrolled)",
+          "kind": "other"
+        },
+        {
+          "name": "onSelect",
+          "type": "(date: Date) => void",
+          "required": false,
+          "description": "Called when a date is selected",
+          "kind": "function"
+        },
+        {
+          "name": "onMonthChange",
+          "type": "(date: Date) => void",
+          "required": false,
+          "description": "Called when month changes",
+          "kind": "function"
+        },
+        {
+          "name": "isDateDisabled",
+          "type": "(date: Date) => boolean",
+          "required": false,
+          "description": "Function to determine if a date is disabled",
+          "kind": "function"
+        },
+        {
+          "name": "minDate",
+          "type": "Date",
+          "required": false,
+          "description": "Minimum selectable date",
+          "kind": "other"
+        },
+        {
+          "name": "maxDate",
+          "type": "Date",
+          "required": false,
+          "description": "Maximum selectable date",
+          "kind": "other"
+        },
+        {
+          "name": "weekStartsOn",
+          "type": "0 | 1",
+          "required": false,
+          "description": "Week starts on (0 = Sunday, 1 = Monday)",
+          "kind": "other"
+        },
+        {
+          "name": "intent",
+          "type": "Intent",
+          "required": false,
+          "description": "Intent color for selected state",
+          "kind": "enum",
+          "options": [
+            "default",
+            "primary",
+            "secondary",
+            "tertiary",
+            "success",
+            "warning",
+            "danger",
+            "info",
+            "teal",
+            "orange",
+            "rose",
+            "indigo",
+            "mint",
+            "coal",
+            "white",
+            "black"
+          ]
+        },
+        {
+          "name": "size",
+          "type": "Size",
+          "required": false,
+          "description": "Size",
+          "kind": "enum",
+          "options": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ]
+        },
+        {
+          "name": "showWeekNumbers",
+          "type": "boolean",
+          "required": false,
+          "description": "Show week numbers",
+          "kind": "boolean"
+        },
+        {
+          "name": "today",
+          "type": "Date",
+          "required": false,
+          "description": "Today's date override (for testing)",
+          "kind": "other"
+        },
+        {
+          "name": "yearRange",
+          "type": "{ start: number; end: number; }",
+          "required": false,
+          "description": "Year range for year selector (defaults to ±12 from current year)",
+          "kind": "other"
+        },
+        {
+          "name": "isBorderless",
+          "type": "boolean",
+          "required": false,
+          "description": "Remove border and border-radius from wrapper. Defaults to false.",
+          "kind": "boolean"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra CSS class names",
+          "kind": "string"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": "Inline styles (applied after token styles)",
+          "kind": "other"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Children",
+          "kind": "node"
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "required": false,
+          "description": "`data-testid` attribute",
+          "kind": "string"
+        }
+      ],
+      "html": "HTMLDivElement"
+    },
+    "TimeSelector": {
+      "props": [
+        {
+          "name": "value",
+          "type": "{ hours: number; minutes: number; seconds?: number; } | null",
+          "required": false,
+          "description": "Current time value",
+          "kind": "other"
+        },
+        {
+          "name": "onChange",
+          "type": "(time: { hours: number; minutes: number; seconds: number; }) => void",
+          "required": false,
+          "description": "Called when time changes (on every scroll selection)",
+          "kind": "function"
+        },
+        {
+          "name": "onSave",
+          "type": "(time: { hours: number; minutes: number; seconds: number; }) => void",
+          "required": false,
+          "description": "Called when user clicks Save/confirm",
+          "kind": "function"
+        },
+        {
+          "name": "onCancel",
+          "type": "() => void",
+          "required": false,
+          "description": "Called when user clicks Cancel",
+          "kind": "function"
+        },
+        {
+          "name": "format",
+          "type": "\"12h\" | \"24h\"",
+          "required": false,
+          "description": "12-hour or 24-hour format",
+          "kind": "enum",
+          "options": [
+            "12h",
+            "24h"
+          ]
+        },
+        {
+          "name": "minuteStep",
+          "type": "number",
+          "required": false,
+          "description": "Minute step interval",
+          "kind": "number"
+        },
+        {
+          "name": "secondStep",
+          "type": "number",
+          "required": false,
+          "description": "Second step interval",
+          "kind": "number"
+        },
+        {
+          "name": "showSeconds",
+          "type": "boolean",
+          "required": false,
+          "description": "Show seconds column",
+          "kind": "boolean"
+        },
+        {
+          "name": "intent",
+          "type": "Intent",
+          "required": false,
+          "description": "Intent color",
+          "kind": "enum",
+          "options": [
+            "default",
+            "primary",
+            "secondary",
+            "tertiary",
+            "success",
+            "warning",
+            "danger",
+            "info",
+            "teal",
+            "orange",
+            "rose",
+            "indigo",
+            "mint",
+            "coal",
+            "white",
+            "black"
+          ]
+        },
+        {
+          "name": "size",
+          "type": "Size",
+          "required": false,
+          "description": "Size",
+          "kind": "enum",
+          "options": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ]
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disabled state (entire component)",
+          "kind": "boolean"
+        },
+        {
+          "name": "minTime",
+          "type": "{ hours: number; minutes: number; }",
+          "required": false,
+          "description": "Min time constraint",
+          "kind": "other"
+        },
+        {
+          "name": "maxTime",
+          "type": "{ hours: number; minutes: number; }",
+          "required": false,
+          "description": "Max time constraint",
+          "kind": "other"
+        },
+        {
+          "name": "isTimeDisabled",
+          "type": "(time: { hours: number; minutes: number; seconds: number; }) => boolean",
+          "required": false,
+          "description": "Function to disable specific time slots",
+          "kind": "function"
+        },
+        {
+          "name": "selectedDate",
+          "type": "Date | null",
+          "required": false,
+          "description": "Selected date — used with minDateTime/maxDateTime to auto-calculate time constraints",
+          "kind": "other"
+        },
+        {
+          "name": "minDateTime",
+          "type": "Date",
+          "required": false,
+          "description": "Minimum datetime — when selectedDate matches this date, minTime is derived",
+          "kind": "other"
+        },
+        {
+          "name": "maxDateTime",
+          "type": "Date",
+          "required": false,
+          "description": "Maximum datetime — when selectedDate matches this date, maxTime is derived",
+          "kind": "other"
+        },
+        {
+          "name": "showHeader",
+          "type": "boolean",
+          "required": false,
+          "description": "Show header section",
+          "kind": "boolean"
+        },
+        {
+          "name": "header",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Custom header content (default: shows current selected time)",
+          "kind": "node"
+        },
+        {
+          "name": "showFooter",
+          "type": "boolean",
+          "required": false,
+          "description": "Show footer section",
+          "kind": "boolean"
+        },
+        {
+          "name": "footer",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Custom footer content (default: Cancel + Save buttons)",
+          "kind": "node"
+        },
+        {
+          "name": "height",
+          "type": "string | number",
+          "required": false,
+          "description": "Custom height for the entire component (e.g. \"300px\", \"100%\"). Content area will fill remaining space after header/footer.",
+          "kind": "other"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra CSS class names",
+          "kind": "string"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": "Inline styles (applied after token styles)",
+          "kind": "other"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Children",
+          "kind": "node"
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "required": false,
+          "description": "`data-testid` attribute",
+          "kind": "string"
+        }
+      ],
+      "html": "HTMLDivElement"
+    },
+    "DatePicker": {
+      "props": [
+        {
+          "name": "value",
+          "type": "Date | null",
+          "required": false,
+          "description": "Selected date (single mode)",
+          "kind": "other"
+        },
+        {
+          "name": "onChange",
+          "type": "(date: Date | null) => void",
+          "required": false,
+          "description": "Called when date selected (single mode). Returns `Date | null`. With showTime: includes hours/minutes/seconds. When footer is shown, fires on OK click (not on calendar click).",
+          "kind": "function"
+        },
+        {
+          "name": "isRange",
+          "type": "boolean",
+          "required": false,
+          "description": "Range selection mode",
+          "kind": "boolean"
+        },
+        {
+          "name": "rangeStart",
+          "type": "Date | null",
+          "required": false,
+          "description": "Range start (range mode)",
+          "kind": "other"
+        },
+        {
+          "name": "rangeEnd",
+          "type": "Date | null",
+          "required": false,
+          "description": "Range end (range mode)",
+          "kind": "other"
+        },
+        {
+          "name": "onRangeChange",
+          "type": "(start: Date | null, end: Date | null) => void",
+          "required": false,
+          "description": "Called when range changes (range mode). Returns `(start: Date | null, end: Date | null)`. With showTime: dates include hours/minutes/seconds. When footer is shown, fires on OK click.",
+          "kind": "function"
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "description": "Placeholder text",
+          "kind": "string"
+        },
+        {
+          "name": "formatDate",
+          "type": "(date: Date) => string",
+          "required": false,
+          "description": "Date display format function",
+          "kind": "function"
+        },
+        {
+          "name": "formatRange",
+          "type": "(start: Date, end: Date) => string",
+          "required": false,
+          "description": "Range display format function",
+          "kind": "function"
+        },
+        {
+          "name": "presets",
+          "type": "DatePickerPreset[] | false",
+          "required": false,
+          "description": "Quick-selection presets. Pass `false` to hide sidebar. Defaults to built-in presets.",
+          "kind": "other"
+        },
+        {
+          "name": "sidebar",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Custom left sidebar content — replaces the preset list entirely",
+          "kind": "node"
+        },
+        {
+          "name": "isDateDisabled",
+          "type": "(date: Date) => boolean",
+          "required": false,
+          "description": "Function to disable specific dates",
+          "kind": "function"
+        },
+        {
+          "name": "minDate",
+          "type": "Date",
+          "required": false,
+          "description": "Minimum date",
+          "kind": "other"
+        },
+        {
+          "name": "maxDate",
+          "type": "Date",
+          "required": false,
+          "description": "Maximum date",
+          "kind": "other"
+        },
+        {
+          "name": "intent",
+          "type": "Intent",
+          "required": false,
+          "description": "Intent color",
+          "kind": "enum",
+          "options": [
+            "default",
+            "primary",
+            "secondary",
+            "tertiary",
+            "success",
+            "warning",
+            "danger",
+            "info",
+            "teal",
+            "orange",
+            "rose",
+            "indigo",
+            "mint",
+            "coal",
+            "white",
+            "black"
+          ]
+        },
+        {
+          "name": "size",
+          "type": "Size",
+          "required": false,
+          "description": "Input size",
+          "kind": "enum",
+          "options": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ]
+        },
+        {
+          "name": "variant",
+          "type": "InputVariant",
+          "required": false,
+          "description": "Input variant",
+          "kind": "enum",
+          "options": [
+            "outline",
+            "soft",
+            "plain"
+          ]
+        },
+        {
+          "name": "weekStartsOn",
+          "type": "0 | 1",
+          "required": false,
+          "description": "Week starts on",
+          "kind": "other"
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disabled",
+          "kind": "boolean"
+        },
+        {
+          "name": "isInvalid",
+          "type": "boolean",
+          "required": false,
+          "description": "Invalid state",
+          "kind": "boolean"
+        },
+        {
+          "name": "isClearable",
+          "type": "boolean",
+          "required": false,
+          "description": "Clearable (show X to clear)",
+          "kind": "boolean"
+        },
+        {
+          "name": "closeOnSelect",
+          "type": "boolean",
+          "required": false,
+          "description": "Close popup after selection",
+          "kind": "boolean"
+        },
+        {
+          "name": "showFooter",
+          "type": "boolean",
+          "required": false,
+          "description": "Show footer with Cancel/OK buttons. When true, selection is only applied on OK click. Note: always forced to true when `showTime` is enabled (time requires explicit confirmation).",
+          "kind": "boolean"
+        },
+        {
+          "name": "onOk",
+          "type": "(value: Date | null, rangeStart?: Date | null, rangeEnd?: Date | null) => void",
+          "required": false,
+          "description": "Called when OK button is clicked. Fires after onChange/onRangeChange. Receives the final applied date(s). Only fires when footer is visible.",
+          "kind": "function"
+        },
+        {
+          "name": "showTime",
+          "type": "boolean",
+          "required": false,
+          "description": "Show time picker below the calendar",
+          "kind": "boolean"
+        },
+        {
+          "name": "timeFormat",
+          "type": "\"12h\" | \"24h\"",
+          "required": false,
+          "description": "Time format (12h or 24h). Only used when showTime is true.",
+          "kind": "enum",
+          "options": [
+            "12h",
+            "24h"
+          ]
+        },
+        {
+          "name": "showSeconds",
+          "type": "boolean",
+          "required": false,
+          "description": "Show seconds in the time picker. Only used when showTime is true.",
+          "kind": "boolean"
+        },
+        {
+          "name": "minuteStep",
+          "type": "number",
+          "required": false,
+          "description": "Minute step interval for time picker",
+          "kind": "number"
+        },
+        {
+          "name": "calendarSize",
+          "type": "Size",
+          "required": false,
+          "description": "Calendar size",
+          "kind": "enum",
+          "options": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ]
+        },
+        {
+          "name": "placement",
+          "type": "DropdownPlacement",
+          "required": false,
+          "description": "Dropdown placement relative to trigger. Defaults to \"auto\" (flips based on available space).",
+          "kind": "enum",
+          "options": [
+            "left",
+            "right",
+            "auto",
+            "top",
+            "bottom",
+            "top-start",
+            "top-end",
+            "bottom-start",
+            "bottom-end",
+            "left-start",
+            "left-end",
+            "right-start",
+            "right-end"
+          ]
+        },
+        {
+          "name": "rangeSeparator",
+          "type": "string",
+          "required": false,
+          "description": "Range separator string displayed between start and end dates. Defaults to \" – \".",
+          "kind": "string"
+        },
+        {
+          "name": "iconPosition",
+          "type": "\"left\" | \"right\"",
+          "required": false,
+          "description": "Position of the calendar icon in the input. Defaults to \"left\".",
+          "kind": "enum",
+          "options": [
+            "left",
+            "right"
+          ]
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode | false",
+          "required": false,
+          "description": "Custom icon element to replace the default calendar icon. Pass `false` to hide the icon entirely.",
+          "kind": "node"
+        },
+        {
+          "name": "isGhost",
+          "type": "boolean",
+          "required": false,
+          "description": "Ghost/skeleton mode — renders shimmer placeholder instead of input",
+          "kind": "boolean"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra CSS class names",
+          "kind": "string"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": "Inline styles (applied after token styles)",
+          "kind": "other"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Children",
+          "kind": "node"
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "required": false,
+          "description": "`data-testid` attribute",
+          "kind": "string"
+        }
+      ]
+    },
+    "TimePicker": {
+      "props": [
+        {
+          "name": "value",
+          "type": "{ hours: number; minutes: number; seconds?: number; } | null",
+          "required": false,
+          "description": "Selected time value",
+          "kind": "other"
+        },
+        {
+          "name": "onChange",
+          "type": "(time: { hours: number; minutes: number; seconds: number; } | null) => void",
+          "required": false,
+          "description": "Called when time is applied. When footer shown: fires on OK. Without footer: fires on every change.",
+          "kind": "function"
+        },
+        {
+          "name": "onOk",
+          "type": "(time: { hours: number; minutes: number; seconds: number; } | null, rangeStart?: { hours: number; minutes: number; seconds: number; } | null, rangeEnd?: { hours: number; minutes: number; seconds: number; } | null) => void",
+          "required": false,
+          "description": "Called when OK button is clicked. Fires after onChange/onRangeChange. Only when footer is visible.",
+          "kind": "function"
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "description": "Placeholder text",
+          "kind": "string"
+        },
+        {
+          "name": "formatTime",
+          "type": "(time: { hours: number; minutes: number; seconds: number; }) => string",
+          "required": false,
+          "description": "Custom display format function",
+          "kind": "function"
+        },
+        {
+          "name": "format",
+          "type": "\"12h\" | \"24h\"",
+          "required": false,
+          "description": "Time format (12h or 24h)",
+          "kind": "enum",
+          "options": [
+            "12h",
+            "24h"
+          ]
+        },
+        {
+          "name": "showSeconds",
+          "type": "boolean",
+          "required": false,
+          "description": "Show seconds column",
+          "kind": "boolean"
+        },
+        {
+          "name": "minuteStep",
+          "type": "number",
+          "required": false,
+          "description": "Minute step interval",
+          "kind": "number"
+        },
+        {
+          "name": "secondStep",
+          "type": "number",
+          "required": false,
+          "description": "Second step interval",
+          "kind": "number"
+        },
+        {
+          "name": "showFooter",
+          "type": "boolean",
+          "required": false,
+          "description": "Show footer with Cancel/OK buttons",
+          "kind": "boolean"
+        },
+        {
+          "name": "intent",
+          "type": "Intent",
+          "required": false,
+          "description": "Intent color",
+          "kind": "enum",
+          "options": [
+            "default",
+            "primary",
+            "secondary",
+            "tertiary",
+            "success",
+            "warning",
+            "danger",
+            "info",
+            "teal",
+            "orange",
+            "rose",
+            "indigo",
+            "mint",
+            "coal",
+            "white",
+            "black"
+          ]
+        },
+        {
+          "name": "size",
+          "type": "Size",
+          "required": false,
+          "description": "Input size",
+          "kind": "enum",
+          "options": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ]
+        },
+        {
+          "name": "variant",
+          "type": "InputVariant",
+          "required": false,
+          "description": "Input variant",
+          "kind": "enum",
+          "options": [
+            "outline",
+            "soft",
+            "plain"
+          ]
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disabled",
+          "kind": "boolean"
+        },
+        {
+          "name": "isInvalid",
+          "type": "boolean",
+          "required": false,
+          "description": "Invalid state",
+          "kind": "boolean"
+        },
+        {
+          "name": "isClearable",
+          "type": "boolean",
+          "required": false,
+          "description": "Clearable",
+          "kind": "boolean"
+        },
+        {
+          "name": "minTime",
+          "type": "{ hours: number; minutes: number; }",
+          "required": false,
+          "description": "Min time constraint",
+          "kind": "other"
+        },
+        {
+          "name": "maxTime",
+          "type": "{ hours: number; minutes: number; }",
+          "required": false,
+          "description": "Max time constraint",
+          "kind": "other"
+        },
+        {
+          "name": "isTimeDisabled",
+          "type": "(time: { hours: number; minutes: number; seconds: number; }) => boolean",
+          "required": false,
+          "description": "Function to disable specific time slots",
+          "kind": "function"
+        },
+        {
+          "name": "disableBeforeNow",
+          "type": "boolean",
+          "required": false,
+          "description": "Disable all times before the current time (now). Useful for \"future only\" time selection.",
+          "kind": "boolean"
+        },
+        {
+          "name": "disableAfterNow",
+          "type": "boolean",
+          "required": false,
+          "description": "Disable all times after the current time (now). Useful for \"past only\" time selection.",
+          "kind": "boolean"
+        },
+        {
+          "name": "placement",
+          "type": "DropdownPlacement",
+          "required": false,
+          "description": "Dropdown placement",
+          "kind": "enum",
+          "options": [
+            "left",
+            "right",
+            "auto",
+            "top",
+            "bottom",
+            "top-start",
+            "top-end",
+            "bottom-start",
+            "bottom-end",
+            "left-start",
+            "left-end",
+            "right-start",
+            "right-end"
+          ]
+        },
+        {
+          "name": "iconPosition",
+          "type": "\"left\" | \"right\"",
+          "required": false,
+          "description": "Icon position",
+          "kind": "enum",
+          "options": [
+            "left",
+            "right"
+          ]
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode | false",
+          "required": false,
+          "description": "Custom icon or false to hide",
+          "kind": "node"
+        },
+        {
+          "name": "isGhost",
+          "type": "boolean",
+          "required": false,
+          "description": "Ghost/skeleton mode",
+          "kind": "boolean"
+        },
+        {
+          "name": "isRange",
+          "type": "boolean",
+          "required": false,
+          "description": "Range mode — select start and end time",
+          "kind": "boolean"
+        },
+        {
+          "name": "rangeStart",
+          "type": "{ hours: number; minutes: number; seconds?: number; } | null",
+          "required": false,
+          "description": "Range start time",
+          "kind": "other"
+        },
+        {
+          "name": "rangeEnd",
+          "type": "{ hours: number; minutes: number; seconds?: number; } | null",
+          "required": false,
+          "description": "Range end time",
+          "kind": "other"
+        },
+        {
+          "name": "onRangeChange",
+          "type": "(start: { hours: number; minutes: number; seconds: number; } | null, end: { hours: number; minutes: number; seconds: number; } | null) => void",
+          "required": false,
+          "description": "Called when range changes. End time is always > start time.",
+          "kind": "function"
+        },
+        {
+          "name": "rangeSeparator",
+          "type": "string",
+          "required": false,
+          "description": "Separator between start and end in input display. Defaults to \" – \"",
+          "kind": "string"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra CSS class names",
+          "kind": "string"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": "Inline styles (applied after token styles)",
+          "kind": "other"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Children",
+          "kind": "node"
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "required": false,
+          "description": "`data-testid` attribute",
+          "kind": "string"
+        }
+      ]
+    },
+    "Popover": {
+      "props": [
+        {
+          "name": "triggerRef",
+          "type": "React.RefObject<HTMLElement | null>",
+          "required": true,
+          "description": "",
+          "kind": "other"
+        },
+        {
+          "name": "isOpen",
+          "type": "boolean",
+          "required": true,
+          "description": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "required": false,
+          "description": "",
+          "kind": "function"
+        },
+        {
+          "name": "placement",
+          "type": "DropdownPlacement",
+          "required": false,
+          "description": "",
+          "kind": "enum",
+          "options": [
+            "left",
+            "right",
+            "auto",
+            "top",
+            "bottom",
+            "top-start",
+            "top-end",
+            "bottom-start",
+            "bottom-end",
+            "left-start",
+            "left-end",
+            "right-start",
+            "right-end"
+          ]
+        },
+        {
+          "name": "offset",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "kind": "number"
+        },
+        {
+          "name": "closeOnOutsideClick",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "closeOnEscape",
+          "type": "boolean",
+          "required": false,
+          "description": "",
+          "kind": "boolean"
+        },
+        {
+          "name": "positionStrategy",
+          "type": "PopoverPositionStrategy",
+          "required": false,
+          "description": "Position strategy for portal coordinates",
+          "kind": "enum",
+          "options": [
+            "absolute",
+            "fixed"
+          ]
+        },
+        {
+          "name": "zIndex",
+          "type": "number",
+          "required": false,
+          "description": "",
+          "kind": "number"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "",
+          "kind": "node"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "kind": "string"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": "",
+          "kind": "other"
+        }
+      ]
+    },
+    "ExTable": {
+      "props": [
+        {
+          "name": "rounded",
+          "type": "boolean",
+          "required": false,
+          "description": "Show rounded corners on wrapper",
+          "kind": "boolean"
+        },
+        {
+          "name": "bordered",
+          "type": "boolean",
+          "required": false,
+          "description": "Show outer border on wrapper",
+          "kind": "boolean"
+        },
+        {
+          "name": "striped",
+          "type": "boolean",
+          "required": false,
+          "description": "Striped rows",
+          "kind": "boolean"
+        },
+        {
+          "name": "hoverable",
+          "type": "boolean",
+          "required": false,
+          "description": "Highlight rows on hover",
+          "kind": "boolean"
+        },
+        {
+          "name": "compact",
+          "type": "boolean",
+          "required": false,
+          "description": "Compact padding",
+          "kind": "boolean"
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "required": false,
+          "description": "Table size",
+          "kind": "enum",
+          "options": [
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        {
+          "name": "stickyHeader",
+          "type": "boolean",
+          "required": false,
+          "description": "Sticky header — header stays at top when scrolling vertically",
+          "kind": "boolean"
+        },
+        {
+          "name": "scroll",
+          "type": "TableScroll",
+          "required": false,
+          "description": "Scroll configuration for horizontal/vertical scrolling",
+          "kind": "other"
+        },
+        {
+          "name": "wrapperClassName",
+          "type": "string",
+          "required": false,
+          "description": "Custom className for the wrapper div",
+          "kind": "string"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra CSS class names",
+          "kind": "string"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": "Inline styles (applied after token styles)",
+          "kind": "other"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Children",
+          "kind": "node"
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "required": false,
+          "description": "`data-testid` attribute",
+          "kind": "string"
+        }
+      ],
+      "html": "HTMLTableElement"
+    },
+    "TableHeader": {
+      "props": [
+        {
+          "name": "bgColor",
+          "type": "string",
+          "required": false,
+          "description": "Custom background color (any CSS color value). Defaults to brand-tertiary-100",
+          "kind": "string"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra CSS class names",
+          "kind": "string"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": "Inline styles (applied after token styles)",
+          "kind": "other"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Children",
+          "kind": "node"
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "required": false,
+          "description": "`data-testid` attribute",
+          "kind": "string"
+        }
+      ],
+      "html": "HTMLTableSectionElement"
+    },
+    "TableHeaderCell": {
+      "props": [
+        {
+          "name": "title",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": "Primary title text",
+          "kind": "node"
+        },
+        {
+          "name": "subtitle",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": "Secondary subtitle text",
+          "kind": "node"
+        },
+        {
+          "name": "extra",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": "Extra tertiary text",
+          "kind": "node"
+        },
+        {
+          "name": "align",
+          "type": "\"left\" | \"center\" | \"right\"",
+          "required": false,
+          "description": "Text alignment",
+          "kind": "enum",
+          "options": [
+            "left",
+            "center",
+            "right"
+          ]
+        },
+        {
+          "name": "width",
+          "type": "string",
+          "required": false,
+          "description": "Column width",
+          "kind": "string"
+        },
+        {
+          "name": "minWidth",
+          "type": "string",
+          "required": false,
+          "description": "Minimum column width",
+          "kind": "string"
+        },
+        {
+          "name": "maxWidth",
+          "type": "string",
+          "required": false,
+          "description": "Maximum column width",
+          "kind": "string"
+        },
+        {
+          "name": "borderLeft",
+          "type": "boolean",
+          "required": false,
+          "description": "Show left border on this cell",
+          "kind": "boolean"
+        },
+        {
+          "name": "borderRight",
+          "type": "boolean",
+          "required": false,
+          "description": "Show right border on this cell",
+          "kind": "boolean"
+        },
+        {
+          "name": "borderColor",
+          "type": "string",
+          "required": false,
+          "description": "Custom border color (CSS value). Defaults to token border color",
+          "kind": "string"
+        },
+        {
+          "name": "borderWidth",
+          "type": "string",
+          "required": false,
+          "description": "Custom border width (CSS value, e.g. \"2px\"). Defaults to 1px token",
+          "kind": "string"
+        },
+        {
+          "name": "fixed",
+          "type": "\"left\" | \"right\"",
+          "required": false,
+          "description": "Sticky column position",
+          "kind": "enum",
+          "options": [
+            "left",
+            "right"
+          ]
+        },
+        {
+          "name": "fixedOffset",
+          "type": "string | number",
+          "required": false,
+          "description": "Offset for sticky positioning (e.g. \"0\", \"48px\")",
+          "kind": "other"
+        },
+        {
+          "name": "sortable",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether this column is sortable — shows sort icons",
+          "kind": "boolean"
+        },
+        {
+          "name": "sortOrder",
+          "type": "\"asc\" | \"desc\" | null",
+          "required": false,
+          "description": "Current sort order for this column",
+          "kind": "enum",
+          "options": [
+            "desc",
+            "asc"
+          ]
+        },
+        {
+          "name": "onSort",
+          "type": "() => void",
+          "required": false,
+          "description": "Called when sort is triggered",
+          "kind": "function"
+        },
+        {
+          "name": "verticalAlign",
+          "type": "\"top\" | \"middle\" | \"bottom\"",
+          "required": false,
+          "description": "Vertical alignment of header cell content. Defaults to \"top\"",
+          "kind": "enum",
+          "options": [
+            "top",
+            "bottom",
+            "middle"
+          ]
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra CSS class names",
+          "kind": "string"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": "Inline styles (applied after token styles)",
+          "kind": "other"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Children",
+          "kind": "node"
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "required": false,
+          "description": "`data-testid` attribute",
+          "kind": "string"
+        }
+      ],
+      "html": "HTMLTableCellElement"
+    },
+    "TableBody": {
+      "props": [
+        {
+          "name": "bgColor",
+          "type": "string",
+          "required": false,
+          "description": "Custom background color (any CSS color value). Defaults to white",
+          "kind": "string"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra CSS class names",
+          "kind": "string"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": "Inline styles (applied after token styles)",
+          "kind": "other"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Children",
+          "kind": "node"
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "required": false,
+          "description": "`data-testid` attribute",
+          "kind": "string"
+        }
+      ],
+      "html": "HTMLTableSectionElement"
+    },
+    "TableRow": {
+      "props": [
+        {
+          "name": "selected",
+          "type": "boolean",
+          "required": false,
+          "description": "Selected state",
+          "kind": "boolean"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disabled state",
+          "kind": "boolean"
+        },
+        {
+          "name": "borderless",
+          "type": "boolean",
+          "required": false,
+          "description": "Hide row border",
+          "kind": "boolean"
+        },
+        {
+          "name": "isGhost",
+          "type": "boolean",
+          "required": false,
+          "description": "Show shimmer/skeleton for all cells in this row",
+          "kind": "boolean"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra CSS class names",
+          "kind": "string"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": "Inline styles (applied after token styles)",
+          "kind": "other"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Children",
+          "kind": "node"
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "required": false,
+          "description": "`data-testid` attribute",
+          "kind": "string"
+        }
+      ],
+      "html": "HTMLTableRowElement"
+    },
+    "TableRowLabel": {
+      "props": [
+        {
+          "name": "fixed",
+          "type": "\"left\" | \"right\"",
+          "required": false,
+          "description": "Sticky column position",
+          "kind": "enum",
+          "options": [
+            "left",
+            "right"
+          ]
+        },
+        {
+          "name": "fixedOffset",
+          "type": "string | number",
+          "required": false,
+          "description": "Offset for sticky positioning",
+          "kind": "other"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra CSS class names",
+          "kind": "string"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": "Inline styles (applied after token styles)",
+          "kind": "other"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Children",
+          "kind": "node"
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "required": false,
+          "description": "`data-testid` attribute",
+          "kind": "string"
+        }
+      ],
+      "html": "HTMLTableCellElement"
+    },
+    "TableCell": {
+      "props": [
+        {
+          "name": "title",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": "Primary title text",
+          "kind": "node"
+        },
+        {
+          "name": "subtitle",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": "Secondary subtitle text",
+          "kind": "node"
+        },
+        {
+          "name": "extra",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": "Extra tertiary text",
+          "kind": "node"
+        },
+        {
+          "name": "align",
+          "type": "\"left\" | \"center\" | \"right\"",
+          "required": false,
+          "description": "Text alignment",
+          "kind": "enum",
+          "options": [
+            "left",
+            "center",
+            "right"
+          ]
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false,
+          "description": "Render as a link",
+          "kind": "string"
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "required": false,
+          "description": "Link target",
+          "kind": "string"
+        },
+        {
+          "name": "prefixIcon",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": "Icon before content",
+          "kind": "node"
+        },
+        {
+          "name": "suffixIcon",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": "Icon after content",
+          "kind": "node"
+        },
+        {
+          "name": "width",
+          "type": "string",
+          "required": false,
+          "description": "Column width",
+          "kind": "string"
+        },
+        {
+          "name": "minWidth",
+          "type": "string",
+          "required": false,
+          "description": "Minimum column width",
+          "kind": "string"
+        },
+        {
+          "name": "maxWidth",
+          "type": "string",
+          "required": false,
+          "description": "Maximum column width",
+          "kind": "string"
+        },
+        {
+          "name": "borderLeft",
+          "type": "boolean",
+          "required": false,
+          "description": "Show left border on this cell",
+          "kind": "boolean"
+        },
+        {
+          "name": "borderRight",
+          "type": "boolean",
+          "required": false,
+          "description": "Show right border on this cell",
+          "kind": "boolean"
+        },
+        {
+          "name": "borderColor",
+          "type": "string",
+          "required": false,
+          "description": "Custom border color (CSS value). Defaults to token border color",
+          "kind": "string"
+        },
+        {
+          "name": "borderWidth",
+          "type": "string",
+          "required": false,
+          "description": "Custom border width (CSS value, e.g. \"2px\"). Defaults to 1px token",
+          "kind": "string"
+        },
+        {
+          "name": "fixed",
+          "type": "\"left\" | \"right\"",
+          "required": false,
+          "description": "Sticky column position",
+          "kind": "enum",
+          "options": [
+            "left",
+            "right"
+          ]
+        },
+        {
+          "name": "fixedOffset",
+          "type": "string | number",
+          "required": false,
+          "description": "Offset for sticky positioning (e.g. \"0\", \"48px\")",
+          "kind": "other"
+        },
+        {
+          "name": "isGhost",
+          "type": "boolean",
+          "required": false,
+          "description": "Show shimmer/skeleton for this cell (auto-sizes to content if children/title provided)",
+          "kind": "boolean"
+        },
+        {
+          "name": "ghostWidth",
+          "type": "string",
+          "required": false,
+          "description": "Custom ghost shimmer width",
+          "kind": "string"
+        },
+        {
+          "name": "ghostHeight",
+          "type": "string",
+          "required": false,
+          "description": "Custom ghost shimmer height",
+          "kind": "string"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra CSS class names",
+          "kind": "string"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": "Inline styles (applied after token styles)",
+          "kind": "other"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Children",
+          "kind": "node"
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "required": false,
+          "description": "`data-testid` attribute",
+          "kind": "string"
+        }
+      ],
+      "html": "HTMLTableCellElement"
+    },
+    "Table": {
+      "props": [
+        {
+          "name": "columns",
+          "type": "TableColumn<T>[]",
+          "required": true,
+          "description": "Column definitions",
+          "kind": "other"
+        },
+        {
+          "name": "dataSource",
+          "type": "T[]",
+          "required": true,
+          "description": "Data rows",
+          "kind": "other"
+        },
+        {
+          "name": "rowKey",
+          "type": "keyof T & string",
+          "required": false,
+          "description": "Unique key field in data (defaults to \"id\")",
+          "kind": "other"
+        },
+        {
+          "name": "rowClassName",
+          "type": "string | ((record: T, index: number) => string)",
+          "required": false,
+          "description": "Custom row className",
+          "kind": "function"
+        },
+        {
+          "name": "selectedRowKeys",
+          "type": "(string | number)[]",
+          "required": false,
+          "description": "Selected row keys",
+          "kind": "other"
+        },
+        {
+          "name": "rowSelection",
+          "type": "{ /** Selection type */ type: \"checkbox\" | \"radio\"; /** Currently selected row keys */ selectedRowKeys: (string | number)[]; /** Called when selection changes — receives selected keys and full row data */ onChange: (selectedKeys: (string | number)[], selectedRows: T[]) => void; /** Column width for selection column */ columnWidth?: string; /** Fix selection column to left */ fixed?: boolean; }",
+          "required": false,
+          "description": "Row selection configuration (checkbox or radio)",
+          "kind": "other"
+        },
+        {
+          "name": "sortState",
+          "type": "{ columnKey: string; order: \"asc\" | \"desc\"; } | null",
+          "required": false,
+          "description": "Controlled sort state",
+          "kind": "other"
+        },
+        {
+          "name": "onSortChange",
+          "type": "(sortState: { columnKey: string; order: \"asc\" | \"desc\"; } | null) => void",
+          "required": false,
+          "description": "Called when a sortable column header is clicked",
+          "kind": "function"
+        },
+        {
+          "name": "expandable",
+          "type": "{ /** Render the expanded content for a row */ expandedRowRender: (record: T, index: number) => React.ReactNode; /** Position of the expand toggle column: \"start\" (default), \"end\", or a column key */ togglePosition?: \"start\" | \"end\" | string; /** Custom toggle element (receives expanded state). Defaults to chevron icon */ expandToggle?: (expanded: boolean, record: T) => React.ReactNode; /** Controlled expanded row keys. If not provided, uses internal state */ expandedRowKeys?: (string | number)[]; /** Called when expanded rows change */ onExpandChange?: (expandedKeys: (string | number)[]) => void; /** Width of the expand toggle column */ columnWidth?: string; /** Whether only one row can be expanded at a time (accordion mode) */ accordion?: boolean; }",
+          "required": false,
+          "description": "Row accordion / expandable configuration",
+          "kind": "node"
+        },
+        {
+          "name": "onRow",
+          "type": "(record: T, index: number) => HTMLAttributes<HTMLTableRowElement>",
+          "required": false,
+          "description": "Row click handler",
+          "kind": "function"
+        },
+        {
+          "name": "headerBgColor",
+          "type": "string",
+          "required": false,
+          "description": "Header background color",
+          "kind": "string"
+        },
+        {
+          "name": "bodyBgColor",
+          "type": "string",
+          "required": false,
+          "description": "Body background color",
+          "kind": "string"
+        },
+        {
+          "name": "isGhost",
+          "type": "boolean",
+          "required": false,
+          "description": "Show ghost/shimmer for all body rows",
+          "kind": "boolean"
+        },
+        {
+          "name": "ghostRowsCount",
+          "type": "number",
+          "required": false,
+          "description": "Number of ghost rows to display (default: 5)",
+          "kind": "number"
+        },
+        {
+          "name": "ghostRows",
+          "type": "number[]",
+          "required": false,
+          "description": "Array of specific row indices (0-based) to show as ghost",
+          "kind": "other"
+        },
+        {
+          "name": "rounded",
+          "type": "boolean",
+          "required": false,
+          "description": "Show rounded corners on wrapper",
+          "kind": "boolean"
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "required": false,
+          "description": "Table size",
+          "kind": "enum",
+          "options": [
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        {
+          "name": "bordered",
+          "type": "boolean",
+          "required": false,
+          "description": "Show outer border on wrapper",
+          "kind": "boolean"
+        },
+        {
+          "name": "striped",
+          "type": "boolean",
+          "required": false,
+          "description": "Striped rows",
+          "kind": "boolean"
+        },
+        {
+          "name": "hoverable",
+          "type": "boolean",
+          "required": false,
+          "description": "Highlight rows on hover",
+          "kind": "boolean"
+        },
+        {
+          "name": "compact",
+          "type": "boolean",
+          "required": false,
+          "description": "Compact padding",
+          "kind": "boolean"
+        },
+        {
+          "name": "stickyHeader",
+          "type": "boolean",
+          "required": false,
+          "description": "Sticky header — header stays at top when scrolling vertically",
+          "kind": "boolean"
+        },
+        {
+          "name": "scroll",
+          "type": "TableScroll",
+          "required": false,
+          "description": "Scroll configuration for horizontal/vertical scrolling",
+          "kind": "other"
+        },
+        {
+          "name": "wrapperClassName",
+          "type": "string",
+          "required": false,
+          "description": "Custom className for the wrapper div",
+          "kind": "string"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra CSS class names",
+          "kind": "string"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": "Inline styles (applied after token styles)",
+          "kind": "other"
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "required": false,
+          "description": "`data-testid` attribute",
+          "kind": "string"
+        }
+      ]
+    },
+    "Modal": {
+      "props": [
+        {
+          "name": "isOpen",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether the modal is visible",
+          "kind": "boolean"
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "required": false,
+          "description": "Called when the modal requests to close",
+          "kind": "function"
+        },
+        {
+          "name": "placement",
+          "type": "ModalPlacement",
+          "required": false,
+          "description": "Placement / style of the modal",
+          "kind": "enum",
+          "options": [
+            "left",
+            "center",
+            "right",
+            "top",
+            "bottom",
+            "fullscreen"
+          ]
+        },
+        {
+          "name": "size",
+          "type": "Size",
+          "required": false,
+          "description": "Size preset for center modals",
+          "kind": "enum",
+          "options": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ]
+        },
+        {
+          "name": "width",
+          "type": "string",
+          "required": false,
+          "description": "Custom width (overrides size)",
+          "kind": "string"
+        },
+        {
+          "name": "height",
+          "type": "string",
+          "required": false,
+          "description": "Custom height",
+          "kind": "string"
+        },
+        {
+          "name": "maxWidth",
+          "type": "string",
+          "required": false,
+          "description": "Custom max-width",
+          "kind": "string"
+        },
+        {
+          "name": "maxHeight",
+          "type": "string",
+          "required": false,
+          "description": "Custom max-height",
+          "kind": "string"
+        },
+        {
+          "name": "contentHeight",
+          "type": "string",
+          "required": false,
+          "description": "Custom height for the body/content section",
+          "kind": "string"
+        },
+        {
+          "name": "contentMinHeight",
+          "type": "string",
+          "required": false,
+          "description": "Custom min-height for the body/content section",
+          "kind": "string"
+        },
+        {
+          "name": "contentMaxHeight",
+          "type": "string",
+          "required": false,
+          "description": "Custom max-height for the body/content section",
+          "kind": "string"
+        },
+        {
+          "name": "closeOnBackdropClick",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether clicking backdrop closes the modal",
+          "kind": "boolean"
+        },
+        {
+          "name": "closeOnEscape",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether pressing Escape closes the modal",
+          "kind": "boolean"
+        },
+        {
+          "name": "showBackdrop",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether to show the backdrop overlay",
+          "kind": "boolean"
+        },
+        {
+          "name": "zIndex",
+          "type": "number",
+          "required": false,
+          "description": "Custom z-index",
+          "kind": "number"
+        },
+        {
+          "name": "animated",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether to render the modal with animation",
+          "kind": "boolean"
+        },
+        {
+          "name": "isGhost",
+          "type": "boolean",
+          "required": false,
+          "description": "Ghost/skeleton mode",
+          "kind": "boolean"
+        },
+        {
+          "name": "header",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Custom header (replaces default ModalHeader)",
+          "kind": "node"
+        },
+        {
+          "name": "footer",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Custom footer (replaces default ModalFooter)",
+          "kind": "node"
+        },
+        {
+          "name": "lockScroll",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether to lock body scroll when open",
+          "kind": "boolean"
+        },
+        {
+          "name": "showCloseIcon",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether to show the close icon (top-right corner)",
+          "kind": "boolean"
+        },
+        {
+          "name": "closeIcon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Custom close icon element",
+          "kind": "node"
+        },
+        {
+          "name": "portalTarget",
+          "type": "HTMLElement",
+          "required": false,
+          "description": "Portal container (defaults to document.body)",
+          "kind": "other"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra CSS class names",
+          "kind": "string"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": "Inline styles (applied after token styles)",
+          "kind": "other"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Children",
+          "kind": "node"
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "required": false,
+          "description": "`data-testid` attribute",
+          "kind": "string"
+        }
+      ],
+      "html": "HTMLDivElement"
+    },
+    "ModalHeader": {
+      "props": [
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Title text",
+          "kind": "node"
+        },
+        {
+          "name": "subtitle",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Subtitle text",
+          "kind": "node"
+        },
+        {
+          "name": "leftSection",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content for the left section of header",
+          "kind": "node"
+        },
+        {
+          "name": "rightSection",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content for the right section of header",
+          "kind": "node"
+        },
+        {
+          "name": "centerSection",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content for the center section (overrides title/subtitle)",
+          "kind": "node"
+        },
+        {
+          "name": "showCloseIcon",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether to show the close icon",
+          "kind": "boolean"
+        },
+        {
+          "name": "closeIcon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Custom close icon element",
+          "kind": "node"
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "required": false,
+          "description": "Close handler (called on close icon click)",
+          "kind": "function"
+        },
+        {
+          "name": "isGhost",
+          "type": "boolean",
+          "required": false,
+          "description": "Show shimmer/skeleton for entire header",
+          "kind": "boolean"
+        },
+        {
+          "name": "isTitleGhost",
+          "type": "boolean",
+          "required": false,
+          "description": "Show shimmer for title only",
+          "kind": "boolean"
+        },
+        {
+          "name": "isSubtitleGhost",
+          "type": "boolean",
+          "required": false,
+          "description": "Show shimmer for subtitle only",
+          "kind": "boolean"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra CSS class names",
+          "kind": "string"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": "Inline styles (applied after token styles)",
+          "kind": "other"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Children",
+          "kind": "node"
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "required": false,
+          "description": "`data-testid` attribute",
+          "kind": "string"
+        }
+      ],
+      "html": "HTMLElement"
+    },
+    "ModalFooter": {
+      "props": [
+        {
+          "name": "isGhost",
+          "type": "boolean",
+          "required": false,
+          "description": "Show shimmer/skeleton for footer content",
+          "kind": "boolean"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra CSS class names",
+          "kind": "string"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": "Inline styles (applied after token styles)",
+          "kind": "other"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Children",
+          "kind": "node"
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "required": false,
+          "description": "`data-testid` attribute",
+          "kind": "string"
+        }
+      ],
+      "html": "HTMLElement"
+    },
+    "ListItem": {
+      "props": [
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Primary title text",
+          "kind": "node"
+        },
+        {
+          "name": "subtitle",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Secondary subtitle text",
+          "kind": "node"
+        },
+        {
+          "name": "titlePrefixIcon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Icon or element before the title",
+          "kind": "node"
+        },
+        {
+          "name": "titleSuffixIcon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Icon or element after the title",
+          "kind": "node"
+        },
+        {
+          "name": "subtitlePrefixIcon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Icon or element before the subtitle",
+          "kind": "node"
+        },
+        {
+          "name": "subtitleSuffixIcon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Icon or element after the subtitle",
+          "kind": "node"
+        },
+        {
+          "name": "rightSection",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content for the right section",
+          "kind": "node"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": "Stable value used by a parent ListGroup for selection",
+          "kind": "string"
+        },
+        {
+          "name": "selection",
+          "type": "ListItemSelection",
+          "required": false,
+          "description": "Checkbox or radio selection config",
+          "kind": "other"
+        },
+        {
+          "name": "selectionPosition",
+          "type": "\"left\" | \"right\"",
+          "required": false,
+          "description": "Position of checkbox/radio: left or right",
+          "kind": "enum",
+          "options": [
+            "left",
+            "right"
+          ]
+        },
+        {
+          "name": "selectionAlign",
+          "type": "\"center\" | \"title\"",
+          "required": false,
+          "description": "Vertical align of checkbox/radio: \"center\" or \"title\" (aligned with title row)",
+          "kind": "enum",
+          "options": [
+            "title",
+            "center"
+          ]
+        },
+        {
+          "name": "size",
+          "type": "Size",
+          "required": false,
+          "description": "Size variant",
+          "kind": "enum",
+          "options": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ]
+        },
+        {
+          "name": "intent",
+          "type": "Intent",
+          "required": false,
+          "description": "Color intent controlling hover, selected, separator, focus, and selection-control colors",
+          "kind": "enum",
+          "options": [
+            "default",
+            "primary",
+            "secondary",
+            "tertiary",
+            "success",
+            "warning",
+            "danger",
+            "info",
+            "teal",
+            "orange",
+            "rose",
+            "indigo",
+            "mint",
+            "coal",
+            "white",
+            "black"
+          ]
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disabled state",
+          "kind": "boolean"
+        },
+        {
+          "name": "selected",
+          "type": "boolean",
+          "required": false,
+          "description": "Selected/active state",
+          "kind": "boolean"
+        },
+        {
+          "name": "hoverable",
+          "type": "boolean",
+          "required": false,
+          "description": "Show hover highlight",
+          "kind": "boolean"
+        },
+        {
+          "name": "hoverBg",
+          "type": "\"primary-light\" | \"secondary-light\" | \"tertiary-light\" | (string & {})",
+          "required": false,
+          "description": "Hover background color: intent light preset or custom CSS color",
+          "kind": "enum",
+          "options": [
+            "primary-light",
+            "secondary-light",
+            "tertiary-light"
+          ]
+        },
+        {
+          "name": "selectedBg",
+          "type": "\"primary\" | \"secondary\" | \"tertiary\" | \"primary-light\" | \"secondary-light\" | \"tertiary-light\" | (string & {})",
+          "required": false,
+          "description": "Selected background color: one-step-darker intent preset or custom CSS color",
+          "kind": "enum",
+          "options": [
+            "primary",
+            "secondary",
+            "tertiary",
+            "primary-light",
+            "secondary-light",
+            "tertiary-light"
+          ]
+        },
+        {
+          "name": "bordered",
+          "type": "boolean",
+          "required": false,
+          "description": "Show bottom border; legacy alias for divider",
+          "kind": "boolean"
+        },
+        {
+          "name": "divider",
+          "type": "boolean",
+          "required": false,
+          "description": "Show the bottom divider; defaults to true",
+          "kind": "boolean"
+        },
+        {
+          "name": "isGhost",
+          "type": "boolean",
+          "required": false,
+          "description": "Ghost/skeleton mode",
+          "kind": "boolean"
+        },
+        {
+          "name": "onClick",
+          "type": "() => void",
+          "required": false,
+          "description": "Make the entire item clickable",
+          "kind": "function"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra CSS class names",
+          "kind": "string"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": "Inline styles (applied after token styles)",
+          "kind": "other"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Children",
+          "kind": "node"
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "required": false,
+          "description": "`data-testid` attribute",
+          "kind": "string"
+        }
+      ],
+      "html": "HTMLDivElement"
+    },
+    "ListGroup": {
+      "props": [
+        {
+          "name": "header",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional content rendered above the ListItem children",
+          "kind": "node"
+        },
+        {
+          "name": "footer",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional content rendered below the ListItem children",
+          "kind": "node"
+        },
+        {
+          "name": "intent",
+          "type": "Intent",
+          "required": false,
+          "description": "Color intent inherited by ListItem children unless they provide their own intent",
+          "kind": "enum",
+          "options": [
+            "default",
+            "primary",
+            "secondary",
+            "tertiary",
+            "success",
+            "warning",
+            "danger",
+            "info",
+            "teal",
+            "orange",
+            "rose",
+            "indigo",
+            "mint",
+            "coal",
+            "white",
+            "black"
+          ]
+        },
+        {
+          "name": "size",
+          "type": "Size",
+          "required": false,
+          "description": "Group/header size; inherited ListItem rows use a compact mapped size unless explicitly overridden",
+          "kind": "enum",
+          "options": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ]
+        },
+        {
+          "name": "separators",
+          "type": "boolean",
+          "required": false,
+          "description": "Render separators between ListItem children",
+          "kind": "boolean"
+        },
+        {
+          "name": "rounded",
+          "type": "boolean",
+          "required": false,
+          "description": "Render rounded corners independently from the outer border",
+          "kind": "boolean"
+        },
+        {
+          "name": "radiusSize",
+          "type": "ListGroupRadius",
+          "required": false,
+          "description": "Base radius preset or custom CSS radius value",
+          "kind": "enum",
+          "options": [
+            "sm",
+            "md",
+            "lg",
+            "xl",
+            "2xl",
+            "3xl",
+            "none",
+            "full"
+          ]
+        },
+        {
+          "name": "radiusTop",
+          "type": "ListGroupRadius",
+          "required": false,
+          "description": "Top-left and top-right radius preset or custom CSS radius value",
+          "kind": "enum",
+          "options": [
+            "sm",
+            "md",
+            "lg",
+            "xl",
+            "2xl",
+            "3xl",
+            "none",
+            "full"
+          ]
+        },
+        {
+          "name": "radiusBottom",
+          "type": "ListGroupRadius",
+          "required": false,
+          "description": "Bottom-left and bottom-right radius preset or custom CSS radius value",
+          "kind": "enum",
+          "options": [
+            "sm",
+            "md",
+            "lg",
+            "xl",
+            "2xl",
+            "3xl",
+            "none",
+            "full"
+          ]
+        },
+        {
+          "name": "bordered",
+          "type": "boolean",
+          "required": false,
+          "description": "Render an outer border",
+          "kind": "boolean"
+        },
+        {
+          "name": "items",
+          "type": "ListGroupItem[]",
+          "required": false,
+          "description": "JSON-friendly ListItem definitions rendered when children are not provided",
+          "kind": "other"
+        },
+        {
+          "name": "selection",
+          "type": "ListGroupSelectionType",
+          "required": false,
+          "description": "Add a controlled checkbox or radio selection to ListItem children/items",
+          "kind": "enum",
+          "options": [
+            "checkbox",
+            "radio"
+          ]
+        },
+        {
+          "name": "isCheckbox",
+          "type": "boolean",
+          "required": false,
+          "description": "Shortcut for selection=\"checkbox\"",
+          "kind": "boolean"
+        },
+        {
+          "name": "selectionPosition",
+          "type": "\"left\" | \"right\" | \"start\" | \"end\"",
+          "required": false,
+          "description": "Checkbox/radio position; left/right and start/end are supported",
+          "kind": "enum",
+          "options": [
+            "left",
+            "right",
+            "start",
+            "end"
+          ]
+        },
+        {
+          "name": "selectionAlign",
+          "type": "\"title\" | \"center\"",
+          "required": false,
+          "description": "Checkbox/radio vertical alignment",
+          "kind": "enum",
+          "options": [
+            "title",
+            "center"
+          ]
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": "Controlled single-selection value for radio mode",
+          "kind": "string"
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "required": false,
+          "description": "Initial single-selection value for radio mode",
+          "kind": "string"
+        },
+        {
+          "name": "values",
+          "type": "string[]",
+          "required": false,
+          "description": "Controlled multiple-selection values for checkbox mode",
+          "kind": "other"
+        },
+        {
+          "name": "defaultValues",
+          "type": "string[]",
+          "required": false,
+          "description": "Initial multiple-selection values for checkbox mode",
+          "kind": "other"
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "required": false,
+          "description": "Called when the selected radio value changes",
+          "kind": "function"
+        },
+        {
+          "name": "onValuesChange",
+          "type": "(values: string[]) => void",
+          "required": false,
+          "description": "Called when the selected checkbox values change",
+          "kind": "function"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra CSS class names",
+          "kind": "string"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": "Inline styles (applied after token styles)",
+          "kind": "other"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Children",
+          "kind": "node"
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "required": false,
+          "description": "`data-testid` attribute",
+          "kind": "string"
+        }
+      ],
+      "html": "HTMLDivElement"
+    },
+    "Stepper": {
+      "props": [
+        {
+          "name": "steps",
+          "type": "StepperStep[]",
+          "required": false,
+          "description": "Steps to render in order. Each step can have a label, sublabel, icon, and state.",
+          "kind": "other"
+        },
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\"",
+          "required": false,
+          "description": "Layout direction.",
+          "kind": "enum",
+          "options": [
+            "horizontal",
+            "vertical"
+          ]
+        },
+        {
+          "name": "verticalAlign",
+          "type": "\"top\" | \"center\"",
+          "required": false,
+          "description": "Vertical alignment of the circle relative to the label content.",
+          "kind": "enum",
+          "options": [
+            "center",
+            "top"
+          ]
+        },
+        {
+          "name": "showStepLabel",
+          "type": "boolean",
+          "required": false,
+          "description": "Show the small STEP 1 / STEP 2 eyebrow above each label.",
+          "kind": "boolean"
+        },
+        {
+          "name": "showStatus",
+          "type": "boolean",
+          "required": false,
+          "description": "Show Completed, In Progress, or Pending status pills.",
+          "kind": "boolean"
+        },
+        {
+          "name": "activeStep",
+          "type": "number",
+          "required": false,
+          "description": "Zero-based index of the active step.",
+          "kind": "number"
+        },
+        {
+          "name": "size",
+          "type": "Size",
+          "required": false,
+          "description": "Size of the step indicators and typography.",
+          "kind": "enum",
+          "options": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ]
+        },
+        {
+          "name": "intent",
+          "type": "Intent",
+          "required": false,
+          "description": "Color intent for active, completed, and connector states.",
+          "kind": "enum",
+          "options": [
+            "default",
+            "primary",
+            "secondary",
+            "tertiary",
+            "success",
+            "warning",
+            "danger",
+            "info",
+            "teal",
+            "orange",
+            "rose",
+            "indigo",
+            "mint",
+            "coal",
+            "white",
+            "black"
+          ]
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disable interaction and apply the disabled visual state to every step.",
+          "kind": "boolean"
+        },
+        {
+          "name": "onStepChange",
+          "type": "(stepIndex: number) => void",
+          "required": false,
+          "description": "Called with the zero-based index when an enabled step is clicked.",
+          "kind": "function"
+        },
+        {
+          "name": "isGhost",
+          "type": "boolean",
+          "required": false,
+          "description": "Ghost/skeleton mode.",
+          "kind": "boolean"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra CSS class names",
+          "kind": "string"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": "Inline styles (applied after token styles)",
+          "kind": "other"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Children",
+          "kind": "node"
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "required": false,
+          "description": "`data-testid` attribute",
+          "kind": "string"
+        }
+      ],
+      "html": "HTMLElement"
+    }
+  }
+}

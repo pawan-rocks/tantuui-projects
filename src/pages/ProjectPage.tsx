@@ -1,0 +1,107 @@
+import { Pill, Text } from "@tantuui/react";
+import { Link, useParams } from "react-router-dom";
+import { ComponentIndex } from "./react/ComponentPage";
+import { TOKEN_GROUPS, tokensOf } from "./tokens/tokenData";
+import { CodeBlock } from "../components";
+import { projectById } from "../projects";
+import { Thumbnail } from "../Thumbnails";
+import { CalendarFeatures } from "./calendar/CalendarFeatures";
+import { CalendarDemo } from "./demos/CalendarDemo";
+import { ReactDemo } from "./demos/ReactDemo";
+import { TokensDemo } from "./demos/TokensDemo";
+import { NotFoundPage } from "./NotFoundPage";
+
+const DEMOS = { react: ReactDemo, tokens: TokensDemo, calendar: CalendarDemo };
+
+/** Where to go next, per project */
+const NEXT = {
+  react: [
+    { to: "/projects/react/playground", title: "Playground", text: "Change props and copy the JSX" },
+    { to: "/projects/react/components/button", title: "Components", text: "Every component with examples and props" },
+  ],
+  tokens: [
+    { to: "/projects/tokens/setup", title: "How to set up", text: "Vite, Next.js, Tailwind or plain HTML" },
+    { to: "/projects/tokens/utilities", title: "Utility classes", text: "tui-* classes, hover:, md:, @apply" },
+    { to: "/projects/tokens/semantic-colors", title: "Token reference", text: `${TOKEN_GROUPS.reduce((n, g) => n + tokensOf(g).length, 0)} tokens in ${TOKEN_GROUPS.length} groups` },
+  ],
+  calendar: [
+        { to: "/projects/calendar/free", title: "Free demo", text: "All free views, create and edit, themes, React cards" },
+    { to: "/projects/calendar/free-scheduler", title: "Free scheduler", text: "Recurrence rules, time zones, drag from a list, .ics import and export" },
+    { to: "/projects/calendar/pro", title: "Pro demo", text: "Timelines, resource columns, your own dialog" },
+    { to: "/projects/calendar/pro-scheduler", title: "Pro scheduler", text: "Year timeline, 2,000 rooms, undo and redo, copies, print" },
+    { to: "/projects/calendar/free-playground", title: "Free playground", text: "Every free option, with the code" },
+    { to: "/projects/calendar/pro-playground", title: "Pro playground", text: "Every option including timelines and resources" },
+  ],
+} as const;
+
+export function ProjectPage() {
+  const project = projectById(useParams().id);
+  if (!project) return <NotFoundPage />;
+  const Demo = DEMOS[project.id];
+
+  return (
+    <>
+      <header className="project-hero">
+        <div className="project-hero__text">
+          <div className="project-card__meta">
+            <Pill size="sm" variant="subtle" intent={project.plan === "Free" ? "success" : "warning"} label={project.plan} />
+            <Pill size="sm" variant="outlined" intent="default" label={`v${project.version}`} />
+            <Pill size="sm" variant="subtle" intent="info" label={project.status} />
+          </div>
+          <Text as="h1" size="4xl" weight="bold">
+            {project.name}
+          </Text>
+          <Text as="p" size="lg" color="secondary">
+            {project.description}
+          </Text>
+          <ul className="highlights">
+            {project.highlights.map((h) => (
+              <li key={h}>{h}</li>
+            ))}
+          </ul>
+          <CodeBlock>{project.install}</CodeBlock>
+          {project.id === "calendar" && (
+            <div>
+              <Link to="/projects/calendar/frameworks" className="header__cta">
+                Framework guide: React, Vue, Angular and more →
+              </Link>
+            </div>
+          )}
+          <div className="links">
+            {project.links.map((l) => (
+              <a key={l.href} href={l.href} target="_blank" rel="noreferrer">
+                {l.label} ↗
+              </a>
+            ))}
+          </div>
+        </div>
+        <div className="project-hero__media">
+          <Thumbnail id={project.id} />
+        </div>
+      </header>
+      <nav className="next-cards" aria-label={`${project.name} pages`}>
+        {NEXT[project.id].map((n) => (
+          <Link key={n.to} to={n.to} className="panel next-card">
+            <strong>{n.title} →</strong>
+            <span>{n.text}</span>
+          </Link>
+        ))}
+      </nav>
+      {project.id === "calendar" && <CalendarFeatures />}
+      {project.id === "react" && (
+        <section className="section" aria-labelledby="all-title">
+          <Text as="h2" size="2xl" weight="semibold" id="all-title" className="section__title">
+            All components
+          </Text>
+          <ComponentIndex />
+        </section>
+      )}
+      <section className="section" aria-labelledby="demo-title">
+        <Text as="h2" size="2xl" weight="semibold" id="demo-title" className="section__title">
+          Live demo
+        </Text>
+        <Demo />
+      </section>
+    </>
+  );
+}
