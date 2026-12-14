@@ -6,6 +6,9 @@ on:
       - main
   workflow_dispatch:
 
+permissions:
+  id-token: write # lets the job get an OIDC token to assume the AWS role
+  contents: read
 # ── Non-sensitive config — safe to commit ────────────────────────────────────
 env:
   AWS_REGION:                 ap-south-1
@@ -32,13 +35,14 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          VITE_TCAL_LICENSE: ${{ secrets.VITE_TCAL_LICENSE }}
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          aws-access-key-id:     ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region:            ${{ env.AWS_REGION }}
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region:     ${{ env.AWS_REGION }}
 
       # HTML files — no cache, synced to bucket root
       - name: Sync HTML to S3
