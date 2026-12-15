@@ -1,8 +1,8 @@
 // How to set up @tantuui/tokens, and how to use its utility classes.
-import { Chip, Text } from "@tantuui/react";
+import { Text } from "@tantuui/react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { CodeBlock, PageTitle } from "../../components";
+import { Card, CodeBlock, PageTitle, ToggleGroup } from "../../components";
 import { TOKEN_GROUPS, tokensOf } from "./tokenData";
 
 const SETUPS = {
@@ -75,20 +75,16 @@ export function TokenSetupPage() {
   return (
     <article className="doc">
       <PageTitle title="How to set up the tokens" text="Every TantuUI color, space, font size, radius and shadow is a --tui-* CSS variable. Set it up once, then use the variables in your CSS, the tui-* classes in your markup, or the JavaScript values." />
-      <div className="chips" role="tablist" aria-label="Setup">
-        {(Object.keys(SETUPS) as SetupId[]).map((k) => (
-          <Chip key={k} label={SETUPS[k].label} size="sm" variant="outlined" intent="primary" isSelected={k === id} onClick={() => setId(k)} />
-        ))}
-      </div>
+      <ToggleGroup label="Setup" value={id} options={(Object.keys(SETUPS) as SetupId[]).map((k) => ({ value: k, label: SETUPS[k].label }))} onChange={setId} />
       <ol className="steps">
         {setup.steps.map((s, i) => (
-          <li key={i} className="panel">
+          <Card as="li" key={i} className="panel">
             <Text as="p" size="md">
               <span className="steps__n">{i + 1}</span>
               {s.text}
             </Text>
             <CodeBlock>{s.code}</CodeBlock>
-          </li>
+          </Card>
         ))}
       </ol>
 
@@ -97,7 +93,7 @@ export function TokenSetupPage() {
           Three ways to use a token
         </Text>
         <div className="three">
-          <div className="panel">
+          <Card className="panel">
             <Text as="h3" size="md" weight="semibold">
               1. CSS variables
             </Text>
@@ -110,8 +106,8 @@ export function TokenSetupPage() {
   background: var(--tui-color-surface-default);
   box-shadow: var(--tui-shadow-sm);
 }`}</CodeBlock>
-          </div>
-          <div className="panel">
+          </Card>
+          <Card className="panel">
             <Text as="h3" size="md" weight="semibold">
               2. Utility classes
             </Text>
@@ -123,8 +119,8 @@ export function TokenSetupPage() {
   hover:tui-shadow-md md:tui-p-6">
   …
 </div>`}</CodeBlock>
-          </div>
-          <div className="panel">
+          </Card>
+          <Card className="panel">
             <Text as="h3" size="md" weight="semibold">
               3. JavaScript
             </Text>
@@ -136,7 +132,7 @@ export function TokenSetupPage() {
 spacing[4];                     // "1rem"
 color.primitive.brandBlue600;   // "#2563eb"
 color.semantic.primaryDefault;  // "var(--tui-color-brand-primary-600)"`}</CodeBlock>
-          </div>
+          </Card>
         </div>
       </section>
 
@@ -181,10 +177,10 @@ color.semantic.primaryDefault;  // "var(--tui-color-brand-primary-600)"`}</CodeB
         </Text>
         <div className="token-groups">
           {TOKEN_GROUPS.map((g) => (
-            <Link key={g.id} to={`/projects/tokens/${g.id}`} className="panel token-groups__item">
+            <Card as={Link} key={g.id} to={`/products/tokens/${g.id}`} className="panel token-groups__item">
               <strong>{g.title}</strong>
               <span>{tokensOf(g).length} tokens</span>
-            </Link>
+            </Card>
           ))}
         </div>
       </section>
@@ -208,7 +204,7 @@ export function TokenUtilitiesPage() {
       <PageTitle title="Utility classes" text="tui-* classes for spacing, color, type, radius, shadow and layout. With the runtime (or the Vite plugin) they also support hover:, focus:, active:, disabled:, group-hover:, responsive prefixes (sm: md: lg: xl:) and arbitrary values like tui-w-[350px]." />
       <div className="utility-grid">
         {UTILITY_EXAMPLES.map((u) => (
-          <section key={u.title} className="panel">
+          <Card as="section" key={u.title} className="panel">
             <Text as="h3" size="md" weight="semibold">
               {u.title}
             </Text>
@@ -223,14 +219,14 @@ export function TokenUtilitiesPage() {
               </div>
             </div>
             <CodeBlock>{u.html}</CodeBlock>
-          </section>
+          </Card>
         ))}
       </div>
       <section className="doc__section">
         <Text as="h2" size="xl" weight="semibold">
           Class names
         </Text>
-        <div className="table-wrap">
+        <Card p="0" shadow="none" className="table-wrap">
           <table className="props">
             <thead>
               <tr>
@@ -268,7 +264,7 @@ export function TokenUtilitiesPage() {
               ))}
             </tbody>
           </table>
-        </div>
+        </Card>
         <CodeBlock>{`/* @apply with the PostCSS plugin */
 .sidebar__link {
   @apply tui-block tui-px-3 tui-py-2 tui-rounded-md tui-text-sm tui-font-medium;

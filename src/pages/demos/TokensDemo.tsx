@@ -1,8 +1,9 @@
-import { Chip, Input, Text } from "@tantuui/react";
+import { Input, Text } from "@tantuui/react";
 import { useMemo, useState } from "react";
 // The token stylesheet itself, so the explorer always lists exactly the tokens the package has
 import tokensCss from "@tantuui/tokens/css?raw";
-import { CodeBlock } from "../../components";
+import { Card, CodeBlock, ToggleGroup } from "../../components";
+import { Icon } from "../../Icon";
 
 const ALL = [...new Set([...tokensCss.matchAll(/(--tui-[a-z0-9_-]+)\s*:/g)].map((m) => m[1]))];
 const GROUPS = {
@@ -61,19 +62,15 @@ export function TokensDemo() {
 
   return (
     <div className="demo-stack">
-      <div className="panel demo-controls">
-        <div className="chips" role="group" aria-label="Token group">
-          {(Object.keys(GROUPS) as Group[]).map((g) => (
-            <Chip key={g} label={`${g} (${ALL.filter(GROUPS[g]).length})`} size="sm" variant="outlined" intent="primary" isSelected={g === group} onClick={() => setGroup(g)} />
-          ))}
-        </div>
-        <Input size="sm" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Filter, e.g. primary" aria-label="Filter tokens" clearable onClear={() => setQuery("")} />
+      <Card className="panel demo-controls">
+        <ToggleGroup label="Token group" value={group} options={(Object.keys(GROUPS) as Group[]).map((g) => ({ value: g, label: `${g} (${ALL.filter(GROUPS[g]).length})` }))} onChange={setGroup} />
+        <Input leadingIcon={<Icon name="search" className="icon--sm" />} size="sm" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Filter, e.g. primary" aria-label="Filter tokens" clearable onClear={() => setQuery("")} />
         <Text as="span" size="sm" color={copied ? "success" : "tertiary"} role="status">
           {copied ? `Copied var(${copied})` : "Click a token to copy it"}
         </Text>
-      </div>
+      </Card>
       {semantic.length > 0 && (
-        <section className="panel">
+        <Card as="section" className="panel">
           <Text as="h3" size="md" weight="semibold">
             {group === "Colors" ? "Semantic" : group}
           </Text>
@@ -82,10 +79,10 @@ export function TokensDemo() {
               <Swatch key={n} name={n} group={group} onCopy={copy} />
             ))}
           </ul>
-        </section>
+        </Card>
       )}
       {scales.length > 0 && (
-        <section className="panel">
+        <Card as="section" className="panel">
           <Text as="h3" size="md" weight="semibold">
             {group === "Colors" ? "Scales (50 to 950)" : "Scale"}
           </Text>
@@ -94,7 +91,7 @@ export function TokensDemo() {
               <Swatch key={n} name={n} group={group} onCopy={copy} />
             ))}
           </ul>
-        </section>
+        </Card>
       )}
       {!names.length && <p className="empty">No token matches “{query}”.</p>}
       <CodeBlock>{`/* Use tokens in your CSS */

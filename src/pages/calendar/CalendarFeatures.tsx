@@ -1,5 +1,6 @@
 // "Everything a calendar needs": what is in the free package and what a license key adds.
 import { Pill, Text } from "@tantuui/react";
+import { Card } from "../../components";
 
 interface Feature {
   icon: string;
@@ -34,7 +35,7 @@ function Group({ label, intent, title, items }: { label: string; intent: "succes
       </div>
       <ul className="feat-grid">
         {items.map((f) => (
-          <li key={f.title} className="feat-card">
+          <Card as="li" key={f.title} className="feat-card">
             <span className="feat-card__icon" aria-hidden="true">
               {f.icon}
             </span>
@@ -44,7 +45,7 @@ function Group({ label, intent, title, items }: { label: string; intent: "succes
             <Text as="p" size="sm" color="secondary">
               {f.text}
             </Text>
-          </li>
+          </Card>
         ))}
       </ul>
     </div>

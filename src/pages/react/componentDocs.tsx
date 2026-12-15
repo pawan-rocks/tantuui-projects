@@ -35,6 +35,7 @@ import {
   type TableColumn,
 } from "@tantuui/react";
 import { useRef, useState, type ReactNode } from "react";
+import { Card } from "../../components";
 import { COMPONENTS_FOR, EXTRA_DOCS, EXTRA_EXAMPLES } from "./componentExtras";
 
 export interface Example {
@@ -156,14 +157,14 @@ function PopoverExample() {
         Show details
       </Button>
       <Popover triggerRef={ref} isOpen={open} onClose={() => setOpen(false)} placement="bottom-start">
-        <div className="popover-card">
+        <Card p="4" rounded="lg" shadow="lg" className="popover-card">
           <Text as="strong" size="sm" weight="semibold">
             Popover
           </Text>
           <Text as="p" size="sm" color="secondary">
             Positioned next to its trigger. Closes on outside click and Escape.
           </Text>
-        </div>
+        </Card>
       </Popover>
     </>
   );
@@ -413,7 +414,7 @@ const BASE_DOCS: ComponentDoc[] = [
         render: () => (
           <div className="row">
             {(["primary", "secondary", "tertiary", "blue", "black"] as const).map((v) => (
-              <LinkText key={v} href="/projects/react/components/link-text" variant={v}>
+              <LinkText key={v} href="/products/react/components/link-text" variant={v}>
                 {v} link
               </LinkText>
             ))}

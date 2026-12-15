@@ -1,6 +1,6 @@
 import { Button, FormField, Input, Select, Text, Textarea } from "@tantuui/react";
 import { useState, type FormEvent } from "react";
-import { PageTitle } from "../components";
+import { Card, PageTitle } from "../components";
 
 /**
  * Where messages go. This static app has no server: set VITE_CONTACT_ENDPOINT to a form
@@ -69,7 +69,7 @@ export function ContactPage() {
     <div className="contact">
       <PageTitle title="Contact us" text="Questions, Pro licenses for the calendar, support or feedback. We usually answer within two working days." />
       <div className="contact__grid">
-        <form className="panel form" onSubmit={submit} noValidate>
+        <Card as="form" className="panel form" onSubmit={submit} noValidate>
           <div className="form__row">
             <FormField label="Name" required htmlFor="c-name" errorText={show("name")}>
               <Input id="c-name" value={values.name} onChange={set("name")} isInvalid={!!show("name")} autoComplete="name" />
@@ -105,8 +105,8 @@ export function ContactPage() {
               Send message
             </Button>
           </div>
-        </form>
-        <aside className="panel contact__side" aria-label="Other ways to reach us">
+        </Card>
+        <Card as="aside" className="panel contact__side" aria-label="Other ways to reach us">
           <Text as="h2" size="lg" weight="semibold">
             Other ways
           </Text>
@@ -128,7 +128,7 @@ export function ContactPage() {
               </a>
             </dd>
           </dl>
-        </aside>
+        </Card>
       </div>
     </div>
   );

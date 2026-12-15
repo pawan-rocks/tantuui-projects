@@ -3,7 +3,7 @@ import tantuui from "@tantuui/tokens/vite";
 import { defineConfig } from "vite";
 
 export default defineConfig({
-  base: "/", // absolute asset paths: needed because pages load from deep URLs like /projects/calendar
+  base: "/", // absolute asset paths: needed because pages load from deep URLs like /products/calendar
   plugins: [react(), tantuui()],
   resolve: { dedupe: ["react", "react-dom"] },
   server: { port: 5175 },

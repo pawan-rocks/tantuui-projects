@@ -1,6 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { createBrowserRouter, Navigate, RouterProvider } from "react-router-dom";
+import { createBrowserRouter, Navigate, RouterProvider, useLocation } from "react-router-dom";
 // The @tantuui/tokens Vite plugin adds the --tui-* variables, utilities, runtime and the
 // @tantuui/react component styles. The calendar reads the same tokens:
 import "@tantuui/calendar/calendar.css";
@@ -14,6 +14,7 @@ import { CalendarFullCalendarPage } from "./pages/calendar/CalendarFullCalendarP
 import { CalendarFreePlaygroundPage, CalendarProPlaygroundPage } from "./pages/calendar/CalendarPlaygroundPage";
 import { CalendarThemesPage } from "./pages/calendar/CalendarThemesPage";
 import { ContactPage } from "./pages/ContactPage";
+import { AboutPage, AiDesignToCodePage, AiStudioPage, BlogPage, ServicesPage } from "./pages/home/CompanyPages";
 import { DashboardPage } from "./pages/DashboardPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { ProjectPage } from "./pages/ProjectPage";
@@ -23,32 +24,44 @@ import { PlaygroundPage } from "./pages/react/PlaygroundPage";
 import { TokenGroupPage } from "./pages/tokens/TokenGroupPage";
 import { TokenSetupPage, TokenUtilitiesPage } from "./pages/tokens/TokenGuidePages";
 
-// Clean URLs (/projects/calendar). The host must serve index.html for unknown paths (CloudFront custom error responses).
-// Old links like /#/projects/calendar are rewritten to the clean path.
+// Clean URLs (/products/calendar). The host must serve index.html for unknown paths (CloudFront custom error responses).
+// Old links like /#/products/calendar are rewritten to the clean path.
 if (location.hash.startsWith("#/")) history.replaceState(null, "", location.hash.slice(1));
+// Old /projects/... links keep working
+function LegacyProjectsRedirect() {
+  const { pathname, search, hash } = useLocation();
+  return <Navigate to={pathname.replace(/^\/projects/, "/products") + search + hash} replace />;
+}
 const router = createBrowserRouter([
   {
     element: <Layout />,
     children: [
       { index: true, element: <DashboardPage /> },
-      { path: "projects", element: <ProjectsPage /> },
-      { path: "projects/:id", element: <ProjectPage /> },
-      { path: "projects/react/playground", element: <PlaygroundPage /> },
-      { path: "projects/react/components/:name", element: <ComponentPage /> },
-      { path: "projects/tokens/setup", element: <TokenSetupPage /> },
-      { path: "projects/tokens/utilities", element: <TokenUtilitiesPage /> },
-      { path: "projects/tokens/:group", element: <TokenGroupPage /> },
-      { path: "projects/calendar/frameworks", element: <CalendarFrameworksPage /> },
-      { path: "projects/calendar/free", element: <CalendarFreePage /> },
-      { path: "projects/calendar/free-scheduler", element: <CalendarSchedulerFreePage /> },
-      { path: "projects/calendar/pro-scheduler", element: <CalendarSchedulerProPage /> },
-      { path: "projects/calendar/cards", element: <CalendarCardsPage /> },
-      { path: "projects/calendar/themes", element: <CalendarThemesPage /> },
-      { path: "projects/calendar/fullcalendar", element: <CalendarFullCalendarPage /> },
-      { path: "projects/calendar/pro", element: <CalendarProPage /> },
-      { path: "projects/calendar/free-playground", element: <CalendarFreePlaygroundPage /> },
-      { path: "projects/calendar/pro-playground", element: <CalendarProPlaygroundPage /> },
-      { path: "projects/calendar/playground", element: <Navigate to="/projects/calendar/free-playground" replace /> },
+      { path: "products", element: <ProjectsPage /> },
+      { path: "products/:id", element: <ProjectPage /> },
+      { path: "products/react/playground", element: <PlaygroundPage /> },
+      { path: "products/react/components/:name", element: <ComponentPage /> },
+      { path: "products/tokens/setup", element: <TokenSetupPage /> },
+      { path: "products/tokens/utilities", element: <TokenUtilitiesPage /> },
+      { path: "products/tokens/:group", element: <TokenGroupPage /> },
+      { path: "products/calendar/frameworks", element: <CalendarFrameworksPage /> },
+      { path: "products/calendar/free", element: <CalendarFreePage /> },
+      { path: "products/calendar/free-scheduler", element: <CalendarSchedulerFreePage /> },
+      { path: "products/calendar/pro-scheduler", element: <CalendarSchedulerProPage /> },
+      { path: "products/calendar/cards", element: <CalendarCardsPage /> },
+      { path: "products/calendar/themes", element: <CalendarThemesPage /> },
+      { path: "products/calendar/fullcalendar", element: <CalendarFullCalendarPage /> },
+      { path: "products/calendar/pro", element: <CalendarProPage /> },
+      { path: "products/calendar/free-playground", element: <CalendarFreePlaygroundPage /> },
+      { path: "products/calendar/pro-playground", element: <CalendarProPlaygroundPage /> },
+      { path: "products/calendar/playground", element: <Navigate to="/products/calendar/free-playground" replace /> },
+      { path: "projects/*", element: <LegacyProjectsRedirect /> },
+      { path: "projects", element: <LegacyProjectsRedirect /> },
+      { path: "about", element: <AboutPage /> },
+      { path: "ai-design-to-code", element: <AiDesignToCodePage /> },
+      { path: "ai-studio", element: <AiStudioPage /> },
+      { path: "services", element: <ServicesPage /> },
+      { path: "blog", element: <BlogPage /> },
       { path: "contact", element: <ContactPage /> },
       { path: "*", element: <NotFoundPage /> },
     ],

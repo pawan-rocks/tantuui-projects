@@ -68,6 +68,25 @@ function CalendarThumb() {
   );
 }
 
-export function Thumbnail({ id }: { id: ProjectId }) {
-  return <div className="thumb">{id === "react" ? <ReactThumb /> : id === "tokens" ? <TokensThumb /> : <CalendarThumb />}</div>;
+function AiThumb() {
+  return (
+    <svg viewBox="0 0 320 180" role="img" aria-label="A design frame turning into code">
+      <rect width="320" height="180" fill={c("primary-subtle")} />
+      <rect x="24" y="30" width="108" height="120" rx="10" fill={c("surface-default")} stroke={c("border-default")} />
+      <rect x="38" y="44" width="80" height="22" rx="6" fill={c("indigo-subtle")} stroke={c("indigo-default")} />
+      <rect x="38" y="76" width="36" height="30" rx="6" fill={c("teal-subtle")} stroke={c("teal-default")} />
+      <rect x="82" y="76" width="36" height="30" rx="6" fill={c("orange-subtle")} stroke={c("orange-default")} />
+      <rect x="38" y="116" width="80" height="20" rx="6" fill={c("primary-default")} />
+      <path d="M146 90h28m-8-8 8 8-8 8" fill="none" stroke={c("primary-default")} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <rect x="188" y="30" width="108" height="120" rx="10" fill={c("brand-tertiary-900")} />
+      <rect x="202" y="46" width="40" height="6" rx="3" fill={c("primary-default")} />
+      <rect x="210" y="62" width="70" height="6" rx="3" fill={c("text-tertiary")} />
+      <rect x="210" y="78" width="54" height="6" rx="3" fill={c("teal-default")} />
+      <rect x="210" y="94" width="66" height="6" rx="3" fill={c("text-tertiary")} />
+      <rect x="202" y="110" width="30" height="6" rx="3" fill={c("primary-default")} />
+    </svg>
+  );
+}
+export function Thumbnail({ id }: { id: ProjectId | "ai" }) {
+  return <div className="thumb">{id === "react" ? <ReactThumb /> : id === "tokens" ? <TokensThumb /> : id === "ai" ? <AiThumb /> : <CalendarThumb />}</div>;
 }

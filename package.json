@@ -14,7 +14,7 @@
   },
   "dependencies": {
     "@material-symbols/svg-400": "^0.51.0",
-    "@tantuui/calendar": "npm:tantuui-calendar@^0.0.1",
+    "@tantuui/calendar": "^0.0.2",
     "@tantuui/react": "^0.0.12",
     "@tantuui/tokens": "^0.0.9",
     "react": "^19.3.1",

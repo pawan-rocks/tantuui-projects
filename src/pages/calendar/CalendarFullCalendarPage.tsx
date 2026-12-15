@@ -4,7 +4,7 @@
 import { Button, Text } from "@tantuui/react";
 import { useEffect, useRef, useState } from "react";
 import { TuiFullCalendar } from "@tantuui/calendar/fullcalendar";
-import { CodeBlock, PageTitle } from "../../components";
+import { Card, CodeBlock, PageTitle } from "../../components";
 import { day } from "./data";
 
 /** Sample events in FullCalendar's format: extendedProps for extra fields, all-day `end` exclusive */
@@ -72,12 +72,12 @@ export function CalendarFullCalendarPage() {
   return (
     <>
       <PageTitle title="Calendar: FullCalendar-style API" text="new TuiFullCalendar(el, options) with FullCalendar's option and callback names: views, toolbar, event sources, eventContent, eventClick, dateClick, select, eventDrop. Switch from FullCalendar with few changes." />
-      <div className="panel calendar-stage">
+      <Card className="panel calendar-stage">
         <div ref={host} />
-      </div>
+      </Card>
       <div className="cplay__bottom">
         <CodeBlock>{CODE}</CodeBlock>
-        <section className="panel cplay__log" aria-label="Callback log">
+        <Card as="section" className="panel cplay__log" aria-label="Callback log">
           <div className="cplay__log-head">
             <Text as="h2" size="sm" weight="semibold">
               Callbacks
@@ -93,7 +93,7 @@ export function CalendarFullCalendarPage() {
               <li key={i}>{l}</li>
             ))}
           </ol>
-        </section>
+        </Card>
       </div>
     </>
   );

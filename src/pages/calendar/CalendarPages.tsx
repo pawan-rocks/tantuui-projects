@@ -1,14 +1,14 @@
-import { Chip, Pill, Select, Switch, Text } from "@tantuui/react";
+import { Pill, Select, Switch, Text } from "@tantuui/react";
 import { useState, type CSSProperties } from "react";
 import type { TuiCalendarView } from "@tantuui/calendar";
 import { listThemes, type TuiEventDialogInfo, type TuiEventTemplateContext } from "@tantuui/calendar/dom";
 import { TuiCalendar } from "@tantuui/calendar/react";
-import { CodeBlock, PageTitle } from "../../components";
+import { Card, CodeBlock, PageTitle, ToggleGroup } from "../../components";
 import { EVENT_TYPES, proPlugin, roomEvents, ROOMS, teamEvents, type Ev, type Meta } from "./data";
 import { EventModal } from "./EventModal";
 
 /** A card drawn by a React component (eventComponent) */
-function Card({ event, timeLabel, color, compact }: TuiEventTemplateContext<Meta>) {
+function EventCard({ event, timeLabel, color, compact }: TuiEventTemplateContext<Meta>) {
   return (
     <div className={`ccard${compact ? " ccard--compact" : ""}`} style={{ "--c": color } as CSSProperties}>
       <span className="ccard__title">{event.title}</span>
@@ -39,7 +39,7 @@ export function CalendarFreePage() {
   return (
     <>
       <PageTitle title="Calendar: free demo" text="Everything in the free package: all day, week, month, agenda, year and list views, creating and editing, recurring events, themes and your own cards." />
-      <div className="panel demo-controls">
+      <Card className="panel demo-controls">
         <Switch size="sm" intent="primary" checked={creatable} onChange={setCreatable} label="Create events" />
         <Switch size="sm" intent="primary" checked={editable} onChange={setEditable} label="Edit events" />
         <Switch size="sm" intent="primary" checked={cards} onChange={setCards} label="React cards" />
@@ -55,8 +55,8 @@ export function CalendarFreePage() {
             ))}
           </Select>
         </label>
-      </div>
-      <div className="panel calendar-stage">
+      </Card>
+      <Card className="panel calendar-stage">
         <TuiCalendar<Meta>
           key={cards ? "cards" : "plain"}
           view="week"
@@ -68,7 +68,7 @@ export function CalendarFreePage() {
           creatable={creatable}
           editable={editable}
           theme={theme}
-          eventComponent={cards ? Card : undefined}
+          eventComponent={cards ? EventCard : undefined}
           weekStartsOn={1}
           weekNumbers
           businessHours
@@ -76,7 +76,7 @@ export function CalendarFreePage() {
           slotMaxTime="21:00"
           height="36rem"
         />
-      </div>
+      </Card>
       <CodeBlock>{`<TuiCalendar
   view="week"
   events={events}
@@ -102,18 +102,18 @@ export function CalendarProPage() {
   return (
     <>
       <PageTitle title="Calendar: Pro demo" text="Resource timelines, resource columns, 48-hour days and your own event dialog. Pro needs a license key (VITE_TCAL_LICENSE)." />
-      <div className="panel demo-controls">
-        <div className="chips" role="tablist" aria-label="Pro feature">
-          {(
-            [
-              ["timeline", "Resource timeline"],
-              ["columns", "Resource columns"],
-              ["dialog", "Your own dialog"],
-            ] as const
-          ).map(([k, l]) => (
-            <Chip key={k} label={l} size="sm" variant="outlined" intent="warning" isSelected={tab === k} onClick={() => setTab(k)} />
-          ))}
-        </div>
+      <Card className="panel demo-controls">
+        <ToggleGroup
+          label="Pro feature"
+          intent="warning"
+          value={tab}
+          options={[
+            { value: "timeline", label: "Resource timeline" },
+            { value: "columns", label: "Resource columns" },
+            { value: "dialog", label: "Your own dialog" },
+          ]}
+          onChange={setTab}
+        />
         {tab === "timeline" && (
           <>
             <label className="choice">
@@ -130,8 +130,8 @@ export function CalendarProPage() {
             <Switch size="sm" intent="primary" checked={long} onChange={setLong} label="48-hour day" />
           </>
         )}
-      </div>
-      <div className="panel calendar-stage">
+      </Card>
+      <Card className="panel calendar-stage">
         {tab === "timeline" && (
           <TuiCalendar<Meta>
             key="timeline"
@@ -185,7 +185,7 @@ export function CalendarProPage() {
             eventDialog={setDialog}
           />
         )}
-      </div>
+      </Card>
       <EventModal info={dialog} onClose={() => setDialog(null)} />
       <CodeBlock>
         {tab === "timeline"

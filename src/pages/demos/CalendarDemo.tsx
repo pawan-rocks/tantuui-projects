@@ -1,10 +1,10 @@
-import { Chip, Select, Switch, Text } from "@tantuui/react";
+import { Select, Switch, Text } from "@tantuui/react";
 import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { addDays, toDateKey, type TuiCalendarEvent, type TuiCalendarView, type TuiResource } from "@tantuui/calendar";
 import { pro } from "@tantuui/calendar/pro";
 import { TuiCalendar } from "@tantuui/calendar/react";
-import { CodeBlock } from "../../components";
+import { Card, CodeBlock, ToggleGroup } from "../../components";
 
 // Pro is enabled for the Pro tab only. It needs VITE_TCAL_LICENSE (a key for your domain);
 // without it the Pro tab shows a notice instead of the timeline.
@@ -61,11 +61,17 @@ export function CalendarDemo() {
 
   return (
     <div className="demo-stack">
-      <div className="panel demo-controls">
-        <div className="chips" role="tablist" aria-label="Edition">
-          <Chip label="Free" size="sm" variant="outlined" intent="success" isSelected={tab === "free"} onClick={() => setTab("free")} />
-          <Chip label="Pro" size="sm" variant="outlined" intent="warning" isSelected={tab === "pro"} onClick={() => setTab("pro")} />
-        </div>
+      <Card className="panel demo-controls">
+        <ToggleGroup
+          label="Edition"
+          value={tab}
+          intent={tab === "pro" ? "warning" : "success"}
+          options={[
+            { value: "free", label: "Free" },
+            { value: "pro", label: "Pro" },
+          ]}
+          onChange={setTab}
+        />
         {tab === "free" ? (
           <>
             <Switch size="sm" intent="primary" checked={creatable} onChange={setCreatable} label="Create events" />
@@ -83,8 +89,8 @@ export function CalendarDemo() {
             </Select>
           </label>
         )}
-      </div>
-      <div className="panel calendar-stage">
+      </Card>
+      <Card className="panel calendar-stage">
         {tab === "free" ? (
           <TuiCalendar
             key="free"
@@ -120,7 +126,7 @@ export function CalendarDemo() {
             height="26rem"
           />
         )}
-      </div>
+      </Card>
       <CodeBlock>
         {tab === "free"
           ? `import { TuiCalendar } from "@tantuui/calendar/react";

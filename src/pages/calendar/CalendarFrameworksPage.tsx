@@ -1,7 +1,7 @@
 // How to use @tantuui/calendar in each framework: install, mount, events, Pro.
 import { Button, Text } from "@tantuui/react";
 import { useState } from "react";
-import { CodeBlock, PageTitle } from "../../components";
+import { Card, CodeBlock, PageTitle } from "../../components";
 
 interface Step {
   title: string;
@@ -221,14 +221,14 @@ export function CalendarFrameworksPage() {
   return (
     <>
       <PageTitle title="Calendar: framework guide" text="The same package, @tantuui/calendar, works in React, Vue, Angular, plain JavaScript and as a web component. Pick one to see the setup." />
-      <div className="panel demo-controls" role="tablist" aria-label="Framework">
+      <Card className="panel demo-controls" role="tablist" aria-label="Framework">
         {FRAMEWORKS.map((f) => (
           <Button key={f.id} size="sm" role="tab" aria-selected={f.id === id} intent={f.id === id ? "primary" : "default"} variant={f.id === id ? "solid" : "outline"} onClick={() => setId(f.id)}>
             {f.label}
           </Button>
         ))}
-      </div>
-      <div className="panel" style={{ display: "grid", gap: "var(--tui-spacing-4)" }}>
+      </Card>
+      <Card className="panel" style={{ display: "grid", gap: "var(--tui-spacing-4)" }}>
         <Text as="p" size="md" color="secondary">
           {fw.intro}
         </Text>
@@ -245,7 +245,7 @@ export function CalendarFrameworksPage() {
             <CodeBlock>{s.code}</CodeBlock>
           </section>
         ))}
-      </div>
+      </Card>
     </>
   );
 }

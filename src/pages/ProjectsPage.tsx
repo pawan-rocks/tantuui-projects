@@ -1,7 +1,8 @@
-import { Chip, Input } from "@tantuui/react";
+import { Input } from "@tantuui/react";
 import { useMemo, useState } from "react";
-import { PageTitle, ProjectCard } from "../components";
+import { PageTitle, ProjectCard, ToggleGroup } from "../components";
 import { PROJECTS } from "../projects";
+import { Icon } from "../Icon";
 
 const FILTERS = ["All", "Free", "Free + Pro"] as const;
 
@@ -15,24 +16,22 @@ export function ProjectsPage() {
 
   return (
     <>
-      <PageTitle title="Projects" text="Libraries in the TantuUI family. Each has a live demo." />
-      <div className="toolbar">
-        <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search projects" aria-label="Search projects" clearable onClear={() => setQuery("")} size="md" />
-        <div className="chips" role="group" aria-label="Filter by plan">
-          {FILTERS.map((f) => (
-            <Chip key={f} label={f} size="sm" variant="outlined" intent="primary" isSelected={filter === f} onClick={() => setFilter(f)} />
-          ))}
+      <PageTitle title="Products" text="The TantuUI family: design tokens, an accessible React component library and a full calendar for any framework. All three share one set of tokens, and each has a live demo, install steps and documentation. Start with the tokens for one consistent look, add the React components for forms, tables and dialogs, and use the calendar for scheduling." />
+      <section className="products-panel" aria-label="All products">
+        <div className="toolbar">
+          <Input leadingIcon={<Icon name="search" className="icon--sm" />} value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search products" aria-label="Search products" clearable onClear={() => setQuery("")} size="md" />
+          <ToggleGroup label="Filter by plan" value={filter} options={FILTERS.map((f) => ({ value: f, label: f }))} onChange={setFilter} />
         </div>
-      </div>
-      {list.length ? (
-        <div className="grid">
-          {list.map((p) => (
-            <ProjectCard key={p.id} project={p} />
-          ))}
-        </div>
-      ) : (
-        <p className="empty">No project matches “{query}”.</p>
-      )}
+        {list.length ? (
+          <div className="grid">
+            {list.map((p) => (
+              <ProjectCard key={p.id} project={p} />
+            ))}
+          </div>
+        ) : (
+          <p className="empty">No product matches “{query}”.</p>
+        )}
+      </section>
     </>
   );
 }

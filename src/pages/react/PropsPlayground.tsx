@@ -4,8 +4,9 @@
 import * as UI from "@tantuui/react";
 import { Button, Input, Select, Switch, Text } from "@tantuui/react";
 import { createElement, useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode, type RefObject } from "react";
-import { CodeBlock } from "../../components";
+import { Card, CodeBlock } from "../../components";
 import PROPS from "./props.generated.json";
+import { Icon } from "../../Icon";
 
 type AnyProps = Record<string, any>;
 export interface PropInfo {
@@ -118,7 +119,7 @@ const FIXTURES: Record<string, Fixture> = {
   Input: { base: { placeholder: "Type here" } },
   InputOtp: { base: { length: 6 } },
   Label: { children: "Full name", childrenCode: "Full name" },
-  LinkText: { base: { href: "/projects/react" }, children: "Read the docs", childrenCode: "Read the docs" },
+  LinkText: { base: { href: "/products/react" }, children: "Read the docs", childrenCode: "Read the docs" },
   ListGroup: {
     base: { header: "Plan" },
     hide: ["value", "onValueChange", "values", "onValuesChange", "items"],
@@ -169,14 +170,14 @@ const FIXTURES: Record<string, Fixture> = {
         label="Toggle popover"
         render={(open, close, ref) => (
           <UI.Popover {...p} triggerRef={ref} isOpen={open} onClose={close}>
-            <div className="popover-card">
+            <Card p="4" rounded="lg" shadow="lg" className="popover-card">
               <Text as="strong" size="sm" weight="semibold">
                 Popover
               </Text>
               <Text as="p" size="sm" color="secondary">
                 Positioned next to its trigger.
               </Text>
-            </div>
+            </Card>
           </UI.Popover>
         )}
       />
@@ -257,7 +258,7 @@ export function PropsPlayground({ name, compact }: { name: string; compact?: boo
 
   return (
     <div className={`playground${compact ? " playground--compact" : ""}`}>
-      <aside className="panel playground__controls" aria-label={`${name} props`}>
+      <Card as="aside" className="panel playground__controls" aria-label={`${name} props`}>
         <div className="playground__controls-head">
           <Text as="h3" size="md" weight="semibold">
             {props.length} props
@@ -266,7 +267,7 @@ export function PropsPlayground({ name, compact }: { name: string; compact?: boo
             Reset
           </Button>
         </div>
-        {props.length > 8 && <Input size="sm" value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Filter props" aria-label="Filter props" clearable onClear={() => setFilter("")} />}
+        {props.length > 8 && <Input leadingIcon={<Icon name="search" className="icon--sm" />} size="sm" value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Filter props" aria-label="Filter props" clearable onClear={() => setFilter("")} />}
         <div className="playground__list">
           {shown.map((p) => {
             const v = values[p.name] ?? f.base?.[p.name];
@@ -297,9 +298,9 @@ export function PropsPlayground({ name, compact }: { name: string; compact?: boo
             );
           })}
         </div>
-      </aside>
+      </Card>
       <div className="playground__main">
-        <div className="panel playground__stage">
+        <Card className="panel playground__stage">
           <div className="playground__stage-bar">
             <Text as="span" size="xs" weight="semibold" color="tertiary">
               PREVIEW · {name}
@@ -312,7 +313,7 @@ export function PropsPlayground({ name, compact }: { name: string; compact?: boo
           <div className="playground__preview" key={name}>
             {preview}
           </div>
-        </div>
+        </Card>
         <CodeBlock>{toJsx(name, values)}</CodeBlock>
       </div>
     </div>

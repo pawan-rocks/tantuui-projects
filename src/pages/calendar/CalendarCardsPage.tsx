@@ -4,12 +4,12 @@
 //   3. a React component (eventComponent) with your own dialog (eventDialog)
 // The calendar only positions the cards, handles dragging and reports clicks; everything you see
 // inside a card is this page's markup and CSS (.cc-* in styles.css, TantuUI tokens only).
-import { Button, Chip, Modal, ModalFooter, ModalHeader, Pill, Text } from "@tantuui/react";
+import { Button, Modal, ModalFooter, ModalHeader, Pill, Text } from "@tantuui/react";
 import { useEffect, useState, type CSSProperties } from "react";
 import { toDateTimeKey, type TuiCalendarView, type TuiOccurrence } from "@tantuui/calendar";
 import type { TuiEventActionInfo, TuiEventDialogInfo, TuiEventTemplateContext, TuiMountOptions } from "@tantuui/calendar/dom";
 import { TuiCalendar } from "@tantuui/calendar/react";
-import { CodeBlock, PageTitle } from "../../components";
+import { Card, CodeBlock, PageTitle, ToggleGroup } from "../../components";
 import { EVENT_TYPES, proPlugin, roomEvents, ROOMS, type Ev, type Meta } from "./data";
 
 type Tab = "html" | "function" | "react";
@@ -253,17 +253,13 @@ export function CalendarCardsPage() {
   return (
     <>
       <PageTitle title="Calendar: custom cards" text="Bring your own event card: an HTML template, a function, or a React component. Each tab handles clicks its own way: your modal, card buttons with a menu, or your own dialog." />
-      <div className="panel demo-controls">
-        <div className="chips" role="tablist" aria-label="Card type">
-          {TABS.map((t) => (
-            <Chip key={t.id} label={t.label} size="sm" variant="outlined" intent="primary" isSelected={tab === t.id} onClick={() => (setTab(t.id), setMenu(null))} />
-          ))}
-        </div>
+      <Card className="panel demo-controls">
+        <ToggleGroup label="Card type" value={tab} options={TABS.map((t) => ({ value: t.id, label: t.label }))} onChange={(t) => (setTab(t), setMenu(null))} />
         <Text as="p" size="sm" color="secondary">
           {current.note}
         </Text>
-      </div>
-      <div className="panel calendar-stage cc-stage">
+      </Card>
+      <Card className="panel calendar-stage cc-stage">
         <TuiCalendar<Meta>
           key={tab}
           plugins={[proPlugin]}
@@ -287,10 +283,10 @@ export function CalendarCardsPage() {
           onEventDelete={(e) => (setEvents((l) => l.filter((x) => x.id !== e.id)), add("deleted", e.title))}
           {...perTab}
         />
-      </div>
+      </Card>
       <div className="cplay__bottom">
         <CodeBlock>{current.code}</CodeBlock>
-        <section className="panel cplay__log" aria-label="Event log">
+        <Card as="section" className="panel cplay__log" aria-label="Event log">
           <div className="cplay__log-head">
             <Text as="h2" size="sm" weight="semibold">
               Event log
@@ -312,7 +308,7 @@ export function CalendarCardsPage() {
               Click a card, its buttons, or empty time.
             </Text>
           )}
-        </section>
+        </Card>
       </div>
       <CardMenu menu={menu} onClose={() => setMenu(null)} />
       <Modal

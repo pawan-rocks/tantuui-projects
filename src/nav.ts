@@ -1,4 +1,5 @@
-// The side navigation. Groups expand and collapse; each leaf is a route.
+// The side navigation. Groups and sections expand and collapse; each leaf is a route.
+// Sections can nest: Products / React / Components / Button.
 import { COMPONENT_DOCS } from "./pages/react/componentDocs";
 import { TOKEN_GROUPS } from "./pages/tokens/tokenData";
 
@@ -8,72 +9,86 @@ export interface NavLeaf {
   label: string;
   to: string;
   badge?: "PRO" | "NEW";
-}
-export interface NavGroup {
-  label: string;
-  /** Sub-groups, e.g. "Components" under React */
-  children: (NavLeaf | NavSection)[];
+  /** Shown in the expanded side nav when the leaf sits next to product sections */
+  icon?: IconName;
 }
 export interface NavSection {
   label: string;
-  children: NavLeaf[];
+  /** Shown for product sections */
+  icon?: IconName;
+  children: NavNode[];
 }
+export type NavNode = NavLeaf | NavSection;
 export interface NavItem {
   label: string;
   icon: IconName;
   to?: string;
-  group?: NavGroup["children"];
+  group?: NavNode[];
 }
 
-export const isSection = (x: NavLeaf | NavSection): x is NavSection => "children" in x;
+export const isSection = (x: NavNode): x is NavSection => "children" in x;
+
+/** Every leaf under a list of nodes, depth first */
+export const leavesIn = (nodes: NavNode[]): NavLeaf[] => nodes.flatMap((n) => (isSection(n) ? leavesIn(n.children) : [n]));
 
 export const NAV: NavItem[] = [
-  { label: "Dashboard", icon: "home", to: "/" },
+  { label: "Home", icon: "home", to: "/" },
   {
-    label: "Tokens",
-    icon: "tokens",
+    label: "Products",
+    icon: "grid",
     group: [
-      { label: "Overview", to: "/projects/tokens" },
-      { label: "How to set up", to: "/projects/tokens/setup" },
-      { label: "Utility classes", to: "/projects/tokens/utilities" },
-      { label: "Token reference", children: TOKEN_GROUPS.map((g) => ({ label: g.title, to: `/projects/tokens/${g.id}` })) },
-    ],
-  },
-  {
-    label: "React",
-    icon: "react",
-    group: [
-      { label: "Overview", to: "/projects/react" },
-      { label: "Playground", to: "/projects/react/playground", badge: "NEW" },
-      { label: "Components", children: COMPONENT_DOCS.map((c) => ({ label: c.name, to: `/projects/react/components/${c.slug}` })) },
-    ],
-  },
-  {
-    label: "Full Calendar",
-    icon: "calendar",
-    group: [
-      { label: "Overview", to: "/projects/calendar" },
+      { label: "Overview", to: "/products" },
       {
-        label: "Free",
+        label: "React",
+        icon: "react",
         children: [
-          { label: "Demo", to: "/projects/calendar/free" },
-          { label: "Scheduler", to: "/projects/calendar/free-scheduler" },
-          { label: "Themes", to: "/projects/calendar/themes" },
-          { label: "FullCalendar API", to: "/projects/calendar/fullcalendar" },
-          { label: "Playground", to: "/projects/calendar/free-playground" },
+          { label: "Overview", to: "/products/react" },
+          { label: "Playground", to: "/products/react/playground", badge: "NEW" },
+          { label: "Components", children: COMPONENT_DOCS.map((c) => ({ label: c.name, to: `/products/react/components/${c.slug}` })) },
         ],
       },
       {
-        label: "Pro",
+        label: "Tokens",
+        icon: "tokens",
         children: [
-          { label: "Demo", to: "/projects/calendar/pro" },
-          { label: "Scheduler", to: "/projects/calendar/pro-scheduler" },
-          { label: "Custom cards", to: "/projects/calendar/cards" },
-          { label: "Playground", to: "/projects/calendar/pro-playground" },
+          { label: "Overview", to: "/products/tokens" },
+          { label: "How to set up", to: "/products/tokens/setup" },
+          { label: "Utility classes", to: "/products/tokens/utilities" },
+          { label: "Token reference", children: TOKEN_GROUPS.map((g) => ({ label: g.title, to: `/products/tokens/${g.id}` })) },
+        ],
+      },
+      {
+        label: "Full Calendar",
+        icon: "calendar",
+        children: [
+          { label: "Overview", to: "/products/calendar" },
+          {
+            label: "Free",
+            children: [
+              { label: "Demo", to: "/products/calendar/free" },
+              { label: "Scheduler", to: "/products/calendar/free-scheduler" },
+              { label: "Themes", to: "/products/calendar/themes" },
+              { label: "FullCalendar API", to: "/products/calendar/fullcalendar" },
+              { label: "Playground", to: "/products/calendar/free-playground" },
+            ],
+          },
+          {
+            label: "Pro",
+            children: [
+              { label: "Demo", to: "/products/calendar/pro" },
+              { label: "Scheduler", to: "/products/calendar/pro-scheduler" },
+              { label: "Custom cards", to: "/products/calendar/cards" },
+              { label: "Playground", to: "/products/calendar/pro-playground" },
+            ],
+          },
         ],
       },
     ],
   },
+  { label: "Services", icon: "services", to: "/services" },
+  { label: "AI Design to Code", icon: "bolt", to: "/ai-design-to-code" },
+  { label: "About", icon: "info", to: "/about" },
+  { label: "Blog", icon: "blog", to: "/blog" },
   { label: "Contact us", icon: "mail", to: "/contact" },
 ];
 
@@ -85,11 +100,29 @@ export interface Crumb {
 
 /** Pages that are not in the side navigation */
 const EXTRA_CRUMBS: Record<string, Crumb[]> = {
-  "/projects": [{ label: "Projects" }],
-  "/projects/calendar/frameworks": [{ label: "Full Calendar", to: "/projects/calendar" }, { label: "Framework guide" }],
+  "/ai-studio": [{ label: "AI Studio" }],
+  "/products/calendar/frameworks": [{ label: "Products", to: "/products" }, { label: "Full Calendar", to: "/products/calendar" }, { label: "Framework guide" }],
 };
 
-/** Breadcrumb trail for a path, following the side navigation: Group / Section / Page */
+const OVERVIEWS = new Set(["Overview"]);
+
+/** Crumbs from `nodes` down to the leaf at `pathname`. A section links to its first page (its overview). */
+function findTrail(nodes: NavNode[], pathname: string, parents: Crumb[]): Crumb[] | null {
+  for (const n of nodes) {
+    if (!isSection(n)) {
+      if (n.to !== pathname) continue;
+      // An overview is the section's own page: end the trail at the section (Products / React)
+      const owner = parents[parents.length - 1];
+      return OVERVIEWS.has(n.label) && owner?.to === n.to ? [...parents.slice(0, -1), { label: owner.label }] : [...parents, { label: n.label }];
+    }
+    const first = leavesIn(n.children)[0];
+    const found = findTrail(n.children, pathname, [...parents, { label: n.label, to: first?.to }]);
+    if (found) return found;
+  }
+  return null;
+}
+
+/** Breadcrumb trail for a path, following the side navigation: Products / React / Components / Button */
 export function trailFor(pathname: string): Crumb[] {
   if (EXTRA_CRUMBS[pathname]) return EXTRA_CRUMBS[pathname];
   for (const item of NAV) {
@@ -97,20 +130,17 @@ export function trailFor(pathname: string): Crumb[] {
       if (item.to === pathname && item.to !== "/") return [{ label: item.label }];
       continue;
     }
-    const children = item.group ?? [];
-    const first = children.find((c): c is NavLeaf => !isSection(c));
-    const head: Crumb = { label: item.label, to: first?.to };
-    for (const c of children) {
-      if (!isSection(c)) {
-        if (c.to === pathname) return c === first ? [{ label: item.label }] : [head, { label: c.label }];
-        continue;
-      }
-      const leaf = c.children.find((l) => l.to === pathname);
-      if (leaf) return [head, { label: c.label }, { label: leaf.label }];
-    }
+    const first = leavesIn(item.group ?? [])[0];
+    const trail = findTrail(item.group ?? [], pathname, [{ label: item.label, to: first?.to }]);
+    if (trail) return trail;
   }
   return [];
 }
 
 /** All leaves in order, for the previous/next links */
-export const LEAVES: NavLeaf[] = NAV.flatMap((i) => (i.to ? [{ label: i.label, to: i.to }] : (i.group ?? []).flatMap((c) => (isSection(c) ? c.children : [c]))));
+export const LEAVES: NavLeaf[] = NAV.flatMap((i) => (i.to ? [{ label: i.label, to: i.to }] : pagerLeaves(i.group ?? [], i.label)));
+
+/** Leaves for the pager: "Overview" alone is unclear there, so it becomes "React overview" */
+function pagerLeaves(nodes: NavNode[], owner: string): NavLeaf[] {
+  return nodes.flatMap((n) => (isSection(n) ? pagerLeaves(n.children, n.label) : [OVERVIEWS.has(n.label) ? { ...n, label: `${owner} overview` } : n]));
+}

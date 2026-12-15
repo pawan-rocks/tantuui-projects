@@ -1,15 +1,16 @@
 import { Button, Input, Text } from "@tantuui/react";
 import { useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { CodeBlock } from "../../components";
+import { Card, CodeBlock, ToggleGroup } from "../../components";
 import { NotFoundPage } from "../NotFoundPage";
 import { componentBySlug, COMPONENT_DOCS, type Example } from "./componentDocs";
 import { PLAYABLE, PROP_DATA, PropsPlayground, sortOptions } from "./PropsPlayground";
+import { Icon } from "../../Icon";
 
 function ExampleBlock({ example }: { example: Example }) {
   const [showCode, setShowCode] = useState(false);
   return (
-    <section className="example">
+    <Card as="section" p="0" shadow="none" className="example">
       <header className="example__head">
         <Text as="h3" size="md" weight="semibold">
           {example.title}
@@ -20,7 +21,7 @@ function ExampleBlock({ example }: { example: Example }) {
       </header>
       <div className="example__preview">{example.render()}</div>
       {showCode && <CodeBlock>{example.code}</CodeBlock>}
-    </section>
+    </Card>
   );
 }
 
@@ -40,11 +41,11 @@ export function PropsTable({ name }: { name: string }) {
         </Text>
         {info.props.length > 10 && (
           <div className="fit fit--lg">
-            <Input size="sm" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Filter props" aria-label={`Filter ${name} props`} clearable onClear={() => setQ("")} />
+            <Input leadingIcon={<Icon name="search" className="icon--sm" />} size="sm" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Filter props" aria-label={`Filter ${name} props`} clearable onClear={() => setQ("")} />
           </div>
         )}
       </div>
-      <div className="table-wrap">
+      <Card p="0" shadow="none" className="table-wrap">
         <table className="props">
           <thead>
             <tr>
@@ -84,7 +85,7 @@ export function PropsTable({ name }: { name: string }) {
             ))}
           </tbody>
         </table>
-      </div>
+      </Card>
       {info.html && (
         <Text as="p" size="sm" color="tertiary">
           Also accepts the standard attributes of <code>{`<${info.html.replace(/^HTML|Element$/g, "").toLowerCase() || "element"}>`}</code> ({info.html}): id, aria-*, data-*, event handlers.
@@ -120,16 +121,16 @@ function ComponentDocPage({ slug }: { slug: string | undefined }) {
         </Text>
         {names.length > 0 && <CodeBlock>{`import { ${names.join(", ")} } from "@tantuui/react";`}</CodeBlock>}
         <nav className="toc" aria-label="On this page">
-          <a href={`/projects/react/components/${doc.slug}`} onClick={(e) => (e.preventDefault(), document.getElementById("examples")?.scrollIntoView())}>
+          <a href={`/products/react/components/${doc.slug}`} onClick={(e) => (e.preventDefault(), document.getElementById("examples")?.scrollIntoView())}>
             Examples ({doc.examples.length})
           </a>
           {current && (
-            <a href={`/projects/react/components/${doc.slug}`} onClick={(e) => (e.preventDefault(), document.getElementById("try")?.scrollIntoView())}>
+            <a href={`/products/react/components/${doc.slug}`} onClick={(e) => (e.preventDefault(), document.getElementById("try")?.scrollIntoView())}>
               Try every prop
             </a>
           )}
           {names.length > 0 && (
-            <a href={`/projects/react/components/${doc.slug}`} onClick={(e) => (e.preventDefault(), document.getElementById("props")?.scrollIntoView())}>
+            <a href={`/products/react/components/${doc.slug}`} onClick={(e) => (e.preventDefault(), document.getElementById("props")?.scrollIntoView())}>
               Props
             </a>
           )}
@@ -149,13 +150,7 @@ function ComponentDocPage({ slug }: { slug: string | undefined }) {
               Try every prop
             </Text>
             {playable.length > 1 && (
-              <div className="chips" role="tablist" aria-label="Component">
-                {playable.map((n) => (
-                  <button key={n} type="button" role="tab" aria-selected={n === current} className={`tab${n === current ? " is-active" : ""}`} onClick={() => setPlaying(n)}>
-                    {n}
-                  </button>
-                ))}
-              </div>
+              <ToggleGroup label="Component" value={current} options={playable.map((n) => ({ value: n, label: n }))} onChange={(n) => setPlaying(n)} />
             )}
           </div>
           <PropsPlayground key={current} name={current} compact />
@@ -176,10 +171,10 @@ function ComponentDocPage({ slug }: { slug: string | undefined }) {
           <ul className="component-index__list">
             {related.map((c) => (
               <li key={c.slug}>
-                <Link to={`/projects/react/components/${c.slug}`} className="component-card">
+                <Card as={Link} p="4" rounded="lg" shadow="none" to={`/products/react/components/${c.slug}`} className="component-card">
                   <strong>{c.name}</strong>
                   <span className="component-card__desc">{c.description}</span>
-                </Link>
+                </Card>
               </li>
             ))}
           </ul>
@@ -202,13 +197,13 @@ export function ComponentIndex() {
           <ul>
             {COMPONENT_DOCS.filter((c) => c.category === g).map((c) => (
               <li key={c.slug}>
-                <Link to={`/projects/react/components/${c.slug}`} className="component-card">
+                <Card as={Link} p="4" rounded="lg" shadow="none" to={`/products/react/components/${c.slug}`} className="component-card">
                   <span className="component-card__top">
                     <strong>{c.name}</strong>
                     <span className="count">{c.examples.length === 1 ? "1 example" : `${c.examples.length} examples`}</span>
                   </span>
                   <span className="component-card__desc">{c.description}</span>
-                </Link>
+                </Card>
               </li>
             ))}
           </ul>

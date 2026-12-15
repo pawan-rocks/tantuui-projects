@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { TuiAttendee, TuiCalendarEvent, TuiCalendarView, TuiResource } from "@tantuui/calendar";
 import { makeDraggable, normalizeEvent, parseICS, type TuiCalendarUI, type TuiMountOptions } from "@tantuui/calendar/dom";
 import { TuiCalendar } from "@tantuui/calendar/react";
-import { CodeBlock, PageTitle } from "../../components";
+import { Card, CodeBlock, PageTitle } from "../../components";
 import { at, day, proPlugin } from "./data";
 
 const stamp = () => new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
@@ -16,7 +16,7 @@ function useLog() {
 }
 function LogPanel({ log, clear, empty }: { log: string[]; clear: () => void; empty: string }) {
   return (
-    <section className="panel cplay__log" aria-live="polite" aria-label="Event log">
+    <Card as="section" className="panel cplay__log" aria-live="polite" aria-label="Event log">
       <div className="cplay__log-head">
         <Text as="h2" size="sm" weight="semibold">
           Event log
@@ -36,7 +36,7 @@ function LogPanel({ log, clear, empty }: { log: string[]; clear: () => void; emp
           {empty}
         </Text>
       )}
-    </section>
+    </Card>
   );
 }
 
@@ -130,7 +130,7 @@ export function CalendarSchedulerFreePage() {
   return (
     <>
       <PageTitle title="Calendar: free scheduler" text="Scheduling features of the free package: recurrence rules, time zones, work week, 12 or 24 hours, right to left, blocked time, drag from a list and between calendars, and iCalendar import and export." />
-      <div className="panel demo-controls">
+      <Card className="panel demo-controls">
         <label className="choice">
           <Text as="span" size="xs" weight="semibold" color="secondary">
             Time zone
@@ -175,12 +175,12 @@ export function CalendarSchedulerFreePage() {
           </Button>
           <input ref={file} type="file" accept=".ics,text/calendar" hidden onChange={(e) => (importIcs(e.target.files?.[0]), (e.target.value = ""))} aria-label="Import .ics file" />
         </span>
-      </div>
+      </Card>
       <Text as="p" size="sm" color="secondary" className="cplay__note">
         Recurring events use RRULE patterns (weekdays, 2nd Tuesday, last workday, yearly). Lunch is blocked time (a background event), Dec 25 a holiday. Drag tasks from the list onto the calendar, or an event onto Team B. Keyboard: arrows move through days and hours, Enter creates, Alt+arrows move a focused event, PageUp/PageDown change the week.
       </Text>
       <div className="sched-layout">
-        <div className="panel calendar-stage">
+        <Card className="panel calendar-stage">
           <TuiCalendar
             key={`${fmt}|${rtl}`}
             ref={api}
@@ -210,9 +210,9 @@ export function CalendarSchedulerFreePage() {
             onEventReceive={(e) => add("received", e.title, e.start)}
             onEventLeave={(e) => add("moved to Team B", e.title)}
           />
-        </div>
+        </Card>
         <aside className="sched-side">
-          <section className="panel">
+          <Card as="section" className="panel">
             <Text as="h2" size="sm" weight="semibold">
               Unscheduled
             </Text>
@@ -231,13 +231,13 @@ export function CalendarSchedulerFreePage() {
                 All tasks are scheduled.
               </Text>
             )}
-          </section>
-          <section className="panel">
+          </Card>
+          <Card as="section" className="panel">
             <Text as="h2" size="sm" weight="semibold">
               Team B
             </Text>
             <TuiCalendar view="day" toolbar={{ left: "today prev,next", right: "" }} events={teamB.current} droppable creatable slotMinTime="08:00" slotMaxTime="18:00" hourHeight={32} dayRange={false} height="18rem" onEventReceive={(e) => add("Team B received", e.title)} />
-          </section>
+          </Card>
         </aside>
       </div>
       <div className="cplay__bottom sched-bottom">
@@ -302,7 +302,7 @@ export function CalendarSchedulerProPage() {
   return (
     <>
       <PageTitle title="Calendar: Pro scheduler" text="Resource scheduling for planners: timelines from a day to a year, resource day grid, grouped rows and extra columns, 2,000 rooms, undo and redo, Alt+drag copies, multi-select and print. Pro needs a license key (VITE_TCAL_LICENSE)." />
-      <div className="panel demo-controls">
+      <Card className="panel demo-controls">
         <label className="choice">
           <Text as="span" size="xs" weight="semibold" color="secondary">
             View
@@ -331,11 +331,11 @@ export function CalendarSchedulerProPage() {
             Print
           </Button>
         </span>
-      </div>
+      </Card>
       <Text as="p" size="sm" color="secondary" className="cplay__note">
         Hold Alt (Option) while dragging to drop a copy. Cmd/Ctrl+click selects several bookings; drag one to move them all, Delete removes them. Ctrl/Cmd+Z undoes any change. With 2,000 rooms only the rows in view are built.
       </Text>
-      <div className="panel calendar-stage">
+      <Card className="panel calendar-stage">
         <TuiCalendar
           key={`${group}|${many}`}
           ref={api}
@@ -362,7 +362,7 @@ export function CalendarSchedulerProPage() {
           onSelectionChange={(l) => setSelected(l.length)}
           onViewChange={setView}
         />
-      </div>
+      </Card>
       <div className="cplay__bottom sched-bottom">
         <CodeBlock>{`import { enablePro } from "@tantuui/calendar/pro";
 enablePro({ licenseKey });

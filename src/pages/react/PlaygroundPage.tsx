@@ -2,7 +2,7 @@
 import { Input, Text } from "@tantuui/react";
 import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { PageTitle } from "../../components";
+import { Card, PageTitle } from "../../components";
 import { COMPONENT_DOCS } from "./componentDocs";
 import { editableProps, PLAYABLE, PROP_DATA, PropsPlayground } from "./PropsPlayground";
 
@@ -29,7 +29,7 @@ export function PlaygroundPage() {
     <>
       <PageTitle title="React playground" text={`All ${PLAYABLE.length} components of @tantuui/react ${PROP_DATA.version}, with ${total} editable props generated from the library's types. Pick one, change its props, copy the code.`} />
       <div className="rplay">
-        <nav className="panel rplay__list" aria-label="Components">
+        <Card as="nav" className="panel rplay__list" aria-label="Components">
           <Input size="sm" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Find a component" aria-label="Find a component" clearable onClear={() => setQ("")} />
           {groups.map(([cat, names]) => (
             <section key={cat}>
@@ -48,14 +48,14 @@ export function PlaygroundPage() {
               </ul>
             </section>
           ))}
-        </nav>
+        </Card>
         <div className="rplay__main">
           <div className="rplay__head">
             <Text as="h2" size="xl" weight="semibold">
               {name}
             </Text>
             {doc && (
-              <Link to={`/projects/react/components/${doc.slug}`} className="rplay__docs">
+              <Link to={`/products/react/components/${doc.slug}`} className="rplay__docs">
                 Examples and all props →
               </Link>
             )}

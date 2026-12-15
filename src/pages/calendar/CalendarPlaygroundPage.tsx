@@ -6,7 +6,7 @@ import { Link } from "react-router-dom";
 import type { TuiCalendarView } from "@tantuui/calendar";
 import { listThemes, type TuiCalendarUI, type TuiEventDialogInfo, type TuiMountOptions } from "@tantuui/calendar/dom";
 import { TuiCalendar } from "@tantuui/calendar/react";
-import { CodeBlock, PageTitle } from "../../components";
+import { Card, CodeBlock, PageTitle } from "../../components";
 import { EVENT_TYPES, FREE_VIEWS, PRO_VIEWS, proPlugin, roomEvents, ROOMS, teamEvents, type Ev, type Meta } from "./data";
 import { EventModal } from "./EventModal";
 
@@ -261,16 +261,16 @@ function CalendarPlayground({ edition }: { edition: Edition }) {
       <Text as="p" size="sm" color="secondary" className="cplay__note">
         {pro ? (
           <>
-            Every control is on. Compare with the <Link to="/projects/calendar/free-playground">free playground</Link>, where the controls marked PRO are locked.
+            Every control is on. Compare with the <Link to="/products/calendar/free-playground">free playground</Link>, where the controls marked PRO are locked.
           </>
         ) : (
           <>
-            Controls marked PRO are locked in the free package. Open the <Link to="/projects/calendar/pro-playground">Pro playground</Link> to switch them on.
+            Controls marked PRO are locked in the free package. Open the <Link to="/products/calendar/pro-playground">Pro playground</Link> to switch them on.
           </>
         )}
       </Text>
       <div className="cplay">
-        <aside className="panel cplay__panel" aria-label="Calendar options">
+        <Card as="aside" className="panel cplay__panel" aria-label="Calendar options">
           {groupsFor().map((g) => (
             <details key={g.title} className="cplay__group" open>
               <summary>
@@ -324,9 +324,9 @@ function CalendarPlayground({ edition }: { edition: Edition }) {
               })}
             </details>
           ))}
-        </aside>
+        </Card>
         <div className="cplay__main">
-          <div className="panel calendar-stage">
+          <Card className="panel calendar-stage">
             <div className="cplay__status">
               <Pill size="xs" variant="subtle" intent={pro ? "warning" : "success"} label={pro ? "Pro" : "Free"} />
               <Text as="span" size="xs" color="tertiary">
@@ -334,10 +334,10 @@ function CalendarPlayground({ edition }: { edition: Edition }) {
               </Text>
             </div>
             <TuiCalendar<Meta> key={mountKey} ref={api} {...props} events={events} />
-          </div>
+          </Card>
           <div className="cplay__bottom">
             <CodeBlock>{code}</CodeBlock>
-            <section className="panel cplay__log" aria-live="polite" aria-label="Event log">
+            <Card as="section" className="panel cplay__log" aria-live="polite" aria-label="Event log">
               <div className="cplay__log-head">
                 <Text as="h2" size="sm" weight="semibold">
                   Event log
@@ -357,7 +357,7 @@ function CalendarPlayground({ edition }: { edition: Edition }) {
                   Click, drag or create events to see the callbacks.
                 </Text>
               )}
-            </section>
+            </Card>
           </div>
         </div>
       </div>

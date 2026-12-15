@@ -1,19 +1,20 @@
 import { Button, Chip, FormField, Input, Modal, ModalFooter, ModalHeader, Pill, Select, Switch, Text } from "@tantuui/react";
 import { useState, type ReactNode } from "react";
-import { CodeBlock } from "../../components";
+import { Card, CodeBlock } from "../../components";
 
 const INTENTS = ["primary", "success", "warning", "danger", "info"] as const;
 const VARIANTS = ["solid", "outline", "soft", "plain"] as const;
+const CHIP_LABELS = ["Design", "React", "Vue", "Angular", "Tokens"];
 
 function Panel({ title, children, code }: { title: string; children: ReactNode; code?: string }) {
   return (
-    <section className="panel demo-panel">
+    <Card as="section" className="panel demo-panel">
       <Text as="h3" size="md" weight="semibold">
         {title}
       </Text>
       <div className="demo-panel__body">{children}</div>
       {code && <CodeBlock>{code}</CodeBlock>}
-    </section>
+    </Card>
   );
 }
 
@@ -22,12 +23,12 @@ export function ReactDemo() {
   const [ghost, setGhost] = useState(false);
   const [notify, setNotify] = useState(true);
   const [size, setSize] = useState<"sm" | "md" | "lg">("md");
-  const [chips, setChips] = useState(["Design", "React"]);
+  const [chips, setChips] = useState(CHIP_LABELS);
   const [open, setOpen] = useState(false);
 
   return (
     <div className="demo-stack">
-      <div className="panel demo-controls">
+      <Card className="panel demo-controls">
         <Switch size="sm" intent="primary" checked={ghost} onChange={setGhost} label="Ghost (loading) state" />
         <label className="choice">
           <Text as="span" size="xs" weight="semibold" color="secondary">
@@ -39,7 +40,7 @@ export function ReactDemo() {
             <option value="lg">Large</option>
           </Select>
         </label>
-      </div>
+      </Card>
       <div className="demo-grid">
         <Panel title="Buttons" code={`<Button intent="primary" variant="solid">Save</Button>\n<Button loading>Saving</Button>`}>
           {VARIANTS.map((v) => (
@@ -78,20 +79,16 @@ export function ReactDemo() {
           <Switch size={size} intent="success" checked={notify} onChange={setNotify} label="Email notifications" isGhost={ghost} />
         </Panel>
 
-        <Panel title="Chips and pills" code={`<Chip label="React" isSelected onRemove={...} />\n<Pill intent="success" variant="subtle" label="Live" />`}>
+        <Panel title="Chips and pills" code={`<Chip label="React" variant="outlined" onRemove={remove} />\n<Pill intent="success" variant="subtle" label="Live" />`}>
           <div className="row">
-            {["Design", "React", "Vue", "Angular", "Tokens"].map((c) => (
-              <Chip
-                key={c}
-                label={c}
-                size={size}
-                variant="outlined"
-                intent="primary"
-                isSelected={chips.includes(c)}
-                onClick={() => setChips((l) => (l.includes(c) ? l.filter((x) => x !== c) : [...l, c]))}
-                isGhost={ghost}
-              />
+            {chips.map((c) => (
+              <Chip key={c} label={c} size={size} variant="outlined" intent="primary" onRemove={() => setChips((l) => l.filter((x) => x !== c))} isGhost={ghost} />
             ))}
+            {chips.length < CHIP_LABELS.length && (
+              <Button size="xs" variant="plain" intent="primary" onClick={() => setChips(CHIP_LABELS)}>
+                Reset
+              </Button>
+            )}
           </div>
           <div className="row">
             {INTENTS.map((i) => (

@@ -1,9 +1,11 @@
 import { Input, Text } from "@tantuui/react";
 import { useMemo, useState, type CSSProperties } from "react";
 import { useParams } from "react-router-dom";
-import { CodeBlock } from "../../components";
+import { Card, CodeBlock } from "../../components";
 import { NotFoundPage } from "../NotFoundPage";
+import { STORYBOOK_TOKENS_URL } from "../../projects";
 import { colorSections, groupById, resolveToken, tokensOf, TOKENS, type SampleKind } from "./tokenData";
+import { Icon } from "../../Icon";
 
 function Sample({ name, kind }: { name: string; kind: SampleKind }) {
   const v = `var(${name})`;
@@ -53,7 +55,7 @@ function ColorGroups({ groupId, names, copied, onCopy }: { groupId: string; name
   return (
     <div className={`cgroups${groupId === "status-colors" ? " cgroups--status" : ""}`}>
       {sections.map((s) => (
-        <section key={s.id} className={`cgroup${groupId === "semantic-colors" ? "" : " cgroup--palette"}`} aria-label={s.title}>
+        <Card as="section" shadow="none" key={s.id} className={`cgroup${groupId === "semantic-colors" ? "" : " cgroup--palette"}`} aria-label={s.title}>
           <header className="cgroup__head">
             <Text as="h3" size="md" weight="semibold">
               {s.title}
@@ -89,7 +91,7 @@ function ColorGroups({ groupId, names, copied, onCopy }: { groupId: string; name
               Sample: subtle background, text color, default accent
             </div>
           )}
-        </section>
+        </Card>
       ))}
     </div>
   );
@@ -122,8 +124,13 @@ function TokenGroupView({ id }: { id: string | undefined }) {
         <Text as="p" size="md" color="secondary">
           {group.intro}
         </Text>
+        <Text as="p" size="sm">
+          <a href={STORYBOOK_TOKENS_URL} target="_blank" rel="noreferrer">
+            See {group.title} in Storybook ↗
+          </a>
+        </Text>
       </header>
-      <section className="panel doc__section">
+      <Card as="section" className="panel doc__section">
         <Text as="h2" size="lg" weight="semibold">
           When to use which
         </Text>
@@ -138,14 +145,14 @@ function TokenGroupView({ id }: { id: string | undefined }) {
           </Text>
         )}
         <CodeBlock>{group.example}</CodeBlock>
-      </section>
+      </Card>
       <section className="doc__section">
         <div className="token-bar">
           <Text as="h2" size="lg" weight="semibold">
             {names.length} tokens
           </Text>
           <div className="fit fit--lg">
-            <Input size="sm" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Filter tokens" aria-label="Filter tokens" clearable onClear={() => setQuery("")} />
+            <Input leadingIcon={<Icon name="search" className="icon--sm" />} size="sm" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Filter tokens" aria-label="Filter tokens" clearable onClear={() => setQuery("")} />
           </div>
           <Text as="span" size="sm" color={copied ? "success" : "tertiary"} role="status">
             {copied ? `Copied var(${copied})` : group.sample === "color" ? "Click a swatch to copy var(…)" : "Click a row to copy var(…)"}
@@ -154,7 +161,7 @@ function TokenGroupView({ id }: { id: string | undefined }) {
         {group.sample === "color" ? (
           <ColorGroups groupId={group.id} names={names} copied={copied} onCopy={copy} />
         ) : (
-        <div className="table-wrap">
+        <Card p="0" shadow="none" className="table-wrap">
           <table className="tokens">
             <thead>
               <tr>
@@ -187,7 +194,7 @@ function TokenGroupView({ id }: { id: string | undefined }) {
               })}
             </tbody>
           </table>
-        </div>
+        </Card>
         )}
       </section>
     </article>

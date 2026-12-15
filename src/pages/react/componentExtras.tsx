@@ -46,6 +46,7 @@ import {
   tokenVar,
   type TableColumn,
 } from "@tantuui/react";
+import { Card } from "../../components";
 import { useRef, useState, type ReactNode } from "react";
 import type { ComponentDoc, Example } from "./componentDocs";
 
@@ -122,11 +123,11 @@ function PopoverPlacements() {
             {p}
           </Button>
           <Popover triggerRef={refs[i]} isOpen={open === i} onClose={() => setOpen(-1)} placement={p} offset={8}>
-            <div className="popover-card">
+            <Card p="4" rounded="lg" shadow="lg" className="popover-card">
               <Text as="span" size="sm">
                 placement="{p}"
               </Text>
-            </div>
+            </Card>
           </Popover>
         </span>
       ))}
@@ -314,10 +315,10 @@ export const EXTRA_EXAMPLES: Record<string, Example[]> = {
   "link-text": [
     ex("Sizes, weights, disabled", `<LinkText size="lg" weight="semibold">Large</LinkText>\n<LinkText disabled>Disabled</LinkText>`, () => (
       <div className="row">
-        <LinkText href="/projects/react" size="sm">Small</LinkText>
-        <LinkText href="/projects/react" size="lg" weight="semibold">Large semibold</LinkText>
-        <LinkText href="/projects/react" noHoverUnderline>No underline</LinkText>
-        <LinkText href="/projects/react" disabled>Disabled</LinkText>
+        <LinkText href="/products/react" size="sm">Small</LinkText>
+        <LinkText href="/products/react" size="lg" weight="semibold">Large semibold</LinkText>
+        <LinkText href="/products/react" noHoverUnderline>No underline</LinkText>
+        <LinkText href="/products/react" disabled>Disabled</LinkText>
       </div>
     )),
   ],
