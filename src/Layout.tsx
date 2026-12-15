@@ -6,6 +6,7 @@ import { Breadcrumbs } from "./Breadcrumbs";
 import { Icon } from "./Icon";
 import { NavLinkItem } from "./NavLinkItem";
 import { HomeFooter } from "./pages/home/HomeFooter";
+import { applySeo } from "./seo";
 import { isSection, LEAVES, leavesIn, NAV, type NavItem, type NavLeaf, type NavNode } from "./nav";
 
 const COLLAPSED_KEY = "tantuui-showcase:nav-collapsed";
@@ -322,6 +323,8 @@ export function Layout() {
     setDrawer(false);
     window.scrollTo(0, 0);
   }, [pathname]);
+  // Title, description and canonical URL for search engines and link previews
+  useEffect(() => applySeo(pathname), [pathname]);
   // Links like /#services scroll to that section after the page renders
   useEffect(() => {
     if (hash) document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView();

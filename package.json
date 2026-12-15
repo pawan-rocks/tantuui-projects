@@ -7,7 +7,7 @@
     "props": "node scripts/extract-props.mjs",
     "predev": "node scripts/extract-props.mjs",
     "dev": "vite",
-    "prebuild": "node scripts/extract-props.mjs",
+    "prebuild": "node scripts/extract-props.mjs && node scripts/generate-sitemap.mjs",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "lint": "tsc --noEmit"
