@@ -120,16 +120,16 @@ function ComponentDocPage({ slug }: { slug: string | undefined }) {
         </Text>
         {names.length > 0 && <CodeBlock>{`import { ${names.join(", ")} } from "@tantuui/react";`}</CodeBlock>}
         <nav className="toc" aria-label="On this page">
-          <a href={`#/projects/react/components/${doc.slug}`} onClick={(e) => (e.preventDefault(), document.getElementById("examples")?.scrollIntoView())}>
+          <a href={`/projects/react/components/${doc.slug}`} onClick={(e) => (e.preventDefault(), document.getElementById("examples")?.scrollIntoView())}>
             Examples ({doc.examples.length})
           </a>
           {current && (
-            <a href={`#/projects/react/components/${doc.slug}`} onClick={(e) => (e.preventDefault(), document.getElementById("try")?.scrollIntoView())}>
+            <a href={`/projects/react/components/${doc.slug}`} onClick={(e) => (e.preventDefault(), document.getElementById("try")?.scrollIntoView())}>
               Try every prop
             </a>
           )}
           {names.length > 0 && (
-            <a href={`#/projects/react/components/${doc.slug}`} onClick={(e) => (e.preventDefault(), document.getElementById("props")?.scrollIntoView())}>
+            <a href={`/projects/react/components/${doc.slug}`} onClick={(e) => (e.preventDefault(), document.getElementById("props")?.scrollIntoView())}>
               Props
             </a>
           )}

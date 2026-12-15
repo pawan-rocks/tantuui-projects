@@ -8,7 +8,7 @@ import { CodeBlock } from "../../components";
 
 // Pro is enabled for the Pro tab only. It needs VITE_TCAL_LICENSE (a key for your domain);
 // without it the Pro tab shows a notice instead of the timeline.
-const proPlugin = pro({ licenseKey: (import.meta.env.VITE_TCAL_LICENSE as string | undefined) || undefined, purchaseUrl: "#/contact" });
+const proPlugin = pro({ licenseKey: (import.meta.env.VITE_TCAL_LICENSE as string | undefined) || undefined, purchaseUrl: "/contact" });
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const day = (n: number) => toDateKey(addDays(new Date(), n));

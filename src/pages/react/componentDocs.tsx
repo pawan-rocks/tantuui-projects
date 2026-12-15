@@ -413,7 +413,7 @@ const BASE_DOCS: ComponentDoc[] = [
         render: () => (
           <div className="row">
             {(["primary", "secondary", "tertiary", "blue", "black"] as const).map((v) => (
-              <LinkText key={v} href="#/projects/react/components/link-text" variant={v}>
+              <LinkText key={v} href="/projects/react/components/link-text" variant={v}>
                 {v} link
               </LinkText>
             ))}

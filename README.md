@@ -45,7 +45,7 @@ The calendar comes from npm: `npm install @tantuui/calendar` (React, Vue, Angula
 
 ```
 src/
-  main.tsx                 routes (hash router: works on any static host)
+  main.tsx                 routes (browser router: the host must serve index.html for unknown paths)
   nav.ts                   the side navigation tree (groups, sections, leaves)
   Layout.tsx               header, expandable side nav, previous/next links, footer
   projects.ts, Thumbnails.tsx, components.tsx
@@ -67,7 +67,7 @@ Add an entry to `BASE_DOCS` in `src/pages/react/componentDocs.tsx` (more example
 2. Draw its thumbnail in `src/Thumbnails.tsx`.
 3. Write its demo in `src/pages/demos/` and add it to `DEMOS` in `src/pages/ProjectPage.tsx`.
 
-It then shows up on the dashboard, the Projects page and at `#/projects/<id>`.
+It then shows up on the dashboard, the Projects page and at `/projects/<id>`.
 
 ## Host on AWS (S3 + CloudFront)
 

@@ -314,10 +314,10 @@ export const EXTRA_EXAMPLES: Record<string, Example[]> = {
   "link-text": [
     ex("Sizes, weights, disabled", `<LinkText size="lg" weight="semibold">Large</LinkText>\n<LinkText disabled>Disabled</LinkText>`, () => (
       <div className="row">
-        <LinkText href="#/projects/react" size="sm">Small</LinkText>
-        <LinkText href="#/projects/react" size="lg" weight="semibold">Large semibold</LinkText>
-        <LinkText href="#/projects/react" noHoverUnderline>No underline</LinkText>
-        <LinkText href="#/projects/react" disabled>Disabled</LinkText>
+        <LinkText href="/projects/react" size="sm">Small</LinkText>
+        <LinkText href="/projects/react" size="lg" weight="semibold">Large semibold</LinkText>
+        <LinkText href="/projects/react" noHoverUnderline>No underline</LinkText>
+        <LinkText href="/projects/react" disabled>Disabled</LinkText>
       </div>
     )),
   ],

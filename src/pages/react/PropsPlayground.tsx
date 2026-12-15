@@ -118,7 +118,7 @@ const FIXTURES: Record<string, Fixture> = {
   Input: { base: { placeholder: "Type here" } },
   InputOtp: { base: { length: 6 } },
   Label: { children: "Full name", childrenCode: "Full name" },
-  LinkText: { base: { href: "#/projects/react" }, children: "Read the docs", childrenCode: "Read the docs" },
+  LinkText: { base: { href: "/projects/react" }, children: "Read the docs", childrenCode: "Read the docs" },
   ListGroup: {
     base: { header: "Plan" },
     hide: ["value", "onValueChange", "values", "onValuesChange", "items"],

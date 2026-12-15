@@ -92,4 +92,4 @@ export const PRO_VIEWS: [TuiCalendarView, string][] = [
 ];
 
 /** Pro for the Pro pages only. Needs VITE_TCAL_LICENSE (a key for your domain); without it Pro stays off. */
-export const proPlugin = pro({ licenseKey: (import.meta.env.VITE_TCAL_LICENSE as string | undefined) || undefined, purchaseUrl: "#/contact" });
+export const proPlugin = pro({ licenseKey: (import.meta.env.VITE_TCAL_LICENSE as string | undefined) || undefined, purchaseUrl: "/contact" });

@@ -1,6 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { createHashRouter, Navigate, RouterProvider } from "react-router-dom";
+import { createBrowserRouter, Navigate, RouterProvider } from "react-router-dom";
 // The @tantuui/tokens Vite plugin adds the --tui-* variables, utilities, runtime and the
 // @tantuui/react component styles. The calendar reads the same tokens:
 import "@tantuui/calendar/calendar.css";
@@ -23,8 +23,10 @@ import { PlaygroundPage } from "./pages/react/PlaygroundPage";
 import { TokenGroupPage } from "./pages/tokens/TokenGroupPage";
 import { TokenSetupPage, TokenUtilitiesPage } from "./pages/tokens/TokenGuidePages";
 
-// Hash URLs (/#/projects/calendar) work on any static host without server rewrites
-const router = createHashRouter([
+// Clean URLs (/projects/calendar). The host must serve index.html for unknown paths (CloudFront custom error responses).
+// Old links like /#/projects/calendar are rewritten to the clean path.
+if (location.hash.startsWith("#/")) history.replaceState(null, "", location.hash.slice(1));
+const router = createBrowserRouter([
   {
     element: <Layout />,
     children: [
