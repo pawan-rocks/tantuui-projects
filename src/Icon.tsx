@@ -17,6 +17,7 @@ import menu from "@material-symbols/svg-400/outlined/menu.svg?raw";
 import openInNew from "@material-symbols/svg-400/outlined/open_in_new.svg?raw";
 import palette from "@material-symbols/svg-400/outlined/palette.svg?raw";
 import homeIcon from "@material-symbols/svg-400/outlined/home.svg?raw";
+import dashboard from "@material-symbols/svg-400/outlined/dashboard.svg?raw";
 import info from "@material-symbols/svg-400/outlined/info.svg?raw";
 import designServices from "@material-symbols/svg-400/outlined/design_services.svg?raw";
 import article from "@material-symbols/svg-400/outlined/article.svg?raw";
@@ -34,6 +35,7 @@ const ICONS = {
   calendar: prep(calendarMonth),
   mail: prep(mail),
   info: prep(info),
+  template: prep(dashboard),
   services: prep(designServices),
   blog: prep(article),
   search: prep(search),

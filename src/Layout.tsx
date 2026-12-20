@@ -226,6 +226,16 @@ function SideNav({ collapsed }: { collapsed: boolean }) {
         {NAV.map((item) => {
           const key = item.label;
           const flyoutOpen = flyout.openKey === key;
+          if (item.href)
+            return (
+              <li key={key} {...(collapsed ? flyout.triggerProps(key) : {})}>
+                <a href={item.href} target="_blank" rel="noreferrer" className="snav__item" aria-label={collapsed ? `${item.label} (opens in a new tab)` : undefined}>
+                  <Icon name={item.icon} />
+                  <span className="snav__text">{item.label}</span>
+                  <Icon name="external" className="icon--sm snav__external" />
+                </a>
+              </li>
+            );
           if (item.to)
             return (
               <li key={key} {...(collapsed ? flyout.triggerProps(key) : {})}>

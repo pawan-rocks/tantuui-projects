@@ -23,6 +23,8 @@ export interface NavItem {
   label: string;
   icon: IconName;
   to?: string;
+  /** An outside site: opens in a new tab */
+  href?: string;
   group?: NavNode[];
 }
 
@@ -87,6 +89,7 @@ export const NAV: NavItem[] = [
   },
   { label: "Services", icon: "services", to: "/services" },
   { label: "AI Design to Code", icon: "bolt", to: "/ai-design-to-code" },
+  { label: "Template Design", icon: "template", href: "https://ui.pawanwebtech.dev/" },
   { label: "About", icon: "info", to: "/about" },
   { label: "Blog", icon: "blog", to: "/blog" },
   { label: "Contact us", icon: "mail", to: "/contact" },

@@ -3287,3 +3287,13 @@ p {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* External link in the side nav */
+.snav__external {
+  margin-left: auto;
+  color: var(--tui-color-text-tertiary);
+}
+
+.app.is-collapsed .sidenav .snav__external {
+  display: none;
+}
