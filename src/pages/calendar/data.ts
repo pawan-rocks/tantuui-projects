@@ -1,7 +1,7 @@
 // Sample calendar data, generated around today.
-import { addDays, toDateKey, type TuiCalendarEvent, type TuiCalendarView, type TuiResource } from "@tantuui/calendar";
-import type { TuiEventType } from "@tantuui/calendar/dom";
-import { pro } from "@tantuui/calendar/pro";
+import { addDays, toDateKey, type TuiCalendarEvent, type TuiCalendarView, type TuiResource } from "@tantuui/calendar-pro";
+import { unregisterPlugin, type TuiEventType } from "@tantuui/calendar-pro/dom";
+import { pro } from "@tantuui/calendar-pro/pro";
 
 export interface Meta {
   host?: string;
@@ -92,4 +92,10 @@ export const PRO_VIEWS: [TuiCalendarView, string][] = [
 ];
 
 /** Pro for the Pro pages only. Needs VITE_TCAL_LICENSE (a key for your domain); without it Pro stays off. */
-export const proPlugin = pro({ licenseKey: (import.meta.env.VITE_TCAL_LICENSE as string | undefined) || undefined, purchaseUrl: "/contact" });
+export const PRO_OPTIONS = { licenseKey: (import.meta.env.VITE_TCAL_LICENSE as string | undefined) || undefined, purchaseUrl: "/contact" };
+export const proPlugin = pro(PRO_OPTIONS);
+/** Name of the Pro plugin, for unregisterPlugin */
+export const PRO_PLUGIN_NAME = "tantuui-calendar-pro";
+// Importing @tantuui/calendar-pro turns Pro on for every calendar. The free pages must stay free, so switch it off
+// here; Pro pages pass plugins={[proPlugin]}, and the FullCalendar page calls enablePro for its Pro edition.
+unregisterPlugin(PRO_PLUGIN_NAME);

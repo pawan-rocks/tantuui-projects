@@ -1,9 +1,9 @@
 import { Select, Switch, Text } from "@tantuui/react";
 import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { addDays, toDateKey, type TuiCalendarEvent, type TuiCalendarView, type TuiResource } from "@tantuui/calendar";
-import { pro } from "@tantuui/calendar/pro";
-import { TuiCalendar } from "@tantuui/calendar/react";
+import { addDays, toDateKey, type TuiCalendarEvent, type TuiCalendarView, type TuiResource } from "@tantuui/calendar-pro";
+import { pro } from "@tantuui/calendar-pro/pro";
+import { TuiCalendar } from "@tantuui/calendar-pro/react";
 import { Card, CodeBlock, ToggleGroup } from "../../components";
 
 // Pro is enabled for the Pro tab only. It needs VITE_TCAL_LICENSE (a key for your domain);

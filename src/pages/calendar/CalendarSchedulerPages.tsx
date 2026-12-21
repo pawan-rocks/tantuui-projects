@@ -3,9 +3,9 @@
 // Pro: the resource scheduler (timelines to a year, resource day grid, grouped rows, 2,000 rooms, undo and redo, copies, selections, print).
 import { Button, Select, Switch, Text } from "@tantuui/react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { TuiAttendee, TuiCalendarEvent, TuiCalendarView, TuiResource } from "@tantuui/calendar";
-import { makeDraggable, normalizeEvent, parseICS, type TuiCalendarUI, type TuiMountOptions } from "@tantuui/calendar/dom";
-import { TuiCalendar } from "@tantuui/calendar/react";
+import type { TuiAttendee, TuiCalendarEvent, TuiCalendarView, TuiResource } from "@tantuui/calendar-pro";
+import { makeDraggable, normalizeEvent, parseICS, type TuiCalendarUI, type TuiMountOptions } from "@tantuui/calendar-pro/dom";
+import { TuiCalendar } from "@tantuui/calendar-pro/react";
 import { Card, CodeBlock, PageTitle } from "../../components";
 import { at, day, proPlugin } from "./data";
 

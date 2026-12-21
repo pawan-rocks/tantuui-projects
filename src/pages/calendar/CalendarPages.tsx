@@ -1,8 +1,8 @@
 import { Pill, Select, Switch, Text } from "@tantuui/react";
 import { useState, type CSSProperties } from "react";
-import type { TuiCalendarView } from "@tantuui/calendar";
-import { listThemes, type TuiEventDialogInfo, type TuiEventTemplateContext } from "@tantuui/calendar/dom";
-import { TuiCalendar } from "@tantuui/calendar/react";
+import type { TuiCalendarView } from "@tantuui/calendar-pro";
+import { listThemes, type TuiEventDialogInfo, type TuiEventTemplateContext } from "@tantuui/calendar-pro/dom";
+import { TuiCalendar } from "@tantuui/calendar-pro/react";
 import { Card, CodeBlock, PageTitle, ToggleGroup } from "../../components";
 import { EVENT_TYPES, proPlugin, roomEvents, ROOMS, teamEvents, type Ev, type Meta } from "./data";
 import { EventModal } from "./EventModal";

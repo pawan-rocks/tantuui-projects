@@ -1,8 +1,8 @@
 // Themes: the 15 built-in presets, one custom theme made with registerTheme(), and text sizes.
 import { Button, Text } from "@tantuui/react";
 import { useMemo, useState } from "react";
-import { listThemes, registerTheme, type TuiThemeInput } from "@tantuui/calendar/dom";
-import { TuiCalendar } from "@tantuui/calendar/react";
+import { listThemes, registerTheme, type TuiThemeInput } from "@tantuui/calendar-pro/dom";
+import { TuiCalendar } from "@tantuui/calendar-pro/react";
 import { Card, CodeBlock, PageTitle, ToggleGroup } from "../../components";
 import { EVENT_TYPES, teamEvents } from "./data";
 

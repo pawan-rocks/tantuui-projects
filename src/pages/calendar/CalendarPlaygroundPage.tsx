@@ -3,9 +3,9 @@
 import { Button, Input, Pill, Select, Switch, Text } from "@tantuui/react";
 import { useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import type { TuiCalendarView } from "@tantuui/calendar";
-import { listThemes, type TuiCalendarUI, type TuiEventDialogInfo, type TuiMountOptions } from "@tantuui/calendar/dom";
-import { TuiCalendar } from "@tantuui/calendar/react";
+import type { TuiCalendarView } from "@tantuui/calendar-pro";
+import { listThemes, type TuiCalendarUI, type TuiEventDialogInfo, type TuiMountOptions } from "@tantuui/calendar-pro/dom";
+import { TuiCalendar } from "@tantuui/calendar-pro/react";
 import { Card, CodeBlock, PageTitle } from "../../components";
 import { EVENT_TYPES, FREE_VIEWS, PRO_VIEWS, proPlugin, roomEvents, ROOMS, teamEvents, type Ev, type Meta } from "./data";
 import { EventModal } from "./EventModal";

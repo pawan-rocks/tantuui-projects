@@ -1,8 +1,8 @@
 // A TantuUI modal for the calendar's eventDialog (Pro): create and edit events with your own form.
 import { Button, FormField, Input, Modal, ModalFooter, ModalHeader, Select } from "@tantuui/react";
 import { useEffect, useState } from "react";
-import { toDateTimeKey } from "@tantuui/calendar";
-import type { TuiEventDialogInfo } from "@tantuui/calendar/dom";
+import { toDateTimeKey } from "@tantuui/calendar-pro";
+import type { TuiEventDialogInfo } from "@tantuui/calendar-pro/dom";
 import { EVENT_TYPES, type Meta } from "./data";
 
 export function EventModal({ info, onClose }: { info: TuiEventDialogInfo<Meta> | null; onClose: () => void }) {

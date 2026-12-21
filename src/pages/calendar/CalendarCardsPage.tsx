@@ -6,9 +6,9 @@
 // inside a card is this page's markup and CSS (.cc-* in styles.css, TantuUI tokens only).
 import { Button, Modal, ModalFooter, ModalHeader, Pill, Text } from "@tantuui/react";
 import { useEffect, useState, type CSSProperties } from "react";
-import { toDateTimeKey, type TuiCalendarView, type TuiOccurrence } from "@tantuui/calendar";
-import type { TuiEventActionInfo, TuiEventDialogInfo, TuiEventTemplateContext, TuiMountOptions } from "@tantuui/calendar/dom";
-import { TuiCalendar } from "@tantuui/calendar/react";
+import { toDateTimeKey, type TuiCalendarView, type TuiOccurrence } from "@tantuui/calendar-pro";
+import type { TuiEventActionInfo, TuiEventDialogInfo, TuiEventTemplateContext, TuiMountOptions } from "@tantuui/calendar-pro/dom";
+import { TuiCalendar } from "@tantuui/calendar-pro/react";
 import { Card, CodeBlock, PageTitle, ToggleGroup } from "../../components";
 import { EVENT_TYPES, proPlugin, roomEvents, ROOMS, type Ev, type Meta } from "./data";
 

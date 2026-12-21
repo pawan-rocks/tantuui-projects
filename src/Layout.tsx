@@ -19,7 +19,7 @@ const containsPage = (nodes: NavNode[], pathname: string) => leavesIn(nodes).som
 function useOpenGroups(pathname: string) {
   const [open, setOpen] = useState<Record<string, boolean>>(() => {
     try {
-      return JSON.parse(localStorage.getItem(OPEN_KEY) ?? "{}") as Record<string, boolean>;
+      return JSON.parse(sessionStorage.getItem(OPEN_KEY) ?? "{}") as Record<string, boolean>;
     } catch {
       return {};
     }
@@ -40,7 +40,7 @@ function useOpenGroups(pathname: string) {
     }
     setOpen((o) => {
       const next = { ...o, [key]: !(o[key] ?? false) };
-      localStorage.setItem(OPEN_KEY, JSON.stringify(next));
+      sessionStorage.setItem(OPEN_KEY, JSON.stringify(next));
       return next;
     });
   };

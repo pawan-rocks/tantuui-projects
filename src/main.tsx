@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import { createBrowserRouter, Navigate, RouterProvider, useLocation } from "react-router-dom";
 // The @tantuui/tokens Vite plugin adds the --tui-* variables, utilities, runtime and the
 // @tantuui/react component styles. The calendar reads the same tokens:
-import "@tantuui/calendar/calendar.css";
+import "@tantuui/calendar-pro/calendar.css";
 import "./styles.css";
 import { Layout } from "./Layout";
 import { CalendarFreePage, CalendarProPage } from "./pages/calendar/CalendarPages";

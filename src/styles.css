@@ -3297,3 +3297,113 @@ p {
 .app.is-collapsed .sidenav .snav__external {
   display: none;
 }
+
+/* ---------- Calendar: FullCalendar-style playground (header, view tabs, output tabs) ---------- */
+.cfc__head {
+  align-items: center;
+}
+.cfc__head .choice {
+  flex: none;
+  white-space: nowrap;
+}
+.cfc__head .tui-select {
+  width: auto;
+  flex: none;
+}
+.cfc__head .tui-select__native {
+  white-space: nowrap;
+}
+.cfc__views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tui-spacing-2) var(--tui-spacing-5);
+  padding: var(--tui-spacing-3) var(--tui-spacing-4);
+}
+.cfc__viewgroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--tui-spacing-1_5);
+}
+.cfc__viewtitle {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.cfc__swatches {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--tui-spacing-1);
+}
+.cfc__swatches input[type="color"] {
+  width: var(--tui-spacing-6);
+  height: var(--tui-spacing-6);
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.cfc__swatch {
+  flex: none;
+  width: var(--tui-spacing-5);
+  height: var(--tui-spacing-5);
+  padding: 0;
+  border: var(--tui-border-width-2) solid transparent;
+  border-radius: var(--tui-radius-full);
+  outline: var(--tui-border-width-1) solid var(--tui-color-border-default);
+  cursor: pointer;
+}
+.cfc__swatch.is-active {
+  border-color: var(--tui-color-surface-default);
+  outline: var(--tui-border-width-2) solid var(--tui-color-text-primary);
+}
+.cfc__text {
+  width: 100%;
+  padding: var(--tui-spacing-1) var(--tui-spacing-2);
+  font-size: var(--tui-font-size-xs);
+  border: var(--tui-border-width-1) solid var(--tui-color-border-default);
+  border-radius: var(--tui-radius-md);
+  background: var(--tui-color-surface-default);
+  color: var(--tui-color-text-primary);
+  font-family: inherit;
+}
+.cfc__bottom {
+  display: grid;
+  gap: var(--tui-spacing-3);
+  min-width: 0;
+}
+.cfc__tabbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--tui-spacing-1);
+}
+.cfc__spacer {
+  flex: 1;
+}
+.cfc__log {
+  display: grid;
+  gap: var(--tui-spacing-1);
+  max-height: calc(var(--tui-spacing-64) + var(--tui-spacing-16));
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  color: var(--tui-color-text-secondary);
+  font-family: var(--tui-font-family-mono);
+  font-size: var(--tui-font-size-2xs);
+}
+.cfc__log li {
+  display: flex;
+  gap: var(--tui-spacing-3);
+}
+.cfc__log time {
+  flex: none;
+  color: var(--tui-color-text-tertiary);
+}
+.cfc__log b {
+  flex: none;
+  min-width: calc(var(--tui-spacing-24));
+  color: var(--tui-color-primary-default);
+}
