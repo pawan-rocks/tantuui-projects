@@ -7,11 +7,12 @@ import { projectById } from "../projects";
 import { Thumbnail } from "../Thumbnails";
 import { CalendarFeatures } from "./calendar/CalendarFeatures";
 import { CalendarDemo } from "./demos/CalendarDemo";
+import { FileGalleryDemo } from "./demos/FileGalleryDemo";
 import { ReactDemo } from "./demos/ReactDemo";
 import { TokensDemo } from "./demos/TokensDemo";
 import { NotFoundPage } from "./NotFoundPage";
 
-const DEMOS = { react: ReactDemo, tokens: TokensDemo, calendar: CalendarDemo };
+const DEMOS = { react: ReactDemo, tokens: TokensDemo, calendar: CalendarDemo, "file-gallery": FileGalleryDemo };
 
 /** Where to go next, per project */
 const NEXT = {
@@ -31,6 +32,10 @@ const NEXT = {
     { to: "/products/calendar/pro-scheduler", title: "Pro scheduler", text: "Year timeline, 2,000 rooms, undo and redo, copies, print" },
     { to: "/products/calendar/free-playground", title: "Free playground", text: "Every free option, with the code" },
     { to: "/products/calendar/pro-playground", title: "Pro playground", text: "Every option including timelines and resources" },
+  ],
+  "file-gallery": [
+    { to: "/products/file-gallery/setup", title: "How to set up", text: "React, Vue, Angular and plain JavaScript" },
+    { to: "/products/file-gallery/playground", title: "Playground", text: "Change the options and copy the code" },
   ],
 } as const;
 
@@ -84,6 +89,7 @@ export function ProjectPage() {
           <Thumbnail id={project.id} />
         </div>
       </header>
+      {NEXT[project.id].length > 0 && (
       <nav className="next-cards" aria-label={`${project.name} pages`}>
         {NEXT[project.id].map((n) => (
           <Card as={Link} key={n.to} to={n.to} className="panel next-card">
@@ -92,6 +98,7 @@ export function ProjectPage() {
           </Card>
         ))}
       </nav>
+      )}
       {project.id === "calendar" && <CalendarFeatures />}
       {project.id === "react" && (
         <section className="section" aria-labelledby="all-title">

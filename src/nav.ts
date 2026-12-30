@@ -85,6 +85,15 @@ export const NAV: NavItem[] = [
           { label: "FullCalendar API (Free + Pro)", to: "/products/calendar/fullcalendar" },
         ],
       },
+      {
+        label: "File Gallery",
+        icon: "gallery",
+        children: [
+          { label: "Overview", to: "/products/file-gallery" },
+          { label: "How to set up", to: "/products/file-gallery/setup" },
+          { label: "Playground", to: "/products/file-gallery/playground", badge: "NEW" },
+        ],
+      },
     ],
   },
   { label: "Services", icon: "services", to: "/services" },

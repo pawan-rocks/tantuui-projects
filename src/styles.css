@@ -3407,3 +3407,128 @@ p {
   min-width: calc(var(--tui-spacing-24));
   color: var(--tui-color-primary-default);
 }
+/* ---------- file gallery playground ---------- */
+.fgplay {
+  grid-template-columns: 22rem minmax(0, 1fr);
+}
+.fgplay__controls {
+  gap: var(--tui-spacing-3);
+}
+.fgplay__group {
+  display: grid;
+  gap: var(--tui-spacing-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.fgplay__group legend {
+  padding: 0;
+  margin-bottom: var(--tui-spacing-2);
+  font-size: var(--tui-font-size-xs);
+  font-weight: var(--tui-font-weight-semibold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--tui-color-text-tertiary);
+}
+.fgplay__field {
+  display: grid;
+  gap: var(--tui-spacing-1);
+}
+.fgplay__pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2.5rem;
+  gap: var(--tui-spacing-1_5);
+}
+.fgplay__pair input[type="color"],
+.fgplay__field input[type="range"] {
+  width: 100%;
+}
+.fgplay__presets {
+  display: grid;
+  gap: var(--tui-spacing-1);
+}
+.fgplay__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tui-spacing-1_5);
+}
+.fgplay__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tui-spacing-1_5);
+  padding: var(--tui-spacing-1) var(--tui-spacing-3);
+  border: 1px solid var(--tui-color-border-default);
+  border-radius: 999px;
+  font-size: var(--tui-font-size-xs);
+  cursor: pointer;
+  user-select: none;
+}
+.fgplay__chip:has(input:checked) {
+  border-color: var(--tui-color-primary-default);
+  background: var(--tui-color-primary-subtle);
+}
+.fgplay__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--tui-spacing-2);
+  margin-bottom: var(--tui-spacing-3);
+}
+.fgplay__tools {
+  display: inline-flex;
+  gap: var(--tui-spacing-2);
+}
+.fgplay__preview {
+  height: 34rem;
+  resize: vertical;
+  overflow: auto;
+  padding: var(--tui-spacing-3);
+  border: 1px dashed var(--tui-color-border-strong);
+  border-radius: var(--tui-radius-xl);
+  background: repeating-conic-gradient(var(--tui-color-surface-default) 0% 25%, var(--tui-color-surface-subtle, #f8fafc) 0% 50%) 50% / 20px 20px;
+}
+.fgplay__preview.is-auto {
+  height: auto;
+  min-height: 8rem;
+  resize: none;
+}
+@media (max-width: 640px) {
+  .fgplay__preview {
+    height: auto;
+    resize: none;
+  }
+}
+.fgplay__launcher {
+  margin-top: var(--tui-spacing-3);
+}
+.fgplay__log {
+  min-height: 3rem;
+  margin: var(--tui-spacing-2) 0 0;
+  font-family: ui-monospace, monospace;
+  font-size: var(--tui-font-size-xs);
+  white-space: pre-wrap;
+}
+.fgplay__custom {
+  padding: 1.5rem;
+  text-align: center;
+  border: 2px dashed currentColor;
+  border-radius: 1rem;
+}
+@media (max-width: 1100px) {
+  .fgplay {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* The gallery is as wide as its tiles. A grid column sized "auto" grows to fit them, so pin it to the available width. */
+.fgplay .rplay__main {
+  grid-template-columns: minmax(0, 1fr);
+}
+.fgplay .rplay__main > * {
+  min-width: 0;
+}
+.fgplay__size {
+  display: grid;
+  gap: var(--tui-spacing-1_5);
+}

@@ -1,6 +1,6 @@
 // The projects shown on the dashboard and the Projects page. Add a project here and give it a
 // thumbnail (Thumbnails.tsx) and a demo (pages/demos/) to show it everywhere.
-export type ProjectId = "react" | "tokens" | "calendar";
+export type ProjectId = "react" | "tokens" | "calendar" | "file-gallery";
 
 export const STORYBOOK_URL = "https://tantuui.com/storybook/";
 /** Storybook docs for the design tokens (colors, spacing, typography, and the rest) */
@@ -93,6 +93,24 @@ export const PROJECTS: Project[] = [
       notes: [{ text: "React package, license keys, lint and tests" }, { text: "Resource timelines, resource columns, 48-hour days", pro: true }],
     },
   },
+  {
+    id: "file-gallery",
+    name: "TantuUI File Gallery",
+    tagline: "A file and image gallery viewer for any framework",
+    description: "Modal, inline and grid galleries with zoom, rotate, thumbnails, fullscreen, download, keyboard and touch support, for JPG, PNG, video, audio, PDF and text files.",
+    overview: [
+      "TantuUI File Gallery is a responsive viewer for images (JPG, JPEG, PNG and more), video, audio, PDF files, text and code. One framework-agnostic core has thin bindings for React, Vue, Angular and plain TypeScript.",
+      "Show it as a modal, inline in a page, or as a grid or carousel of thumbnails. Next and previous, zoom, rotate, a thumbnail strip, fullscreen, download, keyboard and touch gestures are built in, and each part of the UI can be switched on or off with an option.",
+    ],
+    packages: ["@tantuui/file-gallary"],
+    install: "npm install @tantuui/file-gallary",
+    tags: ["Gallery", "Viewer", "React", "Vue", "Angular"],
+    status: "Beta",
+    version: "0.0.1",
+    plan: "Free",
+    links: [{ label: "npm", href: "https://www.npmjs.com/package/@tantuui/file-gallary" }],
+    highlights: ["JPG, PNG, video, audio, PDF and text", "Modal, inline, grid and carousel modes", "Zoom, rotate, fullscreen and download", "Keyboard and touch support"],
+    release: { date: "Dec 2026", notes: [{ text: "First release: React, Vue, Angular and vanilla bindings" }] },
+  },
 ];
-
 export const projectById = (id: string | undefined) => PROJECTS.find((p) => p.id === id);

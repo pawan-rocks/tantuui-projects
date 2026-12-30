@@ -68,6 +68,20 @@ function CalendarThumb() {
   );
 }
 
+function GalleryThumb() {
+  return (
+    <svg viewBox="0 0 320 180" role="img" aria-label="A gallery with a large image and a thumbnail strip">
+      <rect width="320" height="180" fill={c("teal-subtle")} />
+      <rect x="20" y="16" width="280" height="148" rx="12" fill={c("surface-default")} stroke={c("border-default")} />
+      <rect x="36" y="30" width="248" height="82" rx="8" fill={c("indigo-subtle")} stroke={c("indigo-default")} />
+      <circle cx="226" cy="54" r="10" fill={c("orange-default")} />
+      <path d="M36 112 100 66l44 32 36-24 104 38v0H36z" fill={c("teal-default")} opacity="0.7" />
+      {[0, 1, 2, 3, 4].map((i) => (
+        <rect key={i} x={36 + i * 50} y="122" width="42" height="30" rx="5" fill={c("surface-default")} stroke={i === 1 ? c("primary-default") : c("border-strong")} strokeWidth={i === 1 ? 2 : 1} />
+      ))}
+    </svg>
+  );
+}
 function AiThumb() {
   return (
     <svg viewBox="0 0 320 180" role="img" aria-label="A design frame turning into code">
@@ -88,5 +102,5 @@ function AiThumb() {
   );
 }
 export function Thumbnail({ id }: { id: ProjectId | "ai" }) {
-  return <div className="thumb">{id === "react" ? <ReactThumb /> : id === "tokens" ? <TokensThumb /> : id === "ai" ? <AiThumb /> : <CalendarThumb />}</div>;
+  return <div className="thumb">{id === "react" ? <ReactThumb /> : id === "tokens" ? <TokensThumb /> : id === "ai" ? <AiThumb /> : id === "file-gallery" ? <GalleryThumb /> : <CalendarThumb />}</div>;
 }

@@ -22,6 +22,7 @@ import info from "@material-symbols/svg-400/outlined/info.svg?raw";
 import designServices from "@material-symbols/svg-400/outlined/design_services.svg?raw";
 import article from "@material-symbols/svg-400/outlined/article.svg?raw";
 import search from "@material-symbols/svg-400/outlined/search.svg?raw";
+import photoLibrary from "@material-symbols/svg-400/outlined/photo_library.svg?raw";
 import widgets from "@material-symbols/svg-400/outlined/widgets.svg?raw";
 
 // The SVGs come with width/height 48 and no fill: size them with CSS, color them with currentColor
@@ -33,6 +34,7 @@ const ICONS = {
   react: prep(widgets),
   tokens: prep(palette),
   calendar: prep(calendarMonth),
+  gallery: prep(photoLibrary),
   mail: prep(mail),
   info: prep(info),
   template: prep(dashboard),
