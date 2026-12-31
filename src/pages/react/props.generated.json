@@ -1,5 +1,5 @@
 {
-  "version": "0.0.12",
+  "version": "0.0.14",
   "components": {
     "Button": {
       "props": [
@@ -6215,6 +6215,781 @@
         }
       ],
       "html": "HTMLElement"
+    },
+    "Pagination": {
+      "props": [
+        {
+          "name": "totalPages",
+          "type": "number",
+          "required": false,
+          "description": "Total number of pages.",
+          "kind": "number"
+        },
+        {
+          "name": "page",
+          "type": "number",
+          "required": false,
+          "description": "Controlled one-based current page.",
+          "kind": "number"
+        },
+        {
+          "name": "defaultPage",
+          "type": "number",
+          "required": false,
+          "description": "Initial one-based page for uncontrolled pagination.",
+          "kind": "number"
+        },
+        {
+          "name": "totalItems",
+          "type": "number",
+          "required": false,
+          "description": "Total records used with pageSize to derive totalPages.",
+          "kind": "number"
+        },
+        {
+          "name": "pageSize",
+          "type": "number",
+          "required": false,
+          "description": "Records per page used with totalItems.",
+          "kind": "number"
+        },
+        {
+          "name": "defaultPageSize",
+          "type": "number",
+          "required": false,
+          "description": "Initial records-per-page value for the built-in page-size select.",
+          "kind": "number"
+        },
+        {
+          "name": "siblingCount",
+          "type": "number",
+          "required": false,
+          "description": "Number of sibling pages shown around the current page.",
+          "kind": "number"
+        },
+        {
+          "name": "boundaryCount",
+          "type": "number",
+          "required": false,
+          "description": "Number of pages always shown at each boundary.",
+          "kind": "number"
+        },
+        {
+          "name": "showFirstLast",
+          "type": "boolean",
+          "required": false,
+          "description": "Show first and last page controls.",
+          "kind": "boolean"
+        },
+        {
+          "name": "showPreviousNext",
+          "type": "boolean",
+          "required": false,
+          "description": "Show previous and next page controls.",
+          "kind": "boolean"
+        },
+        {
+          "name": "onPageChange",
+          "type": "(page: number) => void",
+          "required": false,
+          "description": "Called with the selected one-based page.",
+          "kind": "function"
+        },
+        {
+          "name": "size",
+          "type": "Size",
+          "required": false,
+          "description": "Pagination control size.",
+          "kind": "enum",
+          "options": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ]
+        },
+        {
+          "name": "intent",
+          "type": "Intent",
+          "required": false,
+          "description": "Pagination color intent.",
+          "kind": "enum",
+          "options": [
+            "default",
+            "primary",
+            "secondary",
+            "tertiary",
+            "success",
+            "warning",
+            "danger",
+            "info",
+            "teal",
+            "orange",
+            "rose",
+            "indigo",
+            "mint",
+            "coal",
+            "white",
+            "black"
+          ]
+        },
+        {
+          "name": "variant",
+          "type": "Variant",
+          "required": false,
+          "description": "Pagination visual variant.",
+          "kind": "enum",
+          "options": [
+            "solid",
+            "outline",
+            "soft",
+            "plain"
+          ]
+        },
+        {
+          "name": "fullWidth",
+          "type": "boolean",
+          "required": false,
+          "description": "Stretch the pagination row across its parent.",
+          "kind": "boolean"
+        },
+        {
+          "name": "responsive",
+          "type": "boolean",
+          "required": false,
+          "description": "Enable compact behavior on narrow screens.",
+          "kind": "boolean"
+        },
+        {
+          "name": "layout",
+          "type": "\"center\" | \"between\" | \"split\"",
+          "required": false,
+          "description": "Layout for the optional leading section, page controls, and trailing section.",
+          "kind": "enum",
+          "options": [
+            "center",
+            "split",
+            "between"
+          ]
+        },
+        {
+          "name": "align",
+          "type": "\"left\" | \"center\" | \"right\"",
+          "required": false,
+          "description": "Alignment of the pagination sections.",
+          "kind": "enum",
+          "options": [
+            "left",
+            "center",
+            "right"
+          ]
+        },
+        {
+          "name": "controlsPosition",
+          "type": "\"leading\" | \"center\" | \"trailing\"",
+          "required": false,
+          "description": "Position of the page controls.",
+          "kind": "enum",
+          "options": [
+            "center",
+            "leading",
+            "trailing"
+          ]
+        },
+        {
+          "name": "showSummary",
+          "type": "boolean",
+          "required": false,
+          "description": "Show the Showing x–y of total summary.",
+          "kind": "boolean"
+        },
+        {
+          "name": "summaryPosition",
+          "type": "\"leading\" | \"center\" | \"trailing\"",
+          "required": false,
+          "description": "Position of the record summary.",
+          "kind": "enum",
+          "options": [
+            "center",
+            "leading",
+            "trailing"
+          ]
+        },
+        {
+          "name": "showPageSize",
+          "type": "boolean",
+          "required": false,
+          "description": "Show the per-page select control.",
+          "kind": "boolean"
+        },
+        {
+          "name": "pageSizePosition",
+          "type": "\"leading\" | \"center\" | \"trailing\"",
+          "required": false,
+          "description": "Position of the per-page select control.",
+          "kind": "enum",
+          "options": [
+            "center",
+            "leading",
+            "trailing"
+          ]
+        },
+        {
+          "name": "pageSizeOptions",
+          "type": "number[]",
+          "required": false,
+          "description": "Page-size options rendered by the built-in select.",
+          "kind": "other"
+        },
+        {
+          "name": "onPageSizeChange",
+          "type": "(pageSize: number) => void",
+          "required": false,
+          "description": "Called when the page size changes.",
+          "kind": "function"
+        },
+        {
+          "name": "leadingContent",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content rendered before the page controls.",
+          "kind": "node"
+        },
+        {
+          "name": "trailingContent",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content rendered after the page controls.",
+          "kind": "node"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disable every pagination control.",
+          "kind": "boolean"
+        },
+        {
+          "name": "isGhost",
+          "type": "boolean",
+          "required": false,
+          "description": "Ghost/skeleton loading state.",
+          "kind": "boolean"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra CSS class names",
+          "kind": "string"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": "Inline styles (applied after token styles)",
+          "kind": "other"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Children",
+          "kind": "node"
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "required": false,
+          "description": "`data-testid` attribute",
+          "kind": "string"
+        }
+      ],
+      "html": "HTMLElement"
+    },
+    "Tabs": {
+      "props": [
+        {
+          "name": "items",
+          "type": "TabItem[]",
+          "required": false,
+          "description": "Tab definitions.",
+          "kind": "other"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": "Controlled selected tab id.",
+          "kind": "string"
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "required": false,
+          "description": "Initial selected tab id for uncontrolled tabs.",
+          "kind": "string"
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "required": false,
+          "description": "Called with the selected tab id.",
+          "kind": "function"
+        },
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\"",
+          "required": false,
+          "description": "Tab list orientation.",
+          "kind": "enum",
+          "options": [
+            "horizontal",
+            "vertical"
+          ]
+        },
+        {
+          "name": "activation",
+          "type": "\"automatic\" | \"manual\"",
+          "required": false,
+          "description": "Automatic activation selects tabs while navigating with arrow keys; manual waits for Enter or Space.",
+          "kind": "enum",
+          "options": [
+            "automatic",
+            "manual"
+          ]
+        },
+        {
+          "name": "contentAlign",
+          "type": "\"start\" | \"center\" | \"end\"",
+          "required": false,
+          "description": "Alignment for the icon and generated rich tab content.",
+          "kind": "enum",
+          "options": [
+            "center",
+            "start",
+            "end"
+          ]
+        },
+        {
+          "name": "prefixIcon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Default prefix icon used when a tab does not provide one.",
+          "kind": "node"
+        },
+        {
+          "name": "prefixIconPosition",
+          "type": "\"top\" | \"center\" | \"bottom\"",
+          "required": false,
+          "description": "Default prefix icon vertical alignment.",
+          "kind": "enum",
+          "options": [
+            "center",
+            "top",
+            "bottom"
+          ]
+        },
+        {
+          "name": "suffixIcon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Default suffix icon used when a tab does not provide one.",
+          "kind": "node"
+        },
+        {
+          "name": "suffixIconPosition",
+          "type": "\"top\" | \"center\" | \"bottom\"",
+          "required": false,
+          "description": "Default suffix icon vertical alignment.",
+          "kind": "enum",
+          "options": [
+            "center",
+            "top",
+            "bottom"
+          ]
+        },
+        {
+          "name": "variant",
+          "type": "Variant",
+          "required": false,
+          "description": "Visual tab variant.",
+          "kind": "enum",
+          "options": [
+            "solid",
+            "outline",
+            "soft",
+            "plain"
+          ]
+        },
+        {
+          "name": "size",
+          "type": "Size",
+          "required": false,
+          "description": "Tab size.",
+          "kind": "enum",
+          "options": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ]
+        },
+        {
+          "name": "intent",
+          "type": "Intent",
+          "required": false,
+          "description": "Tab color intent.",
+          "kind": "enum",
+          "options": [
+            "default",
+            "primary",
+            "secondary",
+            "tertiary",
+            "success",
+            "warning",
+            "danger",
+            "info",
+            "teal",
+            "orange",
+            "rose",
+            "indigo",
+            "mint",
+            "coal",
+            "white",
+            "black"
+          ]
+        },
+        {
+          "name": "fullWidth",
+          "type": "boolean",
+          "required": false,
+          "description": "Stretch the tab list across its container.",
+          "kind": "boolean"
+        },
+        {
+          "name": "scrollable",
+          "type": "boolean",
+          "required": false,
+          "description": "Allow horizontal or vertical scrolling when tabs overflow.",
+          "kind": "boolean"
+        },
+        {
+          "name": "responsive",
+          "type": "boolean",
+          "required": false,
+          "description": "Enable responsive overflow behavior.",
+          "kind": "boolean"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disable every tab.",
+          "kind": "boolean"
+        },
+        {
+          "name": "keepMounted",
+          "type": "boolean",
+          "required": false,
+          "description": "Keep inactive panels mounted and hidden.",
+          "kind": "boolean"
+        },
+        {
+          "name": "isGhost",
+          "type": "boolean",
+          "required": false,
+          "description": "Ghost/skeleton loading state.",
+          "kind": "boolean"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra CSS class names",
+          "kind": "string"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": "Inline styles (applied after token styles)",
+          "kind": "other"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Children",
+          "kind": "node"
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "required": false,
+          "description": "`data-testid` attribute",
+          "kind": "string"
+        }
+      ],
+      "html": "HTMLDivElement"
+    },
+    "Slider": {
+      "props": [
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\"",
+          "required": false,
+          "description": "Slider orientation.",
+          "kind": "enum",
+          "options": [
+            "horizontal",
+            "vertical"
+          ]
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "required": false,
+          "description": "Minimum value.",
+          "kind": "number"
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false,
+          "description": "Maximum value.",
+          "kind": "number"
+        },
+        {
+          "name": "step",
+          "type": "number | \"any\"",
+          "required": false,
+          "description": "Value increment.",
+          "kind": "enum",
+          "options": [
+            "any"
+          ]
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "required": false,
+          "description": "Controlled numeric value.",
+          "kind": "number"
+        },
+        {
+          "name": "defaultValue",
+          "type": "number",
+          "required": false,
+          "description": "Initial uncontrolled numeric value.",
+          "kind": "number"
+        },
+        {
+          "name": "onChange",
+          "type": "(value: number, event: ChangeEvent<HTMLInputElement>) => void",
+          "required": false,
+          "description": "Called with the numeric value and native input event.",
+          "kind": "function"
+        },
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Visible label associated with the native range input.",
+          "kind": "node"
+        },
+        {
+          "name": "showValue",
+          "type": "boolean",
+          "required": false,
+          "description": "Show the current value in an output element.",
+          "kind": "boolean"
+        },
+        {
+          "name": "valuePlacement",
+          "type": "\"top-left\" | \"top-center\" | \"top-right\" | \"left\" | \"right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\" | \"header\" | \"end\"",
+          "required": false,
+          "description": "Place the value around the slider. `header` and `end` are backward-compatible aliases.",
+          "kind": "enum",
+          "options": [
+            "left",
+            "right",
+            "header",
+            "end",
+            "top-left",
+            "top-center",
+            "top-right",
+            "bottom-left",
+            "bottom-center",
+            "bottom-right"
+          ]
+        },
+        {
+          "name": "trackRadius",
+          "type": "string",
+          "required": false,
+          "description": "Track border radius as a CSS value or token.",
+          "kind": "string"
+        },
+        {
+          "name": "thumbShape",
+          "type": "\"circle\" | \"rounded\" | \"square\"",
+          "required": false,
+          "description": "Thumb shape.",
+          "kind": "enum",
+          "options": [
+            "circle",
+            "rounded",
+            "square"
+          ]
+        },
+        {
+          "name": "smooth",
+          "type": "boolean",
+          "required": false,
+          "description": "Animate track and thumb movement.",
+          "kind": "boolean"
+        },
+        {
+          "name": "formatValue",
+          "type": "(value: number) => ReactNode",
+          "required": false,
+          "description": "Format the visible output value.",
+          "kind": "function"
+        },
+        {
+          "name": "getAriaValueText",
+          "type": "(value: number) => string",
+          "required": false,
+          "description": "Format the accessible value announced by assistive technology.",
+          "kind": "function"
+        },
+        {
+          "name": "marks",
+          "type": "SliderMark[]",
+          "required": false,
+          "description": "Numeric marks shown along the track.",
+          "kind": "other"
+        },
+        {
+          "name": "size",
+          "type": "SliderSize",
+          "required": false,
+          "description": "Slider size token (xs/sm/md/lg/xl) or custom CSS dimension.",
+          "kind": "enum",
+          "options": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ]
+        },
+        {
+          "name": "variant",
+          "type": "Variant",
+          "required": false,
+          "description": "Slider visual variant.",
+          "kind": "enum",
+          "options": [
+            "solid",
+            "outline",
+            "soft",
+            "plain"
+          ]
+        },
+        {
+          "name": "intent",
+          "type": "Intent | (string & {})",
+          "required": false,
+          "description": "Slider intent, including custom intent class strings.",
+          "kind": "enum",
+          "options": [
+            "default",
+            "primary",
+            "secondary",
+            "tertiary",
+            "success",
+            "warning",
+            "danger",
+            "info",
+            "teal",
+            "orange",
+            "rose",
+            "indigo",
+            "mint",
+            "coal",
+            "white",
+            "black"
+          ]
+        },
+        {
+          "name": "responsive",
+          "type": "boolean",
+          "required": false,
+          "description": "Enable responsive layout behavior.",
+          "kind": "boolean"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Disabled state.",
+          "kind": "boolean"
+        },
+        {
+          "name": "isGhost",
+          "type": "boolean",
+          "required": false,
+          "description": "Ghost/skeleton loading state.",
+          "kind": "boolean"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": "Native input id used to associate the label.",
+          "kind": "string"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "description": "Accessible label forwarded to the native range input.",
+          "kind": "string"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra CSS class names",
+          "kind": "string"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": "Inline styles (applied after token styles)",
+          "kind": "other"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Children",
+          "kind": "node"
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "required": false,
+          "description": "`data-testid` attribute",
+          "kind": "string"
+        }
+      ],
+      "html": "HTMLInputElement"
     }
   }
 }

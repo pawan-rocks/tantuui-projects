@@ -94,6 +94,15 @@ export const NAV: NavItem[] = [
           { label: "Playground", to: "/products/file-gallery/playground", badge: "NEW" },
         ],
       },
+      {
+        label: "Maps",
+        icon: "map",
+        children: [
+          { label: "Overview", to: "/products/map" },
+          { label: "How to set up", to: "/products/map/setup" },
+          { label: "Map Studio", to: "/products/map/studio", badge: "NEW" },
+        ],
+      },
     ],
   },
   { label: "Services", icon: "services", to: "/services" },

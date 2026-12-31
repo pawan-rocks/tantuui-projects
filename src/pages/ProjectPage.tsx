@@ -8,11 +8,12 @@ import { Thumbnail } from "../Thumbnails";
 import { CalendarFeatures } from "./calendar/CalendarFeatures";
 import { CalendarDemo } from "./demos/CalendarDemo";
 import { FileGalleryDemo } from "./demos/FileGalleryDemo";
+import { MapDemo } from "./demos/MapDemo";
 import { ReactDemo } from "./demos/ReactDemo";
 import { TokensDemo } from "./demos/TokensDemo";
 import { NotFoundPage } from "./NotFoundPage";
 
-const DEMOS = { react: ReactDemo, tokens: TokensDemo, calendar: CalendarDemo, "file-gallery": FileGalleryDemo };
+const DEMOS = { react: ReactDemo, tokens: TokensDemo, calendar: CalendarDemo, "file-gallery": FileGalleryDemo, map: MapDemo };
 
 /** Where to go next, per project */
 const NEXT = {
@@ -36,6 +37,10 @@ const NEXT = {
   "file-gallery": [
     { to: "/products/file-gallery/setup", title: "How to set up", text: "React, Vue, Angular and plain JavaScript" },
     { to: "/products/file-gallery/playground", title: "Playground", text: "Change the options and copy the code" },
+  ],
+  map: [
+    { to: "/products/map/setup", title: "How to set up", text: "React, Vue, Angular and plain JavaScript" },
+    { to: "/products/map/studio", title: "Map Studio", text: "Install the package, then try markers, drawing and map styles live" },
   ],
 } as const;
 

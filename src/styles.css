@@ -3532,3 +3532,182 @@ p {
   display: grid;
   gap: var(--tui-spacing-1_5);
 }
+/* Map Studio. The controls are @tantuui/react components; only the layout is here, all from @tantuui/tokens. */
+.msp-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--tui-spacing-4);
+  margin-bottom: var(--tui-spacing-4);
+}
+.msp-step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--tui-spacing-3);
+  align-items: start;
+  min-width: 0;
+}
+.msp-step > div {
+  display: grid;
+  gap: var(--tui-spacing-2);
+  min-width: 0;
+}
+.msp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tui-spacing-1_5);
+}
+.msp {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--tui-spacing-5);
+}
+/* Options on the left, map on the right. Both are exactly as tall as the row. */
+.msp__top {
+  --msp-h: clamp(32rem, calc(100vh - var(--header-h) - 12rem), 46rem);
+  display: grid;
+  grid-template-columns: minmax(20rem, 26rem) minmax(0, 1fr);
+  gap: var(--tui-spacing-5);
+  height: var(--msp-h);
+}
+.msp__top > * {
+  min-width: 0;
+  min-height: 0;
+}
+/* The sidebar: a header that stays put (search, tabs, title) and a body that scrolls */
+.msp__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tui-spacing-3);
+  height: 100%;
+  padding: var(--tui-spacing-3);
+  overflow: hidden;
+}
+.msp__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  flex: none;
+  gap: var(--tui-spacing-2);
+  padding-bottom: var(--tui-spacing-2);
+  border-bottom: 1px solid var(--tui-color-border-default);
+}
+.msp__head > *,
+.msp__body > * {
+  min-width: 0;
+}
+.msp__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  flex: 1 1 auto;
+  align-content: start;
+  gap: var(--tui-spacing-3);
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: var(--tui-spacing-1);
+  overscroll-behavior: contain;
+}
+.msp__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--tui-spacing-2);
+}
+.msp__bar > :last-child {
+  margin-left: auto;
+}
+.msp__section {
+  display: grid;
+  gap: var(--tui-spacing-2);
+  padding: var(--tui-spacing-3);
+  border: 1px solid var(--tui-color-border-default);
+  border-radius: var(--tui-radius-lg);
+}
+.msp__heading {
+  display: flex;
+  align-items: center;
+  gap: var(--tui-spacing-2);
+  margin: 0;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.msf {
+  display: grid;
+  gap: var(--tui-spacing-1);
+  padding: var(--tui-spacing-2);
+  border-left: var(--tui-border-3, 3px) solid transparent;
+  border-radius: var(--tui-radius-md);
+}
+.msf.is-changed {
+  border-left-color: var(--tui-color-warning-default);
+  background: var(--tui-color-warning-subtle);
+}
+.msf.is-main {
+  border-left-color: var(--tui-color-primary-default);
+  background: var(--tui-color-primary-subtle);
+}
+.msf__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--tui-spacing-2);
+}
+.msf__swatch {
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid var(--tui-color-border-strong);
+  border-radius: var(--tui-radius-sm);
+}
+.msp__main {
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+}
+.msp__main > * {
+  min-width: 0;
+}
+/* The map card fills the row; the map takes whatever the title and the note leave */
+.msp__preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tui-spacing-2);
+  height: 100%;
+}
+.msp__map {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  border-radius: var(--tui-radius-lg);
+  overflow: hidden;
+}
+.msp__readout {
+  font-family: var(--tui-font-family-mono);
+}
+.msp__code {
+  display: grid;
+  gap: var(--tui-spacing-4);
+  min-width: 0;
+}
+/* Code and Changed on the left, the framework next to them, Copy on the far right; on a narrow screen they wrap with the same gap */
+.msp__codebar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--tui-spacing-3) var(--tui-spacing-6);
+}
+.msp__copy {
+  margin-left: auto;
+}
+@media (max-width: 1100px) {
+  .msp-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* One column: the map first, then the options, each with its own fixed height */
+  .msp__top {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 28rem) minmax(0, 36rem);
+    height: auto;
+  }
+  .msp__main {
+    order: -1;
+  }
+}

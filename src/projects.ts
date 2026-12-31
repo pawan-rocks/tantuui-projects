@@ -1,6 +1,6 @@
 // The projects shown on the dashboard and the Projects page. Add a project here and give it a
 // thumbnail (Thumbnails.tsx) and a demo (pages/demos/) to show it everywhere.
-export type ProjectId = "react" | "tokens" | "calendar" | "file-gallery";
+export type ProjectId = "react" | "tokens" | "calendar" | "file-gallery" | "map";
 
 export const STORYBOOK_URL = "https://tantuui.com/storybook/";
 /** Storybook docs for the design tokens (colors, spacing, typography, and the rest) */
@@ -111,6 +111,25 @@ export const PROJECTS: Project[] = [
     links: [{ label: "npm", href: "https://www.npmjs.com/package/@tantuui/file-gallary" }],
     highlights: ["JPG, PNG, video, audio, PDF and text", "Modal, inline, grid and carousel modes", "Zoom, rotate, fullscreen and download", "Keyboard and touch support"],
     release: { date: "Dec 2026", notes: [{ text: "First release: React, Vue, Angular and vanilla bindings" }] },
+  },
+  {
+    id: "map",
+    name: "TantuUI Maps",
+    tagline: "A map engine for React, Vue, Angular and plain JavaScript",
+    description: "Pan and zoom tile maps with markers, popups, drawing and editing, live tracking, large point layers and an India map. Our own renderer, with no third-party map library.",
+    overview: [
+      "TantuUI Maps is one package with a framework-neutral engine written in plain TypeScript. It draws Web Mercator tiles, SVG shapes, DOM markers and Canvas or WebGL point layers, and has bindings for React, Vue, Angular and plain JavaScript.",
+      "Add markers and popups, draw and edit points, lines, polygons, rectangles and circles, track moving assets with geofences, show 100,000 points with clustering, or use the built-in India map with state and pincode boundaries. Everything is imported from its own subpath, so an app only carries what it uses.",
+    ],
+    packages: ["@tantuui/maps"],
+    install: "npm install @tantuui/maps",
+    tags: ["Map", "GeoJSON", "React", "Vue", "Angular"],
+    status: "Beta",
+    version: "0.0.2",
+    plan: "Free",
+    links: [{ label: "npm", href: "https://www.npmjs.com/package/@tantuui/maps" }],
+    highlights: ["Markers, popups, drawing and editing", "Live tracking with geofences", "Canvas and WebGL layers with clustering", "India map with state and pincode data"],
+    release: { date: "Dec 2026", notes: [{ text: "Boolean polygon operations, toolbar inset variables" }] },
   },
 ];
 export const projectById = (id: string | undefined) => PROJECTS.find((p) => p.id === id);
